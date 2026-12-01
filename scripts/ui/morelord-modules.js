@@ -173,37 +173,3 @@ export function openMorelordModules() {
     return Promise.resolve();
   }
 }
-
-/**
- * Players never see the info button. The tool stays in the control data:
- * v13.351 deletes `visible: false` tools, then `#onChange` throws
- * `toolOrControl is undefined` when the control changes (issue 12966, not
- * backported). A button cannot be `activeTool`; selecting the control would
- * run it. v14.349 leaves `activeTool` optional and, when it is omitted,
- * activates the first tool if any tool exists (issue 12966). Removing only
- * the rendered button keeps the non-button active tool, so the crown does
- * not open a module and a `button: true` tool leaves Morelord Tools selected.
- */
-function hideModulesButton(button) {
-  const row = typeof button.closest === "function" ? button.closest("li") : null;
-  (row ?? button).remove?.();
-}
-
-export function bindMorelordModulesButton(application, element) {
-  const roots = [element, application?.element]
-    .map(node => node?.jquery ? node[0] : node)
-    .filter(root => root?.querySelector);
-  for (const root of roots) {
-    const button = root.querySelector('button[data-tool="morelordHome"]');
-    if (!button) continue;
-    if (!morelordUserIsGM()) {
-      hideModulesButton(button);
-      return;
-    }
-    if (button.dataset.mlModulesBound !== "bound") {
-      button.dataset.mlModulesBound = "bound";
-      button.addEventListener("click", () => openMorelordModules());
-    }
-    return;
-  }
-}

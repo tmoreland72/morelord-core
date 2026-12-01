@@ -47,7 +47,6 @@ import {
 import { addItems } from "./services/inventory-service.js";
 import { SUBSCRIPTION_TIERS, normalizeSubscriptionTier, capSubscriptionTier, applySubscriptionTesting } from "./services/subscription-testing.js";
 import { createToolsRegistry, mergeCoreApi } from "./ui/tools-registry.js";
-import { bindMorelordModulesButton } from "./ui/morelord-modules.js";
 import { registerDisabledTooltipHelper, setDisabled } from "./ui/disabled-reason.js";
 import { itemCard } from "./ui/item-card.js";
 import { deleriumSearch } from "./services/delerium-search.js";
@@ -119,9 +118,8 @@ const documentationService = new DocumentationService();
 const toolsRegistry = createToolsRegistry();
 Hooks.on("getSceneControlButtons", controls => {
   if (!controls) return;
-  controls.morelord = toolsRegistry.buildSceneControl(controls);
+  toolsRegistry.addTokenTools(controls);
 });
-Hooks.on("renderSceneControls", (application, element) => bindMorelordModulesButton(application, element));
 for (const hookName of ["morelordCoreEntitlementsUpdated", "userConnected", "updateUser"]) {
   Hooks.on(hookName, () => toolsRegistry.api.refresh());
 }
