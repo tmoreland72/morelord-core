@@ -1,5 +1,13 @@
 # Morelord Core Changelog
 
+## 0.9.6
+
+### Fixed
+
+- Restore Morelord tool icons to the Token Controls submenu after customer feedback identified the separate Morelord Tools menu as a quality-of-life regression. Tools remain directly accessible alongside the native token tools, retain their existing visibility rules, and stay alphabetically ordered.
+- Keep the GM-only Morelord Modules window available under Token Controls, using the king/crown icon previously used by the Morelord Tools menu.
+- Opening a Morelord tool preserves Token Controls and the selected native token tool.
+
 ## 0.9.5
 
 ### Fixed
