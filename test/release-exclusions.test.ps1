@@ -22,6 +22,12 @@ foreach ($Name in $Modules) {
     if (!(Test-Path "$Stage/docs/assets/guide.png") -or !(Test-Path "$ProjectRoot/docs/raw-screenshots/raw.png")) {
         throw "$Name removed a guide image or source evidence"
     }
+    $NoExclusions = Join-Path $FixtureRoot "$Name/no-exclusions"
+    Copy-ReleaseContent -Destination $NoExclusions -RequiredPaths @('module.json','docs') -OptionalPaths @() -ExcludedPaths $null
+    if (!(Test-Path "$NoExclusions/docs/raw-screenshots/raw.png")) { throw "$Name lost files with null exclusions" }
+    $DefaultExclusions = Join-Path $FixtureRoot "$Name/default-exclusions"
+    Copy-ReleaseContent -Destination $DefaultExclusions -RequiredPaths @('module.json','docs') -OptionalPaths @()
+    if (!(Test-Path "$DefaultExclusions/docs/raw-screenshots/raw.png")) { throw "$Name lost files with omitted exclusions" }
     $Rejected = $false
     try { Copy-ReleaseContent -Destination $Stage -RequiredPaths @('module.json') -OptionalPaths @() -ExcludedPaths @('../outside') }
     catch { $Rejected = $_.Exception.Message -match 'escapes staging' }
