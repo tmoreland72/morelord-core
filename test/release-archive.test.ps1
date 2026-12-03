@@ -13,6 +13,23 @@ $manifest | ConvertTo-Json | Set-Content (Join-Path $fixture 'module.json')
 $zip = "$fixture.zip"
 Copy-ReleaseContent -Destination "$fixture-empty-optional" -RequiredPaths @('module.json', 'main.js', 'packs') -OptionalPaths @()
 if (!(Test-Path -LiteralPath "$fixture-empty-optional/main.js")) { throw 'An empty optional-path list must still copy runtime files.' }
+New-Item -ItemType Directory -Path (Join-Path $fixture 'docs/raw-screenshots'), (Join-Path $fixture 'docs/assets') -Force | Out-Null
+'raw capture' | Set-Content (Join-Path $fixture 'docs/raw-screenshots/raw.png')
+'guide image' | Set-Content (Join-Path $fixture 'docs/assets/guide.png')
+$FilteredStage = "$fixture-filtered"
+Copy-ReleaseContent -Destination $FilteredStage -RequiredPaths @('module.json', 'main.js', 'packs', 'docs') -OptionalPaths @() -ExcludedPaths @('docs/raw-screenshots')
+if (Test-Path -LiteralPath (Join-Path $FilteredStage 'docs/raw-screenshots')) { throw 'Raw screenshots must not ship.' }
+if (!(Test-Path -LiteralPath (Join-Path $FilteredStage 'docs/assets/guide.png'))) { throw 'User-guide images must ship.' }
+if (!(Test-Path -LiteralPath (Join-Path $fixture 'docs/raw-screenshots/raw.png'))) { throw 'Source screenshots must be preserved.' }
+$Escaped = $false
+try { Copy-ReleaseContent -Destination "$fixture-invalid" -RequiredPaths @('module.json') -OptionalPaths @() -ExcludedPaths @('../outside') } catch { $Escaped = $_.Exception.Message -match 'escapes staging' }
+if (!$Escaped) { throw 'Release exclusions must not escape staging.' }
+Build-Archive -SourceDirectory $FilteredStage -DestinationArchive "$fixture-filtered.zip"
+Assert-Archive -Path "$fixture-filtered.zip" -ExpectedVersion '1.0.0' -ExpectedDownloadUrl $manifest.download -ExpectedModuleId 'test-module' -RequiredPaths @('module.json','main.js','packs','docs') -ExcludedPaths @('docs/raw-screenshots')
+$ExcludedRejected = $false
+Build-Archive -SourceDirectory $fixture -DestinationArchive "$fixture-unfiltered.zip"
+try { Assert-Archive -Path "$fixture-unfiltered.zip" -ExpectedVersion '1.0.0' -ExpectedDownloadUrl $manifest.download -ExpectedModuleId 'test-module' -RequiredPaths @('module.json') -ExcludedPaths @('docs/raw-screenshots') } catch { $ExcludedRejected = $_.Exception.Message -match 'Excluded archive entry' }
+if (!$ExcludedRejected) { throw 'Archive validation must catch excluded files.' }
 Build-Archive -SourceDirectory $fixture -DestinationArchive $zip
 $params = @{Path=$zip;ExpectedVersion='1.0.0';ExpectedDownloadUrl=$manifest.download;ExpectedModuleId='test-module';RequiredPaths=@('module.json','main.js','packs')}
 Assert-Archive @params

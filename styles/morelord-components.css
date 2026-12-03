@@ -487,16 +487,6 @@
 .ml-actor-choice span { min-width: 0; font-weight: var(--ml-font-weight-bold); overflow-wrap: anywhere; }
 
 /* Shared product documentation viewer. */
-.ml-documentation__content, .ml-documentation__section { min-width: 0; }
-.ml-documentation__section { scroll-margin-top: var(--ml-space-4); overflow-wrap: anywhere; }
-.ml-documentation__section img { max-width: 100%; height: auto; }
-.ml-documentation__section pre { max-width: 100%; overflow-x: auto; }
-.ml-documentation__section > p { margin-block: 0; line-height: 1.55; }
-.ml-documentation__steps, .ml-documentation__bullets { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ml-space-3); margin: 0; padding-inline-start: var(--ml-space-5); }
-.ml-documentation__section :not(pre) > code { white-space: normal; }
-.ml-documentation__section table { color: var(--ml-color-text); }
-.ml-documentation__steps li, .ml-documentation__bullets li { padding-inline-start: var(--ml-space-1); }
-.ml-documentation__steps p { margin: var(--ml-space-1) 0 0; color: var(--ml-color-muted); line-height: 1.5; }
 @media (max-width: 760px) {
   .ml-resource-header { display: none; }
   .ml-resource-row { grid-template-columns: 1fr; }

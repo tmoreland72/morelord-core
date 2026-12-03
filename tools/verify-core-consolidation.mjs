@@ -6,6 +6,7 @@ const status = await (await fetch(`${url}/api/status`)).json();
 if (status.world !== 'dev1') throw Error(`Dev1 required; loaded world: ${status.world}`);
 const browser = await startBrowser();
 const output = new URL('../test/in-game-reports/', import.meta.url);
+const reportName = process.argv.includes('--cleanup') ? '2026-12-02-cleanup-regression' : '2026-12-02-core-consolidation';
 await mkdir(output, { recursive: true });
 try {
   await browser.command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
@@ -29,13 +30,18 @@ try {
     const { trainingPickerCheck } = await import('/modules/morelord-downtime/scripts/testing/core-consolidation.mjs');
     const { sharedServicesCheck } = await import('/modules/morelord-craftworks/scripts/testing/core-consolidation.mjs');
     const { consolidatedTrayLayoutCheck } = await import('/modules/morelord-game-master/scripts/testing/core-consolidation.mjs');
-    return runInGameTests({ checks: [sharedControlsCheck, trainingPickerCheck, sharedServicesCheck, consolidatedTrayLayoutCheck] });
+    const checks = [sharedControlsCheck, trainingPickerCheck, sharedServicesCheck, consolidatedTrayLayoutCheck];
+    if (${process.argv.includes('--cleanup')}) checks.push({id:'core.cleanup-macro-references',run(){
+      const retired=/getNothingChance|setRecipeFacilityOverride|oppositionDc|sessionHoursForElapsedDays|getDayEncounterDie|createNightEncounterInterruptions|MarketplaceItemModel|PriceModel|TransactionModel/;
+      if ([...game.macros].some(macro=>retired.test(String(macro.command??'')))) throw Error('A world macro still references a retired helper.');
+    }});
+    return runInGameTests({checks});
   })()`);
   report.browserErrors = browser.errors;
-  await writeFile(new URL('2026-12-02-core-consolidation.json', output), JSON.stringify(report, null, 2));
+  await writeFile(new URL(reportName + '.json', output), JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ ok: report.ok, results: report.results, environment: report.environment }));
   const screenshot = await browser.command('Page.captureScreenshot', { format: 'png' });
-  await writeFile(new URL('2026-12-02-core-consolidation.png', output), Buffer.from(screenshot.data, 'base64'));
+  await writeFile(new URL(reportName + '.png', output), Buffer.from(screenshot.data, 'base64'));
   if (!report.ok) process.exitCode = 1;
   }
 } finally { await browser.close(); }
