@@ -1,0 +1,29 @@
+{
+  "world": "dev1",
+  "results": [
+    {
+      "kind": "training",
+      "theme": "dark",
+      "width": 920,
+      "title": "Select Training",
+      "actualWidth": 920,
+      "colorScheme": "dark",
+      "overflow": false,
+      "columns": "270px 604px",
+      "accent": "#ee9b3a",
+      "screenshot": "2026-12-02-consolidation-training-dark-920.png"
+    },
+    {
+      "kind": "training",
+      "theme": "light",
+      "width": 460,
+      "title": "Select Training",
+      "actualWidth": 460,
+      "colorScheme": "light",
+      "overflow": false,
+      "columns": "426px",
+      "accent": "#ee9b3a",
+      "screenshot": "2026-12-02-consolidation-training-light-460.png"
+    }
+  ]
+}

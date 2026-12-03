@@ -47,7 +47,6 @@ import {
 import { addItems } from "./services/inventory-service.js";
 import { SUBSCRIPTION_TIERS, normalizeSubscriptionTier, capSubscriptionTier, applySubscriptionTesting } from "./services/subscription-testing.js";
 import { createToolsRegistry, mergeCoreApi } from "./ui/tools-registry.js";
-import { bindMorelordModulesButton } from "./ui/morelord-modules.js";
 import { registerDisabledTooltipHelper, setDisabled } from "./ui/disabled-reason.js";
 import { itemCard } from "./ui/item-card.js";
 import { deleriumSearch } from "./services/delerium-search.js";
@@ -119,9 +118,8 @@ const documentationService = new DocumentationService();
 const toolsRegistry = createToolsRegistry();
 Hooks.on("getSceneControlButtons", controls => {
   if (!controls) return;
-  controls.morelord = toolsRegistry.buildSceneControl(controls);
+  toolsRegistry.addTokenTools(controls);
 });
-Hooks.on("renderSceneControls", (application, element) => bindMorelordModulesButton(application, element));
 for (const hookName of ["morelordCoreEntitlementsUpdated", "userConnected", "updateUser"]) {
   Hooks.on(hookName, () => toolsRegistry.api.refresh());
 }
@@ -569,7 +567,7 @@ class MorelordConnectionApp extends HandlebarsApplicationMixin(ApplicationV2) {
         capSubscriptionTier(data.get(SETTINGS.DEVELOPER_TIER), getActualEntitlements()?.tier));
       await game.settings.set(MODULE_ID, SETTINGS.DEVELOPER_MODE, data.has(SETTINGS.DEVELOPER_MODE));
       notify("info", "Morelord Core settings saved. Reopen module windows to update access displays.");
-      this.render({ force: true });
+      await this.close();
     } finally {
       target.disabled = false;
     }
@@ -614,7 +612,6 @@ class MorelordDiscordApp extends ApplicationV2 {
 }
 
 Hooks.once("init", () => {
-  registerPerformanceSettings();
   registerDisabledTooltipHelper();
   const coreModule = game.modules.get(MODULE_ID);
   if (coreModule) {
@@ -681,6 +678,7 @@ Hooks.once("init", () => {
     type: MorelordConnectionApp,
     restricted: true
   });
+  registerPerformanceSettings();
   game.settings.registerMenu(MODULE_ID, "ignoredUsers", {
     name: "Ignored Users", label: "Select Ignored Users",
     hint: "Exclude accounts such as OBS from Morelord user lists and form delivery.",

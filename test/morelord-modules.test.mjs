@@ -9,7 +9,6 @@ import {
   MORELORD_MODULES_APP,
   MORELORD_WEBSITE,
   MORELORD_YOUTUBE,
-  bindMorelordModulesButton,
   morelordModuleRows,
   morelordModulesContext,
   morelordUserIsGM,
@@ -125,104 +124,34 @@ function modulesHost(renders, instances, extra = {}) {
   };
 }
 
-test("the info tool stays selected and opens Morelord Modules only when a GM clicks it", async () => {
-  const registry = createToolsRegistry();
-  registry.api.register({ id: "morelord-craftworks", title: "Craftworks", icon: "fa-solid fa-hammer", onClick() {} });
-  const control = registry.buildSceneControl({});
+test("Token Controls includes a GM-only Morelord Modules button", async () => {
   const renders = [];
   const instances = new Map();
   modulesHost(renders, instances);
   try {
-    control.tools.morelordHome.onChange({}, true);
-    control.tools.morelordCraftworks.onChange({}, true);
-    assert.equal(renders.length, 0);
-    assert.equal(control.activeTool, "morelordHome");
-    assert.equal(control.tools.morelordHome.button, undefined);
-    assert.equal(control.tools.morelordHome.visible, true);
-    const listeners = [];
-    const button = { dataset: {}, removed: false, remove() { this.removed = true; }, addEventListener(_type, fn) { listeners.push(fn); } };
-    const element = { querySelector: selector => selector === 'button[data-tool="morelordHome"]' ? button : null };
-    bindMorelordModulesButton(null, element);
-    bindMorelordModulesButton(null, element);
-    assert.equal(button.removed, false);
-    assert.equal(listeners.length, 1);
-    await listeners[0]();
-    await listeners[0]();
-    assert.equal(renders.length, 2);
+    const registry = createToolsRegistry();
+    registry.api.register({ id: "morelord-craftworks", title: "Craftworks" });
+    const tokens = { activeTool: "select", tools: {} };
+    registry.addTokenTools({ tokens });
+    assert.equal(tokens.tools.morelordHome.button, true);
+    assert.equal(tokens.tools.morelordHome.icon, "fa-sharp fa-solid fa-user-crown");
+    tokens.tools.morelordHome.onChange();
+    await Promise.resolve();
+    assert.equal(renders.length, 1);
+    assert.equal(tokens.activeTool, "select");
+    await openMorelordModules();
     assert.equal(renders[0], renders[1]);
-    assert.deepEqual(renders[0].options, { force: true });
     assert.deepEqual(renders[0].constructor.DEFAULT_OPTIONS.classes, ["ml-window"]);
-    assert.equal(renders[0].constructor.DEFAULT_OPTIONS.window.title, MORELORD_MODULES_APP.window.title);
-    assert.equal(renders[0].constructor.PARTS.content.template, MORELORD_MODULES_APP.template);
     const context = await renders[0]._prepareContext();
     assert.equal(context.title, "Morelord Modules");
-    assert.equal(context.modules.find(row => row.id === "morelord-core").state, "active");
-    assert.equal(context.modules.find(row => row.id === "morelord-downtime").state, "missing");
-    await openMorelordModules();
-    assert.equal(renders.length, 3);
     globalThis.game.user.isGM = false;
-    await renders[0].render({ force: true });
-    assert.equal(renders.length, 3);
-    assert.equal(instances.has(MORELORD_MODULES_APP.id), false);
-  } finally {
-    delete globalThis.foundry;
-    delete globalThis.game;
-  }
-});
-
-test("players keep the module buttons and never see or open Morelord Modules", async () => {
-  const registry = createToolsRegistry();
-  const clicks = [];
-  registry.api.register({ id: "morelord-marketplace", title: "Marketplace", order: 1, onClick() { clicks.push("marketplace"); } });
-  registry.api.register({ id: "morelord-craftworks", title: "Craftworks", order: 90, onClick() { clicks.push("craftworks"); } });
-  registry.api.register({ id: "morelord-downtime", title: "Downtime", order: 70, onClick() { clicks.push("downtime"); } });
-  const renders = [];
-  const instances = new Map();
-  modulesHost(renders, instances);
-  globalThis.game.user.isGM = false;
-  try {
-    assert.equal(morelordUserIsGM(), false);
-    const control = registry.buildSceneControl({});
-    assert.equal(control.visible, true);
-    assert.equal(control.activeTool, "morelordHome");
-    assert.equal(control.tools.morelordHome.button, undefined);
-    assert.equal(control.tools.morelordHome.visible, true);
-    const buttons = Object.values(control.tools).filter(entry => entry.button).sort((a, b) => a.order - b.order);
-    assert.deepEqual(buttons.map(entry => entry.title), ["Craftworks", "Downtime", "Marketplace"]);
-    control.tools.morelordHome.onChange({}, true);
-    control.tools.morelordHome.onChange({}, false);
-    assert.deepEqual(clicks, []);
-    control.tools.morelordCraftworks.onChange({}, true);
-    assert.equal(control.activeTool, "morelordHome");
-    assert.deepEqual(clicks, ["craftworks"]);
-    const removed = [];
-    const button = {
-      dataset: {},
-      closest(selector) { return selector === "li" ? row : null; },
-      addEventListener() { throw new Error("players must not bind the info button"); }
-    };
-    const row = { remove() { removed.push(row); } };
-    const element = { querySelector: selector => selector === 'button[data-tool="morelordHome"]' ? button : null };
-    bindMorelordModulesButton(null, element);
-    assert.deepEqual(removed, [row]);
-    const craftworks = { dataset: { tool: "morelordCraftworks" }, remove() { removed.push("craftworks"); } };
-    const playerTools = {
-      querySelector(selector) {
-        if (selector === 'button[data-tool="morelordHome"]') return null;
-        if (selector === 'button[data-tool="morelordCraftworks"]') return craftworks;
-        return null;
-      }
-    };
-    bindMorelordModulesButton(null, playerTools);
-    assert.equal(removed.includes("craftworks"), false);
-    instances.set(MORELORD_MODULES_APP.id, { render() { renders.push("player"); }, close() { instances.delete(MORELORD_MODULES_APP.id); } });
+    const playerTokens = { tools: {} };
+    registry.addTokenTools({ tokens: playerTokens });
+    assert.equal(playerTokens.tools.morelordHome, undefined);
+    assert.equal(playerTokens.tools.morelordCraftworks.button, true);
     await openMorelordModules();
-    assert.equal(renders.includes("player"), false);
+    assert.equal(renders.length, 2);
     assert.equal(instances.has(MORELORD_MODULES_APP.id), false);
-    delete globalThis.game.user;
-    assert.equal(morelordUserIsGM(), false);
-    await openMorelordModules();
-    assert.equal(renders.length, 0);
   } finally {
     delete globalThis.foundry;
     delete globalThis.game;

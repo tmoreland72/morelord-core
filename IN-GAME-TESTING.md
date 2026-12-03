@@ -1,5 +1,19 @@
 # Morelord in-game regression tests
 
+## Settings ordering, checkbox state, and save completion
+
+November 25, 2026: `node tools/verify-settings-foundry.mjs` passed ten shared-runner checks as GM Chuck in verified Dev1 on Foundry 14.370 / D&D5e 6.1.1. Core's account menu precedes Personal Performance. Account, Locations, Craftworks, Game Master, Journeys, and Marketplace settings stay open during pending persistence, remain open on failure, and close after success; Craftworks waits for sync. Its Content Pack labels immediately reflect unsaved checkbox changes through Core's shared `check-state.js` behavior. The regressions replace settings writes temporarily and restore them; no fixture campaign settings or Locations are persisted.
+
+All 32 dark/light layout checks across eight windows passed at normal and narrow widths, with visible opaque footers, natural-width Save Changes buttons, and no horizontal overflow. Account dark 360px, Craftworks light 560px, Marketplace dark 560px, Journey light 560px, and Game Master dark 360px captures were inspected. Report/captures: `test/in-game-reports/2026-11-25-settings-*`. The Game Master visual follow-up uses `--gm-only` and measures its native Core-styled dialog footer. The first run's Craftworks-not-ready result and the native-footer selector failure are superseded by this passing evidence. The launcher now waits for Craftworks startup indexing before running its tests.
+
+Repeatable checks are Core's `settingsWindowsCheck` and `locationSettingsCheck` in `scripts/testing/settings-windows.js`, plus each owning module's `scripts/testing/settings-windows.mjs`. Import them in verified Dev1 and pass them to `runInGameTests`. Close existing settings windows first. Journeys and Marketplace reuse Core's opt-in `checkSettingsSave` testing helper. Full physical multiplayer interaction, 200% zoom, and Foundry 13 were not separately exercised.
+
+Offline: Core 258/258, Encounters 141/141, Downtime 141/141, Journeys 163/163, and Craftworks 184 passes/one existing skip. Game Master passed 164/165 with its existing changelog-sync failure; Marketplace passed 83/86 with two existing changelog failures and its stale 0.12.1 manifest assertion against 0.12.2. Core's six-module design-system boundary check passed. Core's bare `npm test` also discovers the existing website checkout under `tmp/`; the Core-only verification uses `node --test test/*.test.mjs test/*.test.js` to exclude that unrelated checkout.
+
+Character Export's consumer check passed its two exporter tests; its unchanged changelog comparison fails on CRLF versus LF. No Character Export files were changed.
+
+The four affected website guides were updated, deployed successfully through website workflow run 45685141111, and checked live for the changed labels/behavior and versions. Evidence: `test/in-game-reports/2026-11-25-settings-documentation.json`. Only documentation was published; no module was released.
+
 ## Shared badge tones and footer consumers
 
 In verified Dev1 as GM, close Encounters and run `const { runInGameTests } = await import('/modules/morelord-core/scripts/testing/in-game.js'); const { compareEncounterSectionHeading } = await import('/modules/morelord-encounters/scripts/testing/section-heading.mjs'); const { sharedComponentConsumersCheck } = await import('/modules/morelord-core/scripts/testing/shared-components.js'); await runInGameTests({ checks: [{ id: 'encounters.heading-without-local-override', run: compareEncounterSectionHeading }, sharedComponentConsumersCheck] });`.
@@ -234,3 +248,42 @@ Offline validation for this change: Core 253/253 and Encounters 136/136 Node che
 ## Round-start wave scheduling and per-wave pause
 
 November 23, 2026 follow-up supersedes the earlier round-zero behavior: Encounters now accepts positive First Spawn Round values only, defaulting to 1. Its updated `tools/verify-mass-combat-ux.mjs` passes eight shared-runner checks as Chuck in verified Dev1 (Foundry 14.370 / D&D5e 6.1.1). The new `roundStartWaveCheck` checks simultaneous round-start arrivals through native startCombat, nextRound and nextTurn; marker sorting above an ordinary initiative of 2000001; no marker initiative rolls; fresh native creature-group dice; private arrival cards; selected-wave/all-wave pauses; next-round-only enable behavior; no duplicate or catch-up flood; and combat-end cleanup. The previous roundZeroWaveCheck export now checks migration of unstarted/started round-zero schedules and rejection of new zero values. The UX check clicks every pause/enable control and verifies Paused text, dashed borders, retained selection, and positive numeric bounds. Twelve dark/light 560px/720px layout measurements pass with no horizontal overflow and visible footers. Updated prepare-dark-560, waves-dark-560, and waves-light-720 captures were visually inspected. The Core asset added in this follow-up is the selectable paused-card state; wave services remain in Encounters. Evidence is Encounters `test/in-game-reports/2026-11-23-mass-combat-ux.json` and matching screenshots.
+
+## November 25 settings and combat-wrapper releases
+
+The final `node tools/verify-settings-foundry.mjs --release-checks` run passed twelve Dev1 shared-runner checks on Foundry 14.370 / D&D5e 6.1.1, including a real Core-owned libWrapper companion, marker/ordinary sorting, all native round-start wave controls, and all settings-save regressions. The companion is registered from Core test code to respect libWrapper package ownership and is unregistered afterward. The earlier fixture ownership failure is superseded by the passing run. All 32 responsive dark/light checks also passed. Evidence: `test/in-game-reports/2026-11-25-release-settings.json`. Monk's Combat Details is not installed in Dev1; exact-module coexistence remains untested, while the actual libWrapper chain and wave workflow are verified.
+
+Release preparation fixes the stale Marketplace version assertion and regenerates Game Master's cumulative changelog; all 997 Node tests across the six affected modules now pass, with one additional existing Craftworks skip. Core's design-system boundary check passes. Release compatibility is verified as exact Foundry 14.370, confirmed against the official stable release listing; supported minimum/maximum bounds are unchanged.
+
+
+## Game Master automatic trigger visibility
+
+November 30, 2026: verified Dev1 on Foundry 14.371 / D&D5e 6.1.2 as GM Chuck. Game Master's shared-runner checks passed native Hunter's Mark public bonus damage from public/whispered/blind sources, Sneak Attack, all six critical tables, Lucky Finds, and independent Wild Magic/Volatile Magic checks and tables. Four Core baseline checks also passed. Module-owned regression definitions and consolidated evidence are in `morelord-game-master/scripts/testing/` and `tests/in-game-reports/2026-11-30-trigger-visibility-final.json`. Native DamageRoll building now receives an empty message-data object with `create:false`, required by 6.1.2 application options. Core production APIs were unchanged; shared routing, chat components, and the shared runner were reused.
+
+Ammunition Recovery live verification remains blocked by the coordinating-GM precondition (Gamemaster is coordinator; test client is Chuck); its public-summary unit test passes. Separate player-client verification and website guide deployment remain outstanding. No module was released.
+
+
+## Token Controls hotfix (December 1, 2026)
+
+Run `node tools/verify-token-tools.mjs` against the local Dev1 endpoint. The launcher verifies the loaded world before joining. The opt-in `tokenToolsCheck` in `scripts/testing/token-tools.js` uses Core's shared runner and checks the absence of a standalone Morelord menu, all currently visible registered module buttons under Tokens, native Select preservation, exactly-once native button activation, and the GM-only Morelord Modules king/crown button opening its existing window. The fixture registration is removed afterward; no world documents or settings are written.
+
+Five shared-runner checks passed as Chuck in Dev1 on Foundry 14.371 / D&D5e 6.1.2. Core's 257 Node tests, 28 affected module-registration tests, and the six-module design-system check passed. Evidence: `test/in-game-reports/2026-12-01-token-tools.json` and normal/narrow captures. A separate player session and Foundry 13 were not rerun; player visibility is covered by unit tests.
+
+
+## Core consolidation regression (development branch)
+
+Verify `game.world.id === "dev1"` before running. As GM, close any Specialty or Select Training picker, then run the owning checks through Core's shared runner:
+
+```js
+const { runInGameTests } = await import('/modules/morelord-core/scripts/testing/in-game.js');
+const { sharedControlsCheck } = await import('/modules/morelord-core/scripts/testing/core-consolidation.js');
+const { trainingPickerCheck } = await import('/modules/morelord-downtime/scripts/testing/core-consolidation.mjs');
+const { sharedServicesCheck } = await import('/modules/morelord-craftworks/scripts/testing/core-consolidation.mjs');
+await runInGameTests({ checks: [sharedControlsCheck, trainingPickerCheck, sharedServicesCheck] });
+```
+
+The Core check exercises native DOM number stepping, bounds tooltips, repeated initialization, picker searching, and single-selection callbacks. Downtime verifies its actual training picker uses the shared implementation. Craftworks creates and deletes one disposable character to verify repeated material grants, then checks an explicit-GM message over Core's transport and unregisters its temporary handler. Load only the checks whose owning modules are enabled.
+
+Also verify Craftworks Potion, Spell Scroll, and Spellbook generator controls; Harvest creature collapse and scrolling; destructive confirmations; Encounters' disabled saved-encounter controls; and Game Master tray/dialog layouts in both themes and narrow windows. Repeat acquisition with a real player, an offline character, and a party Group. December 2, 2026: the standalone Chrome harness verified Dev1 and passed eight checks on Foundry 14.371 / D&D5e 6.1.2, including Core readiness, user filtering/routing, Ignored Users, shared controls, Downtime training, Craftworks inventory/transport, and Game Master card bounds at 520px and 936px. The visual pass exercised all three generators and caught narrow Game Master card overlap; widening the container breakpoints corrected it. Reports: `test/in-game-reports/2026-12-02-core-consolidation.json` and `2026-12-02-core-consolidation-ui.json`. Run `node tools/verify-core-consolidation.mjs` for the suite and add `--ui-only` for screenshots. Real second-player/offline-party interaction, Harvest collapse, and every destructive confirmation were not individually exercised by this pass. The Codex Browser plugin remains unavailable; the repository standalone harness works.
+
+Visual inspection of the final light-theme training picker found poor option/category contrast. Responsive layout passed at actual widths 920px and 460px, but this is not a full visual pass; the light-theme contrast issue remains open.

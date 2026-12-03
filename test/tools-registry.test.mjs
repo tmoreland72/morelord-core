@@ -53,12 +53,11 @@ test("tool clicks call onClick, isolate errors, and leave the active control alo
   registry.api.register(tool("bad-tool", { order: 2, onClick() { throw new Error("boom"); } }));
   registry.api.register(tool("good-tool", { order: 1, onClick(event) { ran += event?.detail ?? 1; } }));
   registry.api.register(tool("async-tool", { order: 3, onClick() { return Promise.reject(new Error("later")); } }));
-  const control = registry.buildSceneControl({ tokens: {}, measure: {} });
+  const control = build(registry);
   const event = { detail: 4 };
   assert.doesNotThrow(() => control.tools.badTool.onChange(event, true));
   control.tools.goodTool.onChange(event, true);
   control.tools.asyncTool.onChange(event, true);
-  control.tools.morelordHome.onChange(event, true);
   await new Promise(resolve => setTimeout(resolve, 0));
   assert.equal(ran, 4);
   assert.deepEqual(errors, ["boom", "later"]);
@@ -85,20 +84,17 @@ test("palette titles sort alphabetically regardless of registered order", () => 
       ["zeta-same", "Same", 1],
       ["alpha-same", "same", 100]
     ]) registry.api.register(tool(id, { title, order }));
-    const control = registry.buildSceneControl({});
+    const control = build(registry);
     const buttons = Object.values(control.tools).filter(entry => entry.button).sort((a, b) => a.order - b.order);
     assert.deepEqual(buttons.map(entry => entry.title), [
       "Craftworks", "Downtime", "encounters", "Journeys", "TOOL.Shops", "Marketplace", "same", "Same"
     ]);
-    assert.deepEqual(buttons.map(entry => entry.order), [1, 2, 3, 4, 5, 6, 7, 8]);
+    assert.deepEqual(buttons.map(entry => entry.order), [0, 1, 2, 3, 4, 5, 6, 7]);
     assert.deepEqual(registry.api.list().map(entry => entry.id), [
       "morelord-craftworks", "morelord-downtime", "morelord-encounters", "morelord-journeys",
       "morelord-shops", "morelord-marketplace", "alpha-same", "zeta-same"
     ]);
-    assert.equal(control.activeTool, "morelordHome");
-    assert.equal(control.tools.morelordHome.order, 0);
-    assert.equal(control.tools.morelordHome.button, undefined);
-    assert.equal(control.tools.morelordHome.visible, true);
+    assert.equal(control.activeTool, "select");
   } finally {
     delete globalThis.game;
   }
@@ -116,7 +112,7 @@ test("a leading Morelord prefix is ignored when sorting and the labels stay unch
       ["morelord-downtime", "Morelord Downtime", 3],
       ["morelord-craftworks", "Morelord Craftworks", 80]
     ]) registry.api.register(tool(id, { title, order }));
-    const control = registry.buildSceneControl({});
+    const control = build(registry);
     const buttons = Object.values(control.tools).filter(entry => entry.button).sort((a, b) => a.order - b.order);
     assert.deepEqual(buttons.map(entry => entry.title), [
       "Morelord Craftworks",
@@ -127,42 +123,33 @@ test("a leading Morelord prefix is ignored when sorting and the labels stay unch
       "Morelord Marketplace"
     ]);
     assert.deepEqual(registry.api.list().map(entry => entry.title), buttons.map(entry => entry.title));
-    assert.deepEqual(buttons.map(entry => entry.order), [1, 2, 3, 4, 5, 6]);
+    assert.deepEqual(buttons.map(entry => entry.order), [0, 1, 2, 3, 4, 5]);
     const prefixed = createToolsRegistry();
     prefixed.api.register(tool("morelord-zebra", { title: "morelord Zebra", order: 1 }));
     prefixed.api.register(tool("morelord-apple", { title: "MORELORD Apple", order: 9 }));
-    const prefixedButtons = Object.values(prefixed.buildSceneControl({}).tools).filter(entry => entry.button).sort((a, b) => a.order - b.order);
+    const prefixedButtons = Object.values(build(prefixed).tools).filter(entry => entry.button).sort((a, b) => a.order - b.order);
     assert.deepEqual(prefixedButtons.map(entry => entry.title), ["MORELORD Apple", "morelord Zebra"]);
   } finally {
     delete globalThis.game;
   }
 });
 
-test("scene control is built from visible tools and keeps a non-button active tool", () => {
+test("tools append to Tokens while native controls and active tool stay intact", () => {
   const registry = createToolsRegistry();
-  registry.api.register(tool("morelord-craftworks", { title: "Morelord Craftworks", icon: "fa-solid fa-hammer", order: 30 }));
-  registry.api.register(tool("morelord-marketplace-shops", { title: "Manage Marketplace Shops", icon: "fa-solid fa-shop", order: 51, visible: () => false }));
-  const controls = { tokens: {}, measure: {}, tiles: {} };
-  const control = registry.buildSceneControl(controls);
-  assert.equal(control.name, "morelord");
-  assert.equal(control.title, "Morelord Tools");
-  assert.equal(control.icon, "fa-sharp fa-solid fa-user-crown");
-  assert.equal(control.order, 3);
-  assert.equal(control.visible, true);
-  assert.equal(control.activeTool, "morelordHome");
-  assert.equal(control.tools.morelordHome.name, "morelordHome");
-  assert.equal(control.tools.morelordHome.title, "morelord-core.modules.title");
-  assert.equal(control.tools.morelordHome.button, undefined);
-  assert.equal(control.tools.morelordHome.visible, true);
-  assert.equal(control.tools.morelordCraftworks.name, "morelordCraftworks");
-  assert.equal(control.tools.morelordCraftworks.button, true);
-  assert.equal(control.tools.morelordCraftworks.visible, true);
-  assert.equal(control.tools.morelordCraftworks.icon, "fa-solid fa-hammer");
-  assert.equal(control.tools.morelordMarketplaceShops, undefined);
-  const empty = createToolsRegistry().buildSceneControl(controls);
-  assert.equal(empty.visible, false);
-  assert.equal(empty.activeTool, "morelordHome");
-  assert.equal(Object.keys(empty.tools).join(","), "morelordHome");
+  registry.api.register(tool("morelord-craftworks"));
+  registry.api.register(tool("hidden", { visible: () => false }));
+  const native = { name: "select", order: 7 };
+  const tokens = { activeTool: "select", tools: { select: native } };
+  const controls = { tokens, measure: {} };
+  registry.addTokenTools(controls);
+  assert.equal(controls.morelord, undefined);
+  assert.equal(controls.tokens, tokens);
+  assert.equal(tokens.tools.select, native);
+  assert.equal(tokens.activeTool, "select");
+  assert.equal(tokens.tools.morelordCraftworks.order, 8);
+  assert.equal(tokens.tools.morelordCraftworks.button, true);
+  assert.equal(tokens.tools.hidden, undefined);
+  assert.doesNotThrow(() => registry.addTokenTools({}));
 });
 
 test("a failing visibility check does not break the control", () => {
@@ -171,8 +158,7 @@ test("a failing visibility check does not break the control", () => {
   globalThis.ui = { notifications: { error(message) { errors.push(message); } } };
   registry.api.register(tool("broken", { visible() { throw new Error("hidden"); } }));
   registry.api.register(tool("shown", { title: "Shown" }));
-  const control = registry.buildSceneControl({});
-  assert.equal(control.visible, true);
+  const control = build(registry);
   assert.equal(control.tools.broken, undefined);
   assert.equal(control.tools.shown.button, true);
   assert.deepEqual(errors, ["hidden"]);
@@ -215,8 +201,7 @@ test("init publishes tools and ready merges them into that same api object", () 
   assert.match(main, /api\.tools \?\?= toolsRegistry\.api/);
   assert.match(main, /globalThis\.MorelordCore = api/);
   assert.match(main, /Hooks\.callAll\("morelord-core\.registerTools", tools\)/);
-  assert.match(main, /controls\.morelord = toolsRegistry\.buildSceneControl\(controls\)/);
-  assert.match(main, /renderSceneControls", \(application, element\) => bindMorelordModulesButton\(application, element\)/);
+  assert.match(main, /toolsRegistry\.addTokenTools\(controls\)/);
   assert.match(main, /mergeCoreApi\(api, \{/);
   assert.doesNotMatch(main, /const api = \{/);
 });
@@ -226,3 +211,9 @@ test("reserved and blank tool ids are rejected", () => {
   assert.throws(() => registry.api.register({ id: " " }), /requires an id/);
   assert.throws(() => registry.api.register({ id: "morelord-home" }), /morelordHome is reserved/);
 });
+
+function build(registry) {
+  const tokens = { activeTool: "select", tools: {} };
+  registry.addTokenTools({ tokens });
+  return tokens;
+}

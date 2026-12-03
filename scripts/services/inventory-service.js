@@ -143,7 +143,7 @@ async function expandCompounds(records) {
   return [...rest, ...expanded];
 }
 
-function planAdds(actor, records) {
+function planAdds(actor, records, stackIdentity) {
   const updates = new Map();
   const creates = [];
   const pending = new Map();
@@ -161,10 +161,10 @@ function planAdds(actor, records) {
       creates.push(copy);
       continue;
     }
-    const key = stateKey(data, record.source);
+    const key = stateKey(data, stackIdentity(data, record.source));
     const owned = actorItems(actor).find(item => {
       const id = item?.id ?? item?._id;
-      return id && !item.system?.container && stateKey(item, sourceOf(item)) === key;
+      return id && !item.system?.container && stateKey(item, stackIdentity(item, sourceOf(item))) === key;
     });
     if (owned) {
       const id = owned.id ?? owned._id;
@@ -213,15 +213,16 @@ async function writeQuantities(actor, rows) {
  * A failed create restores quantity changes from this call and does not grant the new documents.
  * @param {Actor} actor
  * @param {Array<object|Item>} items
+ * @param {object} [options] Optional stackIdentity(item, sourceUuid) replaces source identity only.
  * @returns {Promise<{created: Document[], updated: Array<{id: string, uuid: string|null, quantity: number, previousQuantity: number}>}>}
  */
-export async function addItems(actor, items) {
+export async function addItems(actor, items, { stackIdentity = (_item, source) => source } = {}) {
   if (!actor || typeof actor.createEmbeddedDocuments !== "function") throw new Error("An inventory Actor is required.");
   if (!Array.isArray(items)) throw new Error("Inventory items must be a list.");
   if (!items.length) return { created: [], updated: [] };
 
   const records = await expandCompounds(items.map(asRecord));
-  const plan = planAdds(actor, records);
+  const plan = planAdds(actor, records, stackIdentity);
   let written = false;
   try {
     if (plan.updates.length) {

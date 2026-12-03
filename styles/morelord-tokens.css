@@ -13,6 +13,7 @@
   --ml-color-on-accent: #17120d;
   --ml-color-action-pill: #b95000;
   --ml-color-on-action-pill: #ffffff;
+  --ml-color-flat-icon: #ffffff;
   --ml-color-success: var(--color-level-success, #4f9f68);
   --ml-color-info: var(--color-level-info, #6997dc);
   --ml-color-warning: var(--color-level-warning, #c98b20);

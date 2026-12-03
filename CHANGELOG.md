@@ -1,5 +1,30 @@
 # Morelord Core Changelog
 
+## 0.9.7
+
+### Improvements
+
+- Share single-selection training and multiple-selection specialty picking through one Core component.
+- Share numeric controls with input-defined increments, bounds explanations, and repeat-safe initialization.
+- Allow inventory consumers to supply a material stacking identity while retaining item-state and container checks.
+- Include Game Master and shared picker/stepper/help components in the design-system boundary check; exclude temporary working copies.
+
+## 0.9.6
+
+### Fixed
+
+- Restore Morelord tool icons to the Token Controls submenu after customer feedback identified the separate Morelord Tools menu as a quality-of-life regression. Tools remain directly accessible alongside the native token tools, retain their existing visibility rules, and stay alphabetically ordered.
+- Keep the GM-only Morelord Modules window available under Token Controls, using the king/crown icon previously used by the Morelord Tools menu.
+- Opening a Morelord tool preserves Token Controls and the selected native token tool.
+
+## 0.9.5
+
+### Fixed
+
+- Keep Morelord Account first in Game Settings, immediately followed by Personal Performance.
+- Use Save Changes for account, performance, ignored-user, and location settings. Account and location windows close only after saving successfully.
+- Provide shared live Enabled/Disabled checkbox labels for Craftworks content settings.
+
 ## 0.9.4
 
 ### Improvements

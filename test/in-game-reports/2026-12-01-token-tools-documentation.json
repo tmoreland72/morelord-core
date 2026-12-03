@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "morelord-core",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-craftworks/gm",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-craftworks/player",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-craftworks",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-downtime",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-encounters/gm-manual",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-encounters/player-guide",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-encounters",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-journeys/gm-manual",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-journeys/player-guide",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-journeys",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-marketplace/gm",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-marketplace/player",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  },
+  {
+    "slug": "morelord-marketplace",
+    "status": 200,
+    "tokenControls": true,
+    "oldOpenInstruction": false
+  }
+]

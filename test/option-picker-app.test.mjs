@@ -40,3 +40,18 @@ test("OptionPickerApp keeps Forge parent covers", () => {
   assert.equal(armor.covers.includes("hvy"), true);
   assert.deepEqual(toggleSpecialty(app.choices, ["hvy"], "armor"), ["armor"]);
 });
+
+
+test("single selection preserves domain fields, closes after acceptance, and stays open on failure", async () => {
+  const choice = { value: "skill:ste", label: "Stealth", category: "Skills", trainingValue: "skill:ste" };
+  let selected, closed = false;
+  const app = new OptionPickerApp({ single: true, title: "Select Training", choices: [choice], onConfirm: async value => { selected = value; } });
+  app.close = async () => { closed = true; };
+  await OptionPickerApp.chooseOption.call(app, { preventDefault() {} }, { dataset: { value: choice.value } });
+  assert.equal(selected.trainingValue, choice.trainingValue);
+  assert.equal(closed, true);
+  closed = false;
+  app.onConfirm = async () => { throw new Error("Instructor no longer available"); };
+  await assert.rejects(OptionPickerApp.chooseOption.call(app, { preventDefault() {} }, { dataset: { value: choice.value } }), /Instructor no longer available/);
+  assert.equal(closed, false);
+});

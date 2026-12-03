@@ -22,9 +22,14 @@ export class OptionPickerApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static PARTS = { content: { template: "modules/morelord-core/templates/option-picker.hbs" } };
 
-  constructor({ choices = [], selected = [], onConfirm = null } = {}) {
-    super();
+  constructor({ choices = [], selected = [], onConfirm = null, single = false, title = "Select Specialty", id = "morelord-core-option-picker", icon = "fa-solid fa-list-check", emptyTitle = "No Matching Specialty", emptyDetail = "Change the search text or category filter." } = {}) {
+    super({ id, window: { title, icon }, position: { width: single ? 920 : 1100 } });
+    this.single = single;
+    this.pickerTitle = title;
+    this.emptyTitle = emptyTitle;
+    this.emptyDetail = emptyDetail;
     this.choices = choices.map(choice => ({
+      ...choice,
       value: String(choice.value ?? ""),
       label: String(choice.label ?? choice.value ?? ""),
       category: String(choice.category ?? "Specialty"),
@@ -42,6 +47,10 @@ export class OptionPickerApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const labelFor = value => this.choices.find(choice => choice.value === value);
     return {
       ...await super._prepareContext(options),
+      single: this.single,
+      pickerTitle: this.pickerTitle,
+      emptyTitle: this.emptyTitle,
+      emptyDetail: this.emptyDetail,
       choices: this.choices.map(choice => ({
         ...choice,
         searchText: choiceSearchText(choice),
@@ -152,9 +161,15 @@ export class OptionPickerApp extends HandlebarsApplicationMixin(ApplicationV2) {
     list?.append(row);
   }
 
-  static chooseOption(event, target) {
+  static async chooseOption(event, target) {
     event.preventDefault();
     const value = target.dataset.value ?? "";
+    if (this.single) {
+      const choice = this.choices.find(choice => choice.value === value);
+      if (!choice) return;
+      await this.onConfirm?.(choice);
+      return this.close();
+    }
     this.selected = new Set(toggleSpecialty(this.choices, [...this.selected], value));
     this.refreshSelection();
   }

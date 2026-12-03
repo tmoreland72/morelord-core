@@ -10,6 +10,7 @@ test('number steppers clamp at bounds, report disabled reasons, and notify form 
  const button=delta=>({dataset:{mlNumberStep:String(delta)},disabled:false,attrs:{},addEventListener(name,fn){this[name]=fn;},getAttribute(name){return this.attrs[name]??null;},setAttribute(name,value){this.attrs[name]=value;},removeAttribute(name){delete this.attrs[name];}});
  const down=button(-1),up=button(1),control={querySelector:()=>input,querySelectorAll:()=>[down,up]};let changes=0;
  activateNumberControls({querySelectorAll:()=>[control]});
+ activateNumberControls({querySelectorAll:()=>[control]});
  assert.ok(down.disabled);assert.match(down.attrs['data-tooltip'],/Minimum reached/);
  const event={preventDefault(){},stopPropagation(){}};
  up.click(event);assert.equal(input.value,'1');assert.ok(!down.disabled);
@@ -17,4 +18,12 @@ test('number steppers clamp at bounds, report disabled reasons, and notify form 
  up.click(event);assert.equal(changes,2);
  down.click(event);assert.equal(input.value,'1');assert.ok(!up.disabled);
  input.disabled=true;listeners.input();assert.ok(down.disabled && up.disabled);
+});
+
+
+test('number controls render escaped labels and 250-unit increments', () => {
+  globalThis.foundry = { utils: { escapeHTML: value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;') } };
+  const html = numberControl({ name: 'gp', label: 'Investment <gp>', min: 100, max: 600, value: 100, step: 250 });
+  assert.match(html, /step="250"/);
+  assert.match(html, /Investment &lt;gp>/);
 });

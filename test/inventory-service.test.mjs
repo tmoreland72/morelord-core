@@ -288,3 +288,15 @@ test("the public API publishes inventory on init and ready", () => {
   const published = main.slice(start, start + 200);
   assert.match(published, /\baddItems\b/);
 });
+
+
+test("a caller supplies material identity across source paths without merging differing states", async () => {
+  const material = (quantity, source, identified = true) => ({ name: "Iron", type: "loot", _stats: { compendiumSource: source }, flags: { "morelord-craftworks": { materialId: "iron" } }, system: { quantity, identified } });
+  const actor = actorWith([{ ...material(2, "Item.old"), id: "iron", uuid: "Actor.hero.Item.iron" }]);
+  const options = { stackIdentity: item => item.flags?.["morelord-craftworks"]?.materialId };
+  await addItems(actor, [material(3, "Compendium.materials.items.Item.iron")], options);
+  assert.equal(actor.items.length, 1);
+  assert.equal(actor.items[0].system.quantity, 5);
+  await addItems(actor, [material(1, "Item.old", false)], options);
+  assert.equal(actor.items.length, 2);
+});

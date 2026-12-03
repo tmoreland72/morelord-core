@@ -9,9 +9,13 @@ const DEFAULT_MODULES = [
   "morelord-craftworks",
   "morelord-encounters",
   "morelord-downtime",
-  "morelord-character-export"
+  "morelord-character-export",
+  "morelord-game-master"
 ];
 const PROTECTED = [
+  "stepper",
+  "help-button",
+  "training-selection(?:__[\\w-]+)?",
   "app",
   "app-shell",
   "page-layout",
@@ -67,7 +71,7 @@ const PROTECTED = [
 function sourceFiles(path) {
   if (!existsSync(path)) return [];
   return readdirSync(path, { withFileTypes: true }).flatMap(entry => {
-    if ([".git", "node_modules", "dist", "coverage", ".craftworks-stage"].includes(entry.name)) return [];
+    if ([".git", "node_modules", "dist", "coverage", ".craftworks-stage", "tmp", "test-results"].includes(entry.name)) return [];
     const child = join(path, entry.name);
     if (entry.isDirectory()) return sourceFiles(child);
     return entry.isFile() && /\.(?:css|hbs|html|js|mjs|ts)$/.test(entry.name) ? [child] : [];
@@ -97,6 +101,9 @@ for (const root of roots) {
     const text = readFileSync(file, "utf8");
     for (const match of text.matchAll(protectedPattern)) {
       const before = text.slice(0, match.index);
+      if (before.lastIndexOf("/*") > before.lastIndexOf("*/")) continue;
+      // Excluding a Core component does not redefine it.
+      if (/:not\([^)]*$/.test(before)) continue;
       const blockStart = Math.max(before.lastIndexOf("}"), before.lastIndexOf("/*"));
       const declarationStart = before.lastIndexOf("{");
       if (declarationStart > blockStart) continue;

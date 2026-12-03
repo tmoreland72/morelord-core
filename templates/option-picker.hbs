@@ -25,7 +25,7 @@
   </aside>
   <main class="ml-training-selection__results ml-stack" data-gap="3">
     <header class="ml-cluster ml-training-selection__heading">
-      <div><h2>Select Specialty</h2><p data-training-result-count>{{resultCount}} training options</p></div>
+      <div><h2>{{pickerTitle}}</h2><p data-training-result-count>{{resultCount}} training options</p></div>
     </header>
     <div class="ml-training-selection__list">
       {{#each choices}}
@@ -35,9 +35,9 @@
         </button>
       {{/each}}
     </div>
-    <div class="ml-empty-state" data-training-empty hidden><i class="fa-solid fa-filter-circle-xmark"></i><h3>No Matching Specialty</h3><p>Change the search text or category filter.</p></div>
+    <div class="ml-empty-state" data-training-empty hidden><i class="fa-solid fa-filter-circle-xmark"></i><h3>{{emptyTitle}}</h3><p>{{emptyDetail}}</p></div>
   </main>
-  <aside class="ml-training-selection__selected" aria-label="Selected">
+  {{#unless single}}<aside class="ml-training-selection__selected" aria-label="Selected">
     <header class="ml-cluster ml-training-selection__heading">
       <div><h2>Selected</h2><p data-selected-count>{{selectedCount}} selected</p></div>
       <button type="button" data-action="clearSelected">Clear all</button>
@@ -55,5 +55,5 @@
       <button type="button" data-action="cancel">Cancel</button>
       <button type="button" data-action="confirm">Confirm</button>
     </footer>
-  </aside>
+  </aside>{{/unless}}
 </section>

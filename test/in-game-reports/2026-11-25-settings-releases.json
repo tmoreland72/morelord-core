@@ -1,0 +1,308 @@
+{
+  "date": "2026-11-25",
+  "ok": true,
+  "foundryStable": {
+    "version": "14.370",
+    "source": "https://foundryvtt.com/releases/14.370"
+  },
+  "publications": [
+    {
+      "repo": "morelord-core",
+      "version": "0.9.5",
+      "url": "https://github.com/tmoreland72/morelord-core/releases/tag/v0.9.5",
+      "manifestURL": "https://raw.githubusercontent.com/tmoreland72/morelord-core/main/module.json",
+      "checks": {
+        "manifest": true,
+        "verified": true,
+        "supportBounds": true,
+        "github": true,
+        "foundry": true,
+        "website": true,
+        "archive": true
+      },
+      "ok": true,
+      "archive": {
+        "version": "0.9.5",
+        "verified": "14.370",
+        "changelog": true,
+        "excludedWorkingFiles": true
+      }
+    },
+    {
+      "repo": "morelord-craftworks",
+      "version": "0.5.8",
+      "url": "https://github.com/tmoreland72/morelord-craftworks/releases/tag/v0.5.8",
+      "manifestURL": "https://raw.githubusercontent.com/tmoreland72/morelord-craftworks/main/module.json",
+      "checks": {
+        "manifest": true,
+        "verified": true,
+        "supportBounds": true,
+        "github": true,
+        "foundry": true,
+        "website": true,
+        "archive": true
+      },
+      "ok": true,
+      "archive": {
+        "version": "0.5.8",
+        "verified": "14.370",
+        "changelog": true,
+        "excludedWorkingFiles": true
+      }
+    },
+    {
+      "repo": "morelord-encounters",
+      "version": "0.4.5",
+      "url": "https://github.com/tmoreland72/morelord-encounters/releases/tag/v0.4.5",
+      "manifestURL": "https://raw.githubusercontent.com/tmoreland72/morelord-encounters/main/module.json",
+      "checks": {
+        "manifest": true,
+        "verified": true,
+        "supportBounds": true,
+        "github": true,
+        "foundry": true,
+        "website": true,
+        "archive": true
+      },
+      "ok": true,
+      "archive": {
+        "version": "0.4.5",
+        "verified": "14.370",
+        "changelog": true,
+        "excludedWorkingFiles": true
+      }
+    },
+    {
+      "repo": "morelord-journeys",
+      "version": "0.6.2",
+      "url": "https://github.com/tmoreland72/morelord-journeys/releases/tag/v0.6.2",
+      "manifestURL": "https://raw.githubusercontent.com/tmoreland72/morelord-journeys/main/module.json",
+      "checks": {
+        "manifest": true,
+        "verified": true,
+        "supportBounds": true,
+        "github": true,
+        "foundry": true,
+        "website": true,
+        "archive": true
+      },
+      "ok": true,
+      "archive": {
+        "version": "0.6.2",
+        "verified": "14.370",
+        "changelog": true,
+        "excludedWorkingFiles": true
+      }
+    },
+    {
+      "repo": "morelord-marketplace",
+      "version": "0.12.3",
+      "url": "https://github.com/tmoreland72/morelord-marketplace/releases/tag/v0.12.3",
+      "manifestURL": "https://raw.githubusercontent.com/tmoreland72/morelord-marketplace/main/module.json",
+      "checks": {
+        "manifest": true,
+        "verified": true,
+        "supportBounds": true,
+        "github": true,
+        "foundry": true,
+        "website": true,
+        "archive": true
+      },
+      "ok": true,
+      "archive": {
+        "version": "0.12.3",
+        "verified": "14.370",
+        "changelog": true,
+        "excludedWorkingFiles": true
+      }
+    },
+    {
+      "repo": "morelord-game-master",
+      "version": "0.5.3",
+      "url": "https://github.com/tmoreland72/morelord-game-master/releases/tag/v0.5.3",
+      "manifestURL": "https://raw.githubusercontent.com/tmoreland72/morelord-game-master/main/module.json",
+      "checks": {
+        "manifest": true,
+        "verified": true,
+        "supportBounds": true,
+        "github": true,
+        "foundry": true,
+        "website": true,
+        "archive": true,
+        "completeHistory": true,
+        "legacyManifest": true
+      },
+      "ok": true,
+      "archive": {
+        "version": "0.5.3",
+        "verified": "14.370",
+        "changelog": true,
+        "historyVersions": [
+          "0.5.3",
+          "0.5.2",
+          "0.5.1",
+          "0.5.0",
+          "0.4.4",
+          "0.4.3",
+          "0.4.2",
+          "0.4.1",
+          "0.4.0",
+          "0.3.0",
+          "0.2.0",
+          "0.1.15",
+          "0.1.14",
+          "0.1.13",
+          "0.1.12",
+          "0.1.11",
+          "0.1.10",
+          "0.1.9",
+          "0.1.8",
+          "0.1.7",
+          "0.1.6",
+          "0.1.5",
+          "0.1.4",
+          "0.1.3",
+          "0.1.2",
+          "0.1.1"
+        ],
+        "excludedWorkingFiles": true
+      }
+    }
+  ],
+  "documentation": {
+    "deployment": {
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/tmoreland72/morelord-gaming-web/actions/runs/45692434776"
+    },
+    "results": [
+      {
+        "repo": "morelord-core",
+        "version": "0.9.5",
+        "url": "https://morelordgaming.com/docs/morelord-core",
+        "checks": {
+          "status": true,
+          "version": true,
+          "Personal Performance": true,
+          "Save Changes": true
+        },
+        "ok": true
+      },
+      {
+        "repo": "morelord-craftworks",
+        "version": "0.5.8",
+        "url": "https://morelordgaming.com/docs/morelord-craftworks/gm",
+        "checks": {
+          "status": true,
+          "version": true,
+          "label updates immediately": true,
+          "Save Changes": true,
+          "0.9.5": true
+        },
+        "ok": true
+      },
+      {
+        "repo": "morelord-encounters",
+        "version": "0.4.5",
+        "url": "https://morelordgaming.com/docs/morelord-encounters",
+        "checks": {
+          "status": true,
+          "version": true
+        },
+        "ok": true
+      },
+      {
+        "repo": "morelord-journeys",
+        "version": "0.6.2",
+        "url": "https://morelordgaming.com/docs/morelord-journeys",
+        "checks": {
+          "status": true,
+          "version": true,
+          "Save Changes": true
+        },
+        "ok": true
+      },
+      {
+        "repo": "morelord-marketplace",
+        "version": "0.12.3",
+        "url": "https://morelordgaming.com/docs/morelord-marketplace/gm",
+        "checks": {
+          "status": true,
+          "version": true,
+          "Save Changes": true,
+          "closes the window only after the save succeeds": true
+        },
+        "ok": true
+      },
+      {
+        "repo": "morelord-game-master",
+        "version": "0.5.3",
+        "url": "https://morelordgaming.com/docs/morelord-game-master",
+        "checks": {
+          "status": true,
+          "version": true,
+          "Save Changes": true,
+          "failed save keeps the dialog open": true
+        },
+        "ok": true
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "repo": "morelord-core",
+      "id": 45690179096,
+      "conclusion": "success",
+      "url": "https://github.com/tmoreland72/morelord-core/actions/runs/45690179096"
+    },
+    {
+      "repo": "morelord-craftworks",
+      "id": 45690544559,
+      "conclusion": "success",
+      "url": "https://github.com/tmoreland72/morelord-craftworks/actions/runs/45690544559"
+    },
+    {
+      "repo": "morelord-encounters",
+      "id": 45690545153,
+      "conclusion": "success",
+      "url": "https://github.com/tmoreland72/morelord-encounters/actions/runs/45690545153"
+    },
+    {
+      "repo": "morelord-game-master",
+      "id": 45690543590,
+      "conclusion": "success",
+      "url": "https://github.com/tmoreland72/morelord-game-master/actions/runs/45690543590"
+    },
+    {
+      "repo": "morelord-marketplace",
+      "id": 45690547997,
+      "conclusion": "success",
+      "url": "https://github.com/tmoreland72/morelord-marketplace/actions/runs/45690547997"
+    },
+    {
+      "repo": "morelord-journeys",
+      "id": 45690544565,
+      "conclusion": "success",
+      "url": "https://github.com/tmoreland72/morelord-journeys/actions/runs/45690544565"
+    },
+    {
+      "repo": "morelord-game-master",
+      "version": "0.5.3",
+      "id": 45692148186,
+      "conclusion": "success",
+      "url": "https://github.com/tmoreland72/morelord-game-master/actions/runs/45692148186"
+    }
+  ],
+  "verification": {
+    "live": {
+      "pass": 12,
+      "fail": 0,
+      "skip": 0
+    },
+    "responsiveChecks": 32,
+    "nodePassed": 998,
+    "nodeSkipped": 1,
+    "designSystem": "passed",
+    "limitation": "Monk's Combat Details was not installed in Dev1; real libWrapper companion chaining and round-start waves passed."
+  }
+}

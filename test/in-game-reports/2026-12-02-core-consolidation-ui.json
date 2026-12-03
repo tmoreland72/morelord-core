@@ -1,0 +1,73 @@
+{
+  "world": "dev1",
+  "results": [
+    {
+      "kind": "training",
+      "theme": "dark",
+      "width": 920,
+      "title": "Select Training",
+      "actualWidth": 920,
+      "colorScheme": "dark",
+      "overflow": false,
+      "columns": "270px 604px",
+      "accent": "#ee9b3a",
+      "screenshot": "2026-12-02-consolidation-training-dark-920.png"
+    },
+    {
+      "kind": "training",
+      "theme": "light",
+      "width": 460,
+      "title": "Select Training",
+      "actualWidth": 460,
+      "colorScheme": "light",
+      "overflow": false,
+      "columns": "426px",
+      "accent": "#ee9b3a",
+      "screenshot": "2026-12-02-consolidation-training-light-460.png"
+    },
+    {
+      "kind": "potion",
+      "before": 0,
+      "after": 1,
+      "restored": 0,
+      "minimumReason": "<strong>Minimum reached.</strong>",
+      "screenshot": "2026-12-02-consolidation-potion-820.png"
+    },
+    {
+      "kind": "scroll",
+      "before": 0,
+      "after": 1,
+      "restored": 0,
+      "minimumReason": "<strong>Minimum reached.</strong>",
+      "screenshot": "2026-12-02-consolidation-scroll-820.png"
+    },
+    {
+      "kind": "spellbook",
+      "before": 0,
+      "after": 1,
+      "restored": 0,
+      "minimumReason": "<strong>Minimum reached.</strong>",
+      "screenshot": "2026-12-02-consolidation-spellbook-820.png"
+    },
+    {
+      "kind": "game-master",
+      "width": 1440,
+      "screenshot": "2026-12-02-consolidation-game-master-1440.png"
+    },
+    {
+      "kind": "game-master",
+      "width": 800,
+      "screenshot": "2026-12-02-consolidation-game-master-800.png"
+    }
+  ],
+  "errors": [
+    "TypeError: Cannot read properties of null (reading 'querySelector')\n[Detected 1 package: dice-so-nice(6.4.5)]\n    at Dice3D._computeDimensions (http://127.0.0.1:31400/modules/dice-so-nice/main.js:27:325306)\n    at Dice3D._buildDiceBox (http://127.0.0.1:31400/modules/dice-so-nice/main.js:27:324744)\n    at Dice3D.resizeAndRebuild (http://127.0.0.1:31400/modules/dice-so-nice/main.js:27:325949)\n    at http://127.0.0.1:31400/modules/dice-so-nice/main.js:27:325553"
+  ],
+  "visualReview": {
+    "generatorControls": "pass",
+    "gameMasterNarrowCards": "pass after widening container breakpoints",
+    "trainingResponsiveLayout": "pass at 920px and 460px",
+    "trainingLightThemeContrast": "needs correction: option labels and category text have poor contrast; not a full visual pass",
+    "multiplayer": "real second-player session not tested"
+  }
+}

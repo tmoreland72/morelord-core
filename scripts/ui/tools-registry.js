@@ -1,7 +1,6 @@
-import { MORELORD_MODULES_HOME_TITLE } from "./morelord-modules.js";
+import { MORELORD_MODULES_HOME_TITLE, morelordUserIsGM, openMorelordModules } from "./morelord-modules.js";
 
 const HOME_TOOL = "morelordHome";
-const CONTROL_ICON = "fa-sharp fa-solid fa-user-crown";
 const REFRESH_DELAY_MS = 50;
 
 /** `morelord-craftworks` stays `morelordCraftworks` for existing control lookups. */
@@ -85,7 +84,7 @@ export function createToolsRegistry() {
     const id = String(definition.id ?? "").trim();
     const name = sceneControlKey(id);
     if (!name) throw new Error("A Morelord tool requires an id.");
-    if (name === HOME_TOOL) throw new Error("morelordHome is reserved for the Morelord Tools scene control.");
+    if (name === HOME_TOOL) throw new Error("morelordHome is reserved for the Morelord Modules button.");
     tools.set(id, {
       id,
       title: definition.title == null || definition.title === "" ? id : String(definition.title),
@@ -108,52 +107,39 @@ export function createToolsRegistry() {
     return visibleTools().map(({ id, title, icon, order }) => ({ id, title, icon, order }));
   }
 
-  /**
-   * Foundry 13 requires a visible non-button activeTool (scene-controls.mjs,
-   * v13.351). Omitting it makes #onChange throw when the control changes, a
-   * hidden tool is deleted, and a button cannot be active: selecting the
-   * control would run it. v14 selects the first tool when activeTool is
-   * omitted (issue 12966), which would open that module. This entry stays
-   * selected for GMs and players. Its onChange stays empty so the crown does
-   * not open a window. Players do not see the rendered button.
-   */
-  function buildSceneControl(controls = {}) {
+  /** Append shared tools without changing Foundry's active token tool. */
+  function addTokenTools(controls = {}) {
+    const control = controls.tokens;
+    if (!control?.tools) return;
     const entries = visibleTools();
-    const palette = {
-      [HOME_TOOL]: {
+    let order = Math.max(-1, ...Object.values(control.tools).map(tool => Number(tool.order) || 0)) + 1;
+    if (morelordUserIsGM()) {
+      control.tools[HOME_TOOL] = {
         name: HOME_TOOL,
         title: MORELORD_MODULES_HOME_TITLE,
-        icon: "fa-solid fa-circle-info",
-        order: 0,
+        icon: "fa-sharp fa-solid fa-user-crown",
+        order: order++,
+        button: true,
         visible: true,
-        onChange() {}
-      }
-    };
-    for (const [index, tool] of entries.entries()) {
+        onChange() { openMorelordModules(); }
+      };
+    }
+    for (const tool of entries) {
       const name = sceneControlKey(tool.id);
-      palette[name] = {
+      control.tools[name] = {
         name,
         title: tool.title,
         icon: tool.icon,
-        order: index + 1,
+        order: order++,
         button: true,
         visible: true,
         onChange(event) { runClick(tool, event); }
       };
     }
-    return {
-      name: "morelord",
-      title: "Morelord Tools",
-      icon: CONTROL_ICON,
-      order: Object.keys(controls).length,
-      visible: entries.length > 0,
-      activeTool: HOME_TOOL,
-      tools: palette
-    };
   }
 
   return {
     api: Object.freeze({ register, unregister, list, refresh }),
-    buildSceneControl
+    addTokenTools
   };
 }
