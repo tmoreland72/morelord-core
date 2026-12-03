@@ -533,3 +533,7 @@ Integration authors can use `MorelordCore.ui.openOptionPicker({choices, selected
 `MorelordCore.ui.numberControl({name, label, value, min, max, step})` accepts an increment through `step` (default 1). Initialize newly inserted controls once with `MorelordCore.ui.activateNumberControls(root)`. Manually supplied Core stepper markup uses input `min`, `max`, and `step` and buttons with `data-ml-number-step="-1"` and `data-ml-number-step="1"`. An empty maximum is unbounded.
 
 `MorelordCore.inventory.addItems(actor, items, {stackIdentity})` accepts an optional synchronous `(item, sourceUuid) => identity` function for a module-owned material identity. It changes source matching only; type, name, identification, charges, attunement, and container checks still apply. Existing two-argument calls retain source-based matching. Return values remain `{created, updated}`.
+
+## Confirmation and numeric control styling
+
+The development build uses the standard orange primary action for **Yes** in Core confirmations, including destructive confirmations. **No** remains the safe default for destructive actions; closing still cancels. Shared numeric controls support compact width for short values. Journeys uses them for duration and Days fields.

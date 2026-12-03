@@ -1,0 +1,14 @@
+{
+  "foundry": "14.371",
+  "world": "dev1",
+  "versions": {
+    "core": "0.9.7",
+    "character-export": "0.3.8",
+    "craftworks": "0.5.9",
+    "downtime": "0.3.3",
+    "encounters": "0.4.6",
+    "journeys": "0.6.3",
+    "marketplace": "0.12.4",
+    "game-master": "0.5.5"
+  }
+}

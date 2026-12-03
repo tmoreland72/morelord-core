@@ -504,7 +504,7 @@ Paused cards: use `ml-card` with `data-state="paused"` for a paused workflow tha
 Core checkbox controls can opt into immediate Enabled/Disabled text with `<label class="ml-check" data-ml-check-state><span data-ml-check-label></span><input type="checkbox"></label>`. Core initializes and refreshes the label on window render and checkbox changes. This updates the unsaved selection only; it does not persist settings.
 
 
-## Shared component consolidation (development branch)
+## Shared component consolidation (0.9.7)
 
 `ui.openOptionPicker({ choices, selected, onConfirm, single, title, emptyTitle, emptyDetail })` keeps the existing multiple-selection specialty behavior by default. With `single: true`, choosing an option awaits `onConfirm(choice)` with the full choice record and closes only after success. A rejected callback leaves the picker open. Downtime uses this mode for Select Training; category/search UI and responsive styling are Core-owned.
 
@@ -517,3 +517,5 @@ All feature modules use Core confirmations. Craftworks' existing socket message 
 The shared quantity-controls partial accepts optional `variant` and `size` values, forwarded to Core icon buttons. Marketplace Buy/Sell carts use `variant="ghost"` and `size="compact"` for flat icon-only controls; omitted values preserve existing consumers.
 
 Core icon buttons may use `data-variant="flat"` for a transparent, borderless button with `--ml-color-flat-icon` (white) at rest and `--ml-color-accent` on enabled hover or keyboard focus. Existing ghost buttons retain their accent color at rest. Marketplace opts into flat buttons for Buy/Sell rows and carts.
+
+Shared stepper sizing: add `data-size="compact"` to `.ml-stepper` for a 10rem control capped at its container width. Existing steppers retain their default fill behavior. Confirm **Yes** actions use the primary accent color, including `danger: true`; that option still makes **No** the default action.

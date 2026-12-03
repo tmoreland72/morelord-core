@@ -4,10 +4,12 @@
 
 ### Improvements
 
-- Share single-selection training and multiple-selection specialty picking through one Core component.
-- Share numeric controls with input-defined increments, bounds explanations, and repeat-safe initialization.
-- Allow inventory consumers to supply a material stacking identity while retaining item-state and container checks.
-- Include Game Master and shared picker/stepper/help components in the design-system boundary check; exclude temporary working copies.
+- Share single-selection training and specialty picking through Core.
+- Improve numeric controls with input-defined increments, repeat-safe initialization, bound explanations, and compact sizing.
+- Use the standard orange primary action for Yes confirmations while destructive actions still default to No.
+- Allow inventory consumers to supply a material stacking identity while preserving item state and container checks.
+- Expand design-system verification and remove obsolete local-documentation assets.
+- Validate release exclusions and omit historical generated artifacts from source distribution.
 
 ## 0.9.6
 

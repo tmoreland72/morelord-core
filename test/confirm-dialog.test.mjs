@@ -44,5 +44,5 @@ test("confirm opens a compact DialogV2 with equal Yes and No buttons", async () 
   const css = readFileSync(new URL("../styles/morelord-components.css", import.meta.url), "utf8");
   assert.match(css, /\.ml-window\.ml-confirm-dialog \{ height: auto; \}/);
   assert.match(css, /\.ml-window\.ml-confirm-dialog \.form-footer > button \{\s*flex: 1 1 0;/);
-  assert.match(css, /\.ml-window\.ml-confirm-dialog--danger \.form-footer button\[data-action="yes"\]/);
+  assert.match(css, /\.ml-window\.ml-confirm-dialog \.form-footer button\[data-action="yes"\]/);
 });

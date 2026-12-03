@@ -452,10 +452,12 @@
   min-width: 0;
   max-width: none;
 }
-.ml-window.ml-confirm-dialog--danger .form-footer button[data-action="yes"] {
-  --button-background-color: var(--ml-color-danger);
-  --button-border-color: var(--ml-color-danger);
+.ml-window.ml-confirm-dialog .form-footer button[data-action="yes"] {
+  --button-background-color: var(--ml-color-accent);
+  --button-border-color: var(--ml-color-accent-strong);
   --button-text-color: var(--ml-color-on-accent);
+  background: var(--ml-color-accent);
+  border-color: var(--ml-color-accent-strong);
   color: var(--ml-color-on-accent);
 }
 
@@ -501,6 +503,7 @@
 .ml-icon-button.ml-help-button { height: 1em; max-height: 1em; min-height: 0; flex: none; }
 .ml-help-button:hover, .ml-help-button:focus-visible { color: var(--ml-color-accent); }
 .ml-stepper { display: grid; grid-template-columns: 2.25rem minmax(4rem, 1fr) 2.25rem; align-items: stretch; gap: var(--ml-space-1); }
+.ml-stepper[data-size="compact"] { width: 10rem; max-width: 100%; grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem; }
 .ml-stepper > button { min-height: 2.25rem; padding: 0; }
 .ml-stepper > input { min-width: 0; text-align: center; }
 .ml-stepper[data-layout="stacked"] { grid-template-columns: minmax(4rem, 1fr) 1.5rem; grid-template-rows: 1fr 1fr; gap: 0; }
