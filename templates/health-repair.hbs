@@ -1,0 +1,7 @@
+<section class="ml-app ml-app-shell ml-stack">
+  <div class="ml-page-body ml-stack"><header class="ml-section-heading"><h2>Review Fix</h2><p>{{recordLabel}}</p></header>
+    <label><span>Action</span><select name="repairAction">{{#each choices}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    {{#if needsReplacement}}<label><span>Replacement</span><select name="replacement"><option value="">Choose a replacement</option>{{#each replacements}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>{{/if}}
+    <section class="ml-callout" data-tone="warning"><div><strong>What will change</strong><p>{{effect}}</p><p>{{warning}}</p></div></section>
+  </div><footer class="ml-form-footer ml-page-footer"><button type="button" data-action="cancel">Cancel</button><button type="button" class="ml-button" data-tone="accent" data-action="confirm">Continue</button></footer>
+</section>

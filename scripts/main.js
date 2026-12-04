@@ -1,3 +1,4 @@
+import {createHealthRepairs} from './services/health-repairs.js';
 import {IntegrationHealthApp} from './ui/integration-health-app.js';
 import {openFindingsReport} from './ui/findings-report-app.js';
 import {scanIntegrationHealth} from './services/integration-health.js';
@@ -115,6 +116,7 @@ Hooks.on("renderApplication", activateCollapsibleSections);
 const contextualSocket = new ContextualSocketService();
 const chatRequests = new ChatRollRequests(contextualSocket);
 contextualSocket.start();
+const healthRepairs=createHealthRepairs(contextualSocket);
 const windowGeometry = new WindowGeometryService({ moduleId: MODULE_ID, settingKey: "windowGeometry" });
 const capabilityRegistry = new CapabilityRegistry();
 const locationService = new LocationService({ moduleId: MODULE_ID, settingKey: "locations" });
@@ -744,7 +746,7 @@ Hooks.once("ready", async () => {
     disconnect,
     getDiagnostics,
     exportDiagnostics,
-    health: Object.freeze({scan:scanIntegrationHealth,open:()=>new IntegrationHealthApp().render({force:true})}),
+    health: Object.freeze({...healthRepairs,scan:scanIntegrationHealth,open:()=>new IntegrationHealthApp().render({force:true})}),
     windowGeometry: Object.freeze({
       remember: application => windowGeometry.remember(application),
       reset: windowId => windowGeometry.reset(windowId)

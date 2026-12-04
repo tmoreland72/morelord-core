@@ -44,3 +44,16 @@ test('missing configured packs are errors even when the source filter rejects un
  const game=fixture();game.settings.get=()=>({sourceIds:['missing.pack']});game.modules.get('morelord-core').api.sources.isUuidAllowed=()=>false;
  const result=await scanIntegrationHealth({game,resolveUuid:()=>{throw Error('Missing pack loaded');}});assert.ok(result.findings.some(f=>f.title==='Missing referenced pack'));assert.ok(!result.findings.some(f=>f.title==='Reference excluded by Configure Sources'));
 });
+
+
+test('record context suppresses harmless references, combines aliases, and offers fixes only for verified absence',async()=>{
+ const game=fixture(),module=game.modules.get('morelord-journeys');
+ game.settings.get=()=>({actorId:'MissingActor1234',actorUuid:'Actor.MissingActor1234',ignore:'Actor.harmless',unknown:'Actor.unknown',excluded:'Actor.excluded'});
+ module.api.integrationHealth={describeReference:({path,uuid})=>path==='ignore'?{ignore:true}:{recordLabel:'Named fixture',dedupeKey:uuid,repair:{kind:'fixture',uuid},openAction:{label:'Open Fixture',target:{kind:'fixture'}}}};
+ game.modules.get('morelord-core').api.sources.isUuidAllowed=uuid=>uuid!=='Actor.excluded';
+ const result=await scanIntegrationHealth({game,resolveUuid:async uuid=>{if(uuid==='Actor.unknown')throw Error('Access failure');return null;}});
+ const broken=result.findings.filter(f=>f.technicalDetails?.some(value=>value.endsWith('Actor.MissingActor1234')));assert.equal(broken.length,1);assert.equal(broken[0].technicalDetails.length,2);assert.equal(broken[0].repair.moduleId,module.id);assert.equal(broken[0].openAction.label,'Open Fixture');
+ assert.ok(!result.findings.some(f=>f.technicalDetails?.some(value=>value.includes('harmless'))));
+ const unverified=result.findings.find(f=>f.technicalDetails?.some(value=>value.includes('unknown')));assert.equal(unverified.repair,undefined);assert.match(unverified.title,/could not be checked/);
+ const excluded=result.findings.find(f=>f.technicalDetails?.some(value=>value.includes('excluded')));assert.equal(excluded.repair,undefined);assert.equal(excluded.severity,'info');
+});

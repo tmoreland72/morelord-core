@@ -4,7 +4,7 @@ const secret=/token|credential|password|secret|entitlement|telemetry|installatio
 const newer=(a,b)=>{const aa=String(a).trim().replace(/^v/i,'').split(/[.+-]/).map(Number),bb=String(b).trim().replace(/^v/i,'').split(/[.+-]/).map(Number);for(let i=0;i<Math.max(aa.length,bb.length);i++){if((aa[i]||0)!==(bb[i]||0))return (aa[i]||0)>(bb[i]||0);}return false;};
 export async function scanIntegrationHealth({game=globalThis.game,resolveUuid=globalThis.fromUuid,signal,onProgress=()=>{}}={}){
  if(!game?.user?.isGM)throw Error('Only GMs can inspect integration health.');
- const findings=[],cache=new Map();let checked=0,references=0;
+ const findings=[],cache=new Map(),referenceFindings=new Map();let checked=0,references=0;
  const add=(group,severity,title,detail,remedy)=>findings.push({group,severity,title,detail,remedy});
  const modules=MORELORD_MODULE_CATALOG.map(entry=>game.modules.get(entry.id)).filter(module=>module?.active);
  const core=game.modules.get('morelord-core')?.api;
@@ -32,16 +32,32 @@ export async function scanIntegrationHealth({game=globalThis.game,resolveUuid=gl
      let data;try{data=game.settings.get(module.id,setting.key);}catch{issues++;add(group,'warning','Setting could not be read',setting.key,'Check this module’s settings and reload before scanning again.');continue;}
      const inspection=inspectReferences(data);
      if(inspection.truncated){issues++;add(group,'warning','Reference scan incomplete',`Setting ${setting.key} exceeded the inspection limit.`,'Review this setting separately; this report does not claim all its references were checked.');}
-     for(const {uuid,path} of inspection.references){
-       if(signal?.aborted)throw new Error('Scan cancelled.');references++;
+     for(const {uuid:originalUuid,path} of inspection.references){
+       if(signal?.aborted)throw new Error('Scan cancelled.');
+       let context={};try{context=await module.api?.integrationHealth?.describeReference?.({settingKey:setting.key,data,path,uuid:originalUuid})??{};}catch{issues++;add(group,'warning','Reference context unavailable',setting.name??setting.key,'Update this module and scan again.');}
+       if(context.ignore)continue;references++;
+       const uuid=context.lookupUuid??originalUuid;
        const packId=uuid.startsWith('Compendium.')?uuid.split('.').slice(1,3).join('.'):null;
-       if(packId&&!game.packs.get?.(packId)){issues++;add(group,'error','Missing referenced pack',`${setting.key}.${path}: ${packId}`,'Restore the content module or choose an available pack in this module’s settings.');continue;}
-       if(core?.sources?.isUuidAllowed&&!core.sources.isUuidAllowed(uuid)){add(group,'info','Reference excluded by Configure Sources',`${setting.key}.${path}: ${uuid}`,'Review Configure Sources; this reference was not loaded or treated as missing.');continue;}
+       const recordFinding=(severity,title,remedy,{verifiedMissing=false,excluded=false}={})=>{
+         const key=`${module.id}:${setting.key}:${context.dedupeKey??(packId??uuid)}:${excluded?'excluded':'unavailable'}`;
+         const technical=`${setting.key}.${path}: ${originalUuid}`;
+         if(referenceFindings.has(key)){const previous=referenceFindings.get(key);if(!previous.technicalDetails.includes(technical))previous.technicalDetails.push(technical);return;}
+         const effectiveSeverity=excluded?'info':context.severity??(severity==='error'?'warning':severity);
+         const finding={group,severity:effectiveSeverity,title:excluded?title:verifiedMissing?context.missingTitle??title:`${context.recordLabel??'Stored reference'}: could not be checked`,
+           detail:excluded?`${context.recordLabel??(setting.name??setting.key)} uses a source excluded by Configure Sources.`:!verifiedMissing?'The reference could not be verified. No cleanup is offered; resolve access or loading errors and scan again.':context.detail??`A stored reference in ${setting.name??setting.key} is unavailable.`,
+           remedy:context.remedy??remedy,technicalDetails:[technical]};
+         if(context.openAction)finding.openAction={moduleId:module.id,...context.openAction};
+         if(verifiedMissing&&context.repair)finding.repair={moduleId:module.id,target:context.repair};
+         findings.push(finding);referenceFindings.set(key,finding);if(finding.severity!=='info')issues++;
+       };
+       if(packId&&!game.packs.get?.(packId)){recordFinding('error','Missing referenced pack','Restore the content module or review this record before changing it.',{verifiedMissing:true});continue;}
+       if(core?.sources?.isUuidAllowed&&!core.sources.isUuidAllowed(uuid)){recordFinding('info','Reference excluded by Configure Sources','Review Configure Sources; no cleanup is required merely because a source is disabled.',{excluded:true});continue;}
        if(!cache.has(uuid)){try{cache.set(uuid,packId&&uuid.split('.').length===3?true:Boolean(await resolveUuid(uuid)));}catch{cache.set(uuid,null);}}
-       if(cache.get(uuid)!==true){issues++;add(group,cache.get(uuid)===null?'warning':'error',cache.get(uuid)===null?'Reference could not be checked':'Unavailable document reference',`${setting.key}.${path}: ${uuid}`,'Restore the source document or choose a replacement in this module’s settings.');}
+       if(cache.get(uuid)!==true)recordFinding(cache.get(uuid)===null?'warning':'error',cache.get(uuid)===null?'Reference could not be checked':'Unavailable document reference','Restore the source document or review this record before changing it.',{verifiedMissing:cache.get(uuid)===false});
      }
+
    }
-   if(!issues)add(group,'info','Integration checks passed',`Version ${module.version}. Required dependencies and inspected references are available.`,'No action required. Optional integrations and excluded sources are listed separately.');
+   if(!issues)add(group,'info','Integration checks passed',`Version ${module.version}. No active integration problems were found.`,'No action required. Optional integrations and excluded sources are listed separately.');
  }
  return {findings,summary:`${checked} active Morelord modules checked; ${references} stored references inspected. Only active Morelord Tools are included.`};
 }
