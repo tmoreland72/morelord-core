@@ -847,3 +847,6 @@
 /* Paused workflows stay selectable so their controls can resume them. */
 .ml-window .window-content .ml-card[data-state="paused"] { border-style:dashed; background:var(--ml-color-surface-sunken); }
 .ml-window .window-content .ml-card[data-state="paused"] .ml-quantity-list { color:var(--ml-color-muted); }
+
+/* Compact section labels for dense panels, using body typography. */
+.ml-section-label { margin:0; color:inherit; font-family:var(--ml-font-family-body); font-size:inherit; font-weight:var(--ml-font-weight-bold); }

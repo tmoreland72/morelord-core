@@ -299,3 +299,11 @@ Historical generated artifacts were moved to `E:/Morelord-Archives/2026-12-02-co
 ## December 3 release UI checks
 
 The opt-in `verifyConfirmPrimary` in `scripts/testing/confirm-primary.js` verifies accent Yes buttons in ordinary and destructive dialogs while retaining equal widths and cancellation. Journeys owns `verifyCampCallouts` in its `scripts/testing/camp-callouts.mjs`; it checks compact duration and Days controls, preserved encounter context, Long Rest callouts, and their actions with restored disposable fixtures. Six checks passed in Dev1 on Foundry 14.371 / D&D5e 6.1.2. Evidence is in Journeys `test/in-game-reports/2026-12-03-camp-controls.json` and themed captures. All eight active module APIs, real character export, encounter source startup, Downtime training, Craftworks inventory/transport, and Game Master tray bounds passed the ten-check release-readiness suite (`test/in-game-reports/2026-12-03-release-readiness.json`). Separate real-player multiplayer coverage remains outstanding.
+
+## Integration Health
+
+December 4, 2026: the GM-only Integration Health menu, live active-module scan, dependency version handling, report filtering/export, and shared report layout passed in Dev1 on Foundry 14.371 / D&D5e 6.1.2. Import `verifyIntegrationHealth` from `scripts/testing/integration-health.js` and run it through `runInGameTests`. It reads existing configuration and creates no world documents or settings. Dark/light captures cover 900px and 560px windows. The JSON export is inspected as a Blob while its test download is prevented. Evidence: `test/in-game-reports/2026-12-04-integration-health.json` and matching captures. Personal module checks and content screenshots remain in the personal module. Core’s 269 unit tests and design-system boundary check passed; Foundry 13 was not separately tested.
+
+## Game Master pending-request visibility and labels
+
+Game Master’s module-owned `scripts/testing/roll-presets.mjs` now reproduces an off-screen, minimized request card and verifies Open Chat Request restores a readable card above the tray without sending another request. It also verifies compact Core section labels for saved and pending requests. The final Dev1 regression passed; Game Master’s 171 tests passed. Its evidence remains in that module’s `tests/in-game-reports/2026-12-04-roll-presets-pending.json`.

@@ -1,0 +1,11 @@
+<section class="ml-app ml-app-shell ml-stack">
+  <div class="ml-page-body ml-stack">
+    <header class="ml-section-heading"><h2>{{title}}</h2><p>{{description}}</p></header>
+    <label><span>Show</span><select name="findingFilter"><option value="all">All findings</option><option value="issues">Needs attention</option></select></label>
+    {{#if busy}}<p role="status" data-scan-status>{{status}}</p>{{else}}<p role="status">{{summary}}</p>
+    {{#each groups}}<section class="ml-surface ml-stack"><header class="ml-section-heading"><h3>{{title}}</h3></header>
+      {{#each findings}}<article class="ml-card ml-stack"><div class="ml-item-row"><strong>{{title}}</strong><span class="ml-badge" data-tone="{{tone}}">{{severity}}</span></div><p>{{detail}}</p><p>{{remedy}}</p>{{#if ownerUuid}}<div class="ml-actions"><button type="button" data-action="open" data-index="{{index}}">Open Document</button></div>{{/if}}</article>{{/each}}
+    </section>{{else}}<p class="ml-empty-state">No findings match this filter.</p>{{/each}}{{/if}}
+  </div>
+  <footer class="ml-form-footer ml-page-footer">{{#if documentation}}<button type="button" data-action="documentation">Documentation</button>{{/if}}<button type="button" data-action="refresh">Scan Again</button><button type="button" data-action="export">Export Report</button><button type="button" data-action="close">Close</button></footer>
+</section>

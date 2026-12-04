@@ -1,3 +1,7 @@
+import {IntegrationHealthApp} from './ui/integration-health-app.js';
+import {openFindingsReport} from './ui/findings-report-app.js';
+import {scanIntegrationHealth} from './services/integration-health.js';
+import {openChatMessage} from './ui/chat-message.js';
 import { ChatRollRequests } from './services/chat-roll-requests.js';
 import { registerPerformanceSettings, offerPerformanceSetup } from './ui/performance-app.js';
 import { registerTokenDistance } from './ui/token-distance.js';
@@ -697,6 +701,7 @@ Hooks.once("init", () => {
     hint: "Transfer configuration for all enabled Morelord modules using a JSON file.",
     icon: "fa-solid fa-file-export", type: SettingsTransferApp, restricted: true
   });
+  game.settings.registerMenu(MODULE_ID, 'integrationHealth', {name:'Integration Health',label:'Inspect Integrations',hint:'Read-only checks of Morelord Tools dependencies, APIs, sources, and stored references.',icon:'fa-solid fa-heart-pulse',type:IntegrationHealthApp,restricted:true});
   game.settings.registerMenu(MODULE_ID, "troubleshooting", {
     name: "Troubleshooting",
     label: "Download Troubleshooting File",
@@ -739,6 +744,7 @@ Hooks.once("ready", async () => {
     disconnect,
     getDiagnostics,
     exportDiagnostics,
+    health: Object.freeze({scan:scanIntegrationHealth,open:()=>new IntegrationHealthApp().render({force:true})}),
     windowGeometry: Object.freeze({
       remember: application => windowGeometry.remember(application),
       reset: windowId => windowGeometry.reset(windowId)
@@ -746,7 +752,7 @@ Hooks.once("ready", async () => {
     ui: Object.freeze({
       actorIdentity,
       decorateActorSelect,
-      openItemPreview,
+      openItemPreview, openChatMessage, openFindingsReport,
       applyPageLayout,
       activateTabs,
       activateMultiSelects,
