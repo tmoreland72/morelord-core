@@ -432,7 +432,12 @@
   min-height: 0;
   overflow: visible;
 }
-.ml-window.ml-confirm-dialog .window-content:has(.form-footer) :where(.dialog-content, .ml-dialog-shell) {
+.ml-window.ml-confirm-dialog .window-content:has(.form-footer) .dialog-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.ml-window.ml-confirm-dialog .window-content:has(.form-footer) .ml-dialog-shell {
   flex: 0 0 auto;
   min-height: 0;
   overflow: visible;
