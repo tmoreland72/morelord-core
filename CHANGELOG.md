@@ -1,5 +1,11 @@
 # Morelord Core Changelog
 
+## 0.10.1
+
+### Fixed
+
+- Keep shared catalog item labels wider by limiting variant selectors to a compact width and aligning them to the right of each item row.
+
 ## 0.10.0
 
 ### Improvements

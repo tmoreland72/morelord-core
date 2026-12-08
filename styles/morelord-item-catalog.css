@@ -230,12 +230,21 @@
 }
 
 .ml-marketplace-module .ml-marketplace-item-cell .content-link {
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+
+.ml-marketplace-module .ml-marketplace-item-cell > select[data-variant-group] {
+  flex: 0 0 auto;
+  width: 7.5rem;
+  min-width: 0;
+  max-width: 30%;
+  margin-inline-start: auto;
+}
 
 /* =========================================================
    Action Buttons
