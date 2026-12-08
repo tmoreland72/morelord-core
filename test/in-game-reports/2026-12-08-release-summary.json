@@ -1,0 +1,79 @@
+{
+  "verifiedAt": "2026-12-08T19:42:17.095095+00:00",
+  "foundryVerified": "14.371",
+  "moduleReleaseWorkflowsPassed": true,
+  "websiteDeployment": "https://github.com/tmoreland72/morelord-gaming-web/actions/runs/48142960347",
+  "websiteContentAndVersionsVerified": true,
+  "knownWebsiteIssue": "Core Party Overview deep link intermittently leaves the section below the viewport; section content and version are correct. See the separate documentation browser report.",
+  "releases": [
+    {
+      "module": "morelord-core",
+      "version": "0.10.0",
+      "distribution": "GitHub, Foundry, website",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/tmoreland72/morelord-core/actions/runs/48143266393"
+    },
+    {
+      "module": "morelord-craftworks",
+      "version": "0.6.0",
+      "distribution": "GitHub, Foundry, website",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/tmoreland72/morelord-craftworks/actions/runs/48143595517"
+    },
+    {
+      "module": "morelord-downtime",
+      "version": "0.4.0",
+      "distribution": "GitHub, Foundry, website",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/tmoreland72/morelord-downtime/actions/runs/48143603719"
+    },
+    {
+      "module": "morelord-encounters",
+      "version": "0.5.0",
+      "distribution": "GitHub, Foundry, website",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/tmoreland72/morelord-encounters/actions/runs/48143610670"
+    },
+    {
+      "module": "morelord-game-master",
+      "version": "0.6.0",
+      "distribution": "GitHub, Foundry, website",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/tmoreland72/morelord-game-master/actions/runs/48144132320"
+    },
+    {
+      "module": "morelord-journeys",
+      "version": "0.7.0",
+      "distribution": "GitHub, Foundry, website",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/tmoreland72/morelord-journeys/actions/runs/48143626223"
+    },
+    {
+      "module": "morelord-marketplace",
+      "version": "0.13.0",
+      "distribution": "GitHub, Foundry, website",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/tmoreland72/morelord-marketplace/actions/runs/48143633080"
+    },
+    {
+      "module": "morelord-compendium",
+      "version": "1.1.0",
+      "distribution": "GitHub only; visibility unchanged",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/tmoreland72/morelord-compendium/actions/runs/48143527526"
+    }
+  ],
+  "deferredRequests": [
+    "Downtime: one hour of recipe research reveals one recipe.",
+    "Craftworks: GM-selected character incorrectly shows Unknown for known recipes.",
+    "Marketplace Buy: enlarge item labels by narrowing and right-aligning variant selectors."
+  ]
+}
