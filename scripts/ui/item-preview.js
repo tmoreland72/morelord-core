@@ -1,6 +1,6 @@
 const previews = new WeakMap();
 /** Open a readable item sheet without changing the source's permissions or world data. */
-export async function openItemPreview(item) {
+export async function openItemPreview(item, renderOptions = {}) {
   if (!item || item.documentName !== "Item") throw new Error("This item is no longer available.");
   let preview = previews.get(item);
   if (!preview) {
@@ -23,7 +23,7 @@ export async function openItemPreview(item) {
       : new ReadOnlyItemPreview(document, { editable: false });
     previews.set(item, preview);
   }
-  await preview.render({ force: true, editable: false });
+  await preview.render({ force: true, editable: false, ...renderOptions });
   preview.bringToFront?.();
   return preview;
 }

@@ -27,3 +27,11 @@ test('number controls render escaped labels and 250-unit increments', () => {
   assert.match(html, /step="250"/);
   assert.match(html, /Investment &lt;gp>/);
 });
+
+test('stacked numeric controls use Core arrows and preserve input bounds', () => {
+ const html=numberControl({name:'cp',label:'Copper',value:0,min:0,max:99,layout:'stacked'});
+ assert.match(html,/data-layout="stacked"/);
+ assert.match(html,/data-step="up" data-ml-number-step="1"/);
+ assert.match(html,/type="number" min="0" max="99" step="1"/);
+ assert.match(html,/aria-label="Decrease Copper"/);
+});

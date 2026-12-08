@@ -2,7 +2,8 @@ import { setDisabled } from "./disabled-reason.js";
 const initialized = new WeakSet();
 const escape = value => foundry.utils.escapeHTML(String(value));
 
-export function numberControl({ name, label, value = 1, min = 1, max = 100, step = 1, help = "" }) {
+export function numberControl({ name, label, value = 1, min = 1, max = 100, step = 1, help = "", layout = "inline" }) {
+  if (layout === "stacked") return `<label class="ml-stack" data-gap="1"><span>${escape(label)}</span><span class="ml-stepper" data-layout="stacked"><input name="${escape(name)}" aria-label="${escape(label)}" type="number" min="${escape(min)}" max="${escape(max)}" step="${escape(step)}" value="${escape(value)}" required><button type="button" data-step="up" data-ml-number-step="1" aria-label="Increase ${escape(label)}"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button><button type="button" data-step="down" data-ml-number-step="-1" aria-label="Decrease ${escape(label)}"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></span></label>`;
   return `<label class="ml-setting-row"><span>${escape(label)}${help ? `<small>${escape(help)}</small>` : ""}</span><span class="ml-stepper"><button type="button" class="ml-icon-button" data-ml-number-step="-1" aria-label="Decrease ${escape(label)}"><i class="fa-solid fa-minus" aria-hidden="true"></i></button><input name="${escape(name)}" aria-label="${escape(label)}" type="number" min="${escape(min)}" max="${escape(max)}" step="${escape(step)}" value="${escape(value)}" required><button type="button" class="ml-icon-button" data-ml-number-step="1" aria-label="Increase ${escape(label)}"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></span></label>`;
 }
 

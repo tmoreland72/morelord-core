@@ -1,9 +1,9 @@
 <section class="ml-app ml-training-selection">
-  <aside class="ml-training-selection__filters" aria-label="Specialty filters">
+  <aside class="ml-training-selection__filters" aria-label="{{filterLabel}}">
     <div class="ml-training-selection__filter-search">
       <label for="ml-option-picker-search">Search</label>
       <div class="ml-training-selection__search">
-        <input id="ml-option-picker-search" type="search" data-training-search placeholder="Search training options..." autofocus>
+        <input id="ml-option-picker-search" type="search" data-training-search placeholder="{{searchPlaceholder}}" autofocus>
         <button type="button" class="ml-icon-button ml-training-selection__clear-search" data-size="compact" data-variant="ghost" title="Clear Search" aria-label="Clear Search" data-action="clearSearch">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -25,7 +25,7 @@
   </aside>
   <main class="ml-training-selection__results ml-stack" data-gap="3">
     <header class="ml-cluster ml-training-selection__heading">
-      <div><h2>{{pickerTitle}}</h2><p data-training-result-count>{{resultCount}} training options</p></div>
+      <div><h2>{{pickerTitle}}</h2><p data-training-result-count>{{resultCount}} {{optionLabel}}s</p></div>
     </header>
     <div class="ml-training-selection__list">
       {{#each choices}}
@@ -50,7 +50,7 @@
         </div>
       {{/each}}
     </div>
-    <div class="ml-empty-state" data-selected-empty {{#if selectedCount}}hidden{{/if}}><i class="fa-solid fa-list"></i><p>Any</p></div>
+    <div class="ml-empty-state" data-selected-empty {{#if selectedCount}}hidden{{/if}}><i class="fa-solid fa-list"></i><p>{{emptySelection}}</p></div>
     <footer class="ml-form-footer">
       <button type="button" data-action="cancel">Cancel</button>
       <button type="button" data-action="confirm">Confirm</button>

@@ -1,0 +1,23 @@
+<section class="ml-app ml-app-shell ml-stack">
+  <div class="ml-page-body ml-stack" data-gap="4">
+    <header class="ml-hero"><i class="fa-solid fa-people-group ml-hero__icon"></i><div class="ml-hero__body"><h1>Party Overview</h1><p>Activities, supplies, and recent history from your Morelord tools.</p></div></header>
+    <div class="ml-grid" data-columns="2"><label>Character<select name="overviewActor"><option value="">All permitted characters</option>{{#each actors}}<option value="{{uuid}}">{{name}}</option>{{/each}}</select></label><label>Module<select name="overviewModule"><option value="">All modules</option>{{#each modules}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label></div>
+    {{#each notices}}<p class="ml-callout" data-tone="warning">{{this}}</p>{{/each}}
+    <section class="ml-surface ml-stack"><h2 id="ml-core-party-activities">Activities</h2>
+      <div class="ml-horizontal-scroll" role="region" aria-labelledby="ml-core-party-activities" tabindex="0"><table class="ml-table"><thead><tr><th scope="col">Activity</th><th scope="col">Details</th><th scope="col" class="ml-table__compact">Module</th><th scope="col" class="ml-table__actions">Action</th></tr></thead><tbody>
+        {{#each activities}}<tr><th scope="row" title="{{name}}">{{name}}</th><td title="{{detail}}">{{detail}}</td><td title="{{moduleName}}">{{moduleLabel}}</td><td class="ml-table__actions"><button type="button" class="ml-icon-button" data-action="open" data-index="{{index}}" aria-label="{{openLabel}}: {{name}}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button></td></tr>{{else}}<tr><td colspan="4">No current activities.</td></tr>{{/each}}
+      </tbody></table></div>
+    </section>
+    <section class="ml-surface ml-stack"><h2 id="ml-core-party-supplies">Supplies</h2>
+      <div class="ml-horizontal-scroll" role="region" aria-labelledby="ml-core-party-supplies" tabindex="0"><table class="ml-table"><thead><tr><th scope="col">Item</th><th scope="col">Details</th><th scope="col" class="ml-table__compact">Module</th><th scope="col" class="ml-table__actions">Action</th></tr></thead><tbody>
+        {{#each supplies}}<tr><th scope="row" title="{{name}}">{{name}}</th><td title="{{detail}}">{{detail}}</td><td title="{{moduleName}}">{{moduleLabel}}</td><td class="ml-table__actions"><button type="button" class="ml-icon-button" data-action="open" data-index="{{index}}" aria-label="{{openLabel}}: {{name}}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button></td></tr>{{else}}<tr><td colspan="4">No supplies requested.</td></tr>{{/each}}
+      </tbody></table></div>
+    </section>
+    <section class="ml-surface ml-stack"><h2 id="ml-core-party-history">Recent Activity</h2>
+      <div class="ml-horizontal-scroll" role="region" aria-labelledby="ml-core-party-history" tabindex="0"><table class="ml-table"><thead><tr><th scope="col" class="ml-table__date">When</th><th scope="col">Activity</th><th scope="col">Details</th><th scope="col" class="ml-table__compact">Module</th><th scope="col" class="ml-table__actions">Action</th></tr></thead><tbody>
+        {{#each history}}<tr><td title="{{date}}">{{date}}</td><th scope="row" title="{{name}}">{{name}}</th><td title="{{detail}}">{{detail}}</td><td title="{{moduleName}}">{{moduleLabel}}</td><td class="ml-table__actions"><button type="button" class="ml-icon-button" data-action="open" data-index="{{index}}" aria-label="{{openLabel}}: {{name}}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button></td></tr>{{else}}<tr><td colspan="5">No activity within the configured history limits.</td></tr>{{/each}}
+      </tbody></table></div>
+    </section>
+  </div>
+  <footer class="ml-form-footer ml-page-footer"><button type="button" data-action="documentation">Documentation</button><button type="button" data-action="refresh">Refresh</button><button type="button" data-action="close">Close</button></footer>
+</section>

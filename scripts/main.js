@@ -1,3 +1,9 @@
+import {openItemCatalogPicker} from './ui/item-catalog-picker-app.js';
+import {openDetachedElement,hostWindowOptions} from './ui/detached-element.js';
+import {createDocumentReferenceButton} from './ui/document-reference-button.js';
+import {createDocumentDropZone} from './ui/document-drop-zone.js';
+import {registerPartyOverview, PartyOverviewApp} from "./ui/party-overview-app.js";
+import {collectPartyOverview} from "./services/party-overview.js";
 import {createHealthRepairs} from './services/health-repairs.js';
 import {IntegrationHealthApp} from './ui/integration-health-app.js';
 import {openFindingsReport} from './ui/findings-report-app.js';
@@ -42,7 +48,7 @@ import { createChoiceGroup } from './ui/choice-group.js';
 import { openItemPreview } from "./ui/item-preview.js";
 import { DocumentationService } from "./documentation/documentation-service.js";
 import { DocumentationApp } from "./documentation/documentation-app.js";
-import { canUseActorInventory, listCharacterActors, listCharacterChoices, participantRecords, primaryPartyGroup, selectedCharacterUuids } from "./ui/actor-participation.js";
+import { canUseActorInventory, listCharacterActors, listGroupCharacterActors, listCharacterChoices, participantRecords, primaryPartyGroup, selectedCharacterUuids } from "./ui/actor-participation.js";
 import { actorSkillModifier, extractNaturalD20, formatModifier, rollSkill, skillChoiceLabel } from "./services/skill-roll-service.js";
 import {
   addCoins, addCurrency, adjustCurrencyCopper, applyGpDelta, canAfford, copperRate, cpToCurrency, currencyFromCp,
@@ -634,6 +640,7 @@ Hooks.once("init", () => {
   registerReactionTracker();
   game.settings.register(MODULE_ID, "compendiumOrganization", {scope:"world", config:false, type:Object, default:{}, restricted:true});
   telemetry.registerSettings();
+  registerPartyOverview();
   for (const [key, type, defaultValue] of [
     [SETTINGS.DEVELOPER_MODE, Boolean, false],
     [SETTINGS.DEVELOPER_TIER, String, "standard"]
@@ -733,6 +740,7 @@ Hooks.once("ready", async () => {
   const api = game.modules.get(MODULE_ID).api ??= {};
   mergeCoreApi(api, {
     compendiums: Object.freeze({organize: organizeCompendiums, labels: labelCompendiums}),
+    party: Object.freeze({overview: collectPartyOverview, open: () => new PartyOverviewApp().render({force: true})}),
     telemetry,
     chatRequests,
     users: Object.freeze({ isIgnored, list: listUsers, activePlayerForActor }),
@@ -758,18 +766,18 @@ Hooks.once("ready", async () => {
       applyPageLayout,
       activateTabs,
       activateMultiSelects,
-      openOptionPicker,
+      openOptionPicker, openItemCatalogPicker,
       confirm,
       activateCardSelection,
       activateCollapsibleSections,
       createCollapsibleSection,
       createChoiceGroup,
-      numberControl, activateNumberControls,
+      numberControl, activateNumberControls, createDocumentDropZone, createDocumentReferenceButton, openDetachedElement, hostWindowOptions,
       renderPreservingScroll,
       renderInBackground,
       setDisabled,
       itemCard,
-      participation: Object.freeze({ canUseActorInventory, listCharacterActors, listCharacterChoices, participantRecords, primaryPartyGroup, selectedCharacterUuids }),
+      participation: Object.freeze({ canUseActorInventory, listCharacterActors, listGroupCharacterActors, listCharacterChoices, participantRecords, primaryPartyGroup, selectedCharacterUuids }),
       documentation: Object.freeze({
         register: definition => documentationService.register(definition),
         get: id => documentationService.get(id),

@@ -1,21 +1,21 @@
 const initialized = new WeakSet();
 
 /** Wrap existing controls without replacing them or their event listeners. */
-export function createCollapsibleSection({ key, title, description, content = [] }) {
+export function createCollapsibleSection({ key, title, description, content = [], compact = false }) {
   const section = document.createElement("details");
   section.className = "ml-surface ml-collapsible-section";
   section.dataset.mlSectionKey = key;
   section.open = true;
   const summary = document.createElement("summary");
-  const heading = document.createElement("div");
-  heading.className = "ml-section-heading";
-  const copy = document.createElement("div");
-  const h2 = document.createElement("h2");
-  h2.textContent = title;
-  const p = document.createElement("p");
-  p.textContent = description;
-  copy.append(h2, p);
-  heading.append(copy);
+  let heading;
+  if (compact) {
+    section.dataset.variant = 'compact';
+    heading = document.createElement('strong'); heading.className = 'ml-section-label'; heading.textContent = title;
+  } else {
+    heading = document.createElement("div"); heading.className = "ml-section-heading";
+    const copy = document.createElement("div"), h2 = document.createElement("h2"), p = document.createElement("p");
+    h2.textContent = title; p.textContent = description; copy.append(h2, p); heading.append(copy);
+  }
   const icon = document.createElement("i");
   icon.className = "fa-solid fa-chevron-right";
   icon.setAttribute("aria-hidden", "true");

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { listCharacterActors, listCharacterChoices } from "../scripts/ui/actor-participation.js";
+import { listCharacterActors, listGroupCharacterActors, listCharacterChoices } from "../scripts/ui/actor-participation.js";
 
 test("NPC party members are opt-in, deduplicated, and obey ownership filters", () => {
   const hero = { type: "character", uuid: "Actor.hero", name: "Hero", hasPlayerOwner: true, isOwner: true };
@@ -85,4 +85,10 @@ test("eligible choices combine player ownership with resolved party membership",
   assert.deepEqual(listCharacterChoices({ actors }).map(choice => choice.uuid), [member.uuid, owned.uuid]);
   assert.deepEqual(listCharacterChoices({ actors, ownedOnly: true }).map(choice => choice.uuid), [owned.uuid]);
   assert.deepEqual(listCharacterChoices({ actors, selectedUuids: [excluded.uuid] }).filter(choice => choice.checked), []);
+});
+
+test("explicit Party character members are deduplicated without requiring ownership", () => {
+ const hero = character('Member', {player:false}), npc={type:'npc',id:'npc'};
+ const group={type:'group',system:{members:[{actor:hero.id},{actor:hero},{actor:npc}]}};
+ assert.deepEqual(listGroupCharacterActors(group,{actors:[hero,npc]}),[hero]);
 });

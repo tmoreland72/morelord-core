@@ -17,6 +17,10 @@ function characterMembers(group, actors, includeNpcs = false) {
   return [...(group?.system?.playerCharacters ?? []), ...(group?.system?.members ?? [])].map(resolve).filter(Boolean);
 }
 
+export function listGroupCharacterActors(group, {actors = game.actors} = {}) {
+  return [...new Map(characterMembers(group, actors).filter(hasEligibleParticipant).map(actor => [actor.uuid, actor])).values()];
+}
+
 export function primaryPartyGroup(actors = game.actors, { includeNpcs = false } = {}) {
   const groups = Array.from(actors ?? []).filter(actor => actor.type === "group");
   const ordered = [actors?.party, ...groups].filter((group, index, entries) => group && entries.indexOf(group) === index);

@@ -22,9 +22,9 @@ export class OptionPickerApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static PARTS = { content: { template: "modules/morelord-core/templates/option-picker.hbs" } };
 
-  constructor({ choices = [], selected = [], onConfirm = null, single = false, title = "Select Specialty", id = "morelord-core-option-picker", icon = "fa-solid fa-list-check", emptyTitle = "No Matching Specialty", emptyDetail = "Change the search text or category filter." } = {}) {
+  constructor({ optionLabel = "training option", emptySelection = "Any", choices = [], selected = [], onConfirm = null, single = false, title = "Select Specialty", id = "morelord-core-option-picker", icon = "fa-solid fa-list-check", emptyTitle = "No Matching Specialty", emptyDetail = "Change the search text or category filter." } = {}) {
     super({ id, window: { title, icon }, position: { width: single ? 920 : 1100 } });
-    this.single = single;
+    this.single = single; this.optionLabel = optionLabel; this.emptySelection = emptySelection;
     this.pickerTitle = title;
     this.emptyTitle = emptyTitle;
     this.emptyDetail = emptyDetail;
@@ -47,7 +47,7 @@ export class OptionPickerApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const labelFor = value => this.choices.find(choice => choice.value === value);
     return {
       ...await super._prepareContext(options),
-      single: this.single,
+      single: this.single, optionLabel: this.optionLabel, emptySelection: this.emptySelection, searchPlaceholder: `Search ${this.optionLabel}s...`, filterLabel: this.optionLabel === "training option" ? "Specialty filters" : `${this.optionLabel} filters`,
       pickerTitle: this.pickerTitle,
       emptyTitle: this.emptyTitle,
       emptyDetail: this.emptyDetail,
@@ -83,7 +83,7 @@ export class OptionPickerApp extends HandlebarsApplicationMixin(ApplicationV2) {
       if (!option.hidden) visible += 1;
     }
     const count = this.element.querySelector("[data-training-result-count]");
-    if (count) count.textContent = `${visible} training ${visible === 1 ? "option" : "options"}`;
+    if (count) count.textContent = `${visible} ${this.optionLabel}${visible === 1 ? "" : "s"}`;
     const empty = this.element.querySelector("[data-training-empty]");
     if (empty) empty.hidden = visible !== 0;
   }

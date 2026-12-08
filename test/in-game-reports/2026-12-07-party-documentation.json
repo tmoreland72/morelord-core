@@ -1,0 +1,253 @@
+{
+  "verifiedAt": "2026-12-08T05:20:20.123Z",
+  "websiteVersion": "981c6016-a004-48ae-b2b3-0ec5fe51e6df",
+  "ok": true,
+  "results": [
+    {
+      "url": "https://morelordgaming.com/docs/morelord-core",
+      "status": 200,
+      "version": "0.9.7",
+      "versionPresent": true,
+      "anchorPresent": true,
+      "headingTop": 0.296875,
+      "scrolled": true,
+      "labels": [
+        {
+          "label": "Activity History Days",
+          "present": true
+        },
+        {
+          "label": "Activity History Entry Limit",
+          "present": true
+        },
+        {
+          "label": "Morelord Party Activity",
+          "present": true
+        },
+        {
+          "label": "Column headings never wrap",
+          "present": true
+        },
+        {
+          "label": "ellipses",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "url": "https://morelordgaming.com/docs/morelord-craftworks",
+      "status": 200,
+      "version": "0.5.9",
+      "versionPresent": true,
+      "anchorPresent": true,
+      "headingTop": 37.15625,
+      "scrolled": true,
+      "labels": [
+        {
+          "label": "Discover Recipes Through Research",
+          "present": true
+        },
+        {
+          "label": "Crystal Vial",
+          "present": true
+        },
+        {
+          "label": "Recipes Learned",
+          "present": true
+        },
+        {
+          "label": "Research chat card",
+          "present": true
+        },
+        {
+          "label": "whispered to the character",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "url": "https://morelordgaming.com/docs/morelord-game-master",
+      "status": 200,
+      "version": "0.5.5",
+      "versionPresent": true,
+      "anchorPresent": true,
+      "headingTop": 39.09375,
+      "scrolled": true,
+      "labels": [
+        {
+          "label": "New Situation",
+          "present": true
+        },
+        {
+          "label": "Select Reward Items",
+          "present": true
+        },
+        {
+          "label": "Award Rewards",
+          "present": true
+        },
+        {
+          "label": "Reward Recipient",
+          "present": true
+        },
+        {
+          "label": "Platinum",
+          "present": true
+        },
+        {
+          "label": "Electrum",
+          "present": true
+        },
+        {
+          "label": "Sound",
+          "present": true
+        },
+        {
+          "label": "Party/Group",
+          "present": true
+        },
+        {
+          "label": "Drop a Scene here",
+          "present": true
+        },
+        {
+          "label": "Drop Macros here",
+          "present": true
+        },
+        {
+          "label": "Drop Journal Entries here",
+          "present": true
+        },
+        {
+          "label": "Add Reward",
+          "present": true
+        },
+        {
+          "label": "Confirm Rewards",
+          "present": true
+        },
+        {
+          "label": "Pop Out",
+          "present": true
+        },
+        {
+          "label": "Dock in Foundry",
+          "present": true
+        },
+        {
+          "label": "Mundane",
+          "present": true
+        },
+        {
+          "label": "left-aligned",
+          "present": true
+        },
+        {
+          "label": "immediately after",
+          "present": true
+        },
+        {
+          "label": "recipient controls",
+          "present": true
+        },
+        {
+          "label": "immediately beside",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "url": "https://morelordgaming.com/docs/morelord-game-master",
+      "status": 200,
+      "version": "0.5.5",
+      "versionPresent": true,
+      "anchorPresent": true,
+      "headingTop": 153.390625,
+      "scrolled": true,
+      "labels": [
+        {
+          "label": "Pop Out",
+          "present": true
+        },
+        {
+          "label": "Dock in Foundry",
+          "present": true
+        },
+        {
+          "label": "separate browser window",
+          "present": true
+        },
+        {
+          "label": "icon-only",
+          "present": true
+        },
+        {
+          "label": "far-right edge",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "url": "https://morelordgaming.com/docs/morelord-downtime",
+      "status": 200,
+      "version": "0.3.3",
+      "versionPresent": true,
+      "anchorPresent": true,
+      "headingTop": 131.578125,
+      "scrolled": true,
+      "labels": [
+        {
+          "label": "Party Overview",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "url": "https://morelordgaming.com/docs/morelord-journeys",
+      "status": 200,
+      "version": "0.6.3",
+      "versionPresent": true,
+      "anchorPresent": true,
+      "headingTop": 37.140625,
+      "scrolled": true,
+      "labels": [
+        {
+          "label": "Party Overview",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "url": "https://morelordgaming.com/docs/morelord-marketplace",
+      "status": 200,
+      "version": "0.12.4",
+      "versionPresent": true,
+      "anchorPresent": true,
+      "headingTop": 37.515625,
+      "scrolled": true,
+      "labels": [
+        {
+          "label": "Party Overview",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "url": "https://morelordgaming.com/api/health",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://morelordgaming.com/api/system/auth-status",
+      "status": 404,
+      "ok": true
+    }
+  ]
+}

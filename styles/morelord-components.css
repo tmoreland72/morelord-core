@@ -9,13 +9,26 @@
 .ml-surface[data-depth="raised"] { background: var(--ml-color-surface-raised); }
 .ml-surface[data-depth="sunken"] { background: var(--ml-color-surface-sunken); }
 
-.ml-hero { display: flex; align-items: center; gap: var(--ml-space-4); padding-bottom: var(--ml-space-4); border-bottom: 1px solid var(--ml-color-border); }
-.ml-hero__body { min-width: 0; flex: 1 1 auto; }
+/* Compact data tables. Keep horizontal scrolling inside the content body. */
+.ml-table { width: 100%; min-width: 620px; margin: 0; border: 0; border-collapse: collapse; table-layout: fixed; background: transparent; font-size: var(--ml-font-size-sm); }
+.ml-table :is(th, td) { padding: var(--ml-space-2) var(--ml-space-3); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--ml-color-border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ml-table thead { background: var(--ml-color-surface-raised); color: var(--ml-color-text); border: 0; text-shadow: none; }
+.ml-table thead th { white-space: nowrap; }
+.ml-table .ml-table__compact { width: 120px; }
+.ml-table .ml-table__date { width: 155px; }
+.ml-table th { font-weight: var(--ml-font-weight-bold); }
+.ml-table tbody tr { background: transparent; }
+.ml-table tbody tr:hover { background: var(--ml-color-surface-raised); }
+.ml-table tbody tr:last-child > :is(th, td) { border-bottom: 0; }
+.ml-table .ml-table__actions { width: 72px; white-space: nowrap; }
+
+.ml-hero { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ml-space-4); padding-bottom: var(--ml-space-4); border-bottom: 1px solid var(--ml-color-border); }
+.ml-hero__body { min-width: 0; flex: 1 1 12rem; }
 .ml-hero__body :where(h1, h2) { margin: 0; font-size: var(--ml-font-size-display); }
 .ml-hero__body p { margin: var(--ml-space-1) 0 0; color: var(--ml-color-muted); }
 .ml-hero__actions { margin-left: auto; }
 .ml-hero__icon { flex: none; font-size: 2.25rem; color: var(--ml-color-accent); }
-.ml-hero > .ml-actions { flex: 0 0 auto; margin-left: auto; }
+.ml-hero > .ml-actions { flex: 0 0 auto; max-width: 100%; margin-left: auto; }
 .ml-hero > .ml-actions > button { flex: 0 0 auto; width: auto; }
 .ml-eyebrow { margin: 0; color: var(--ml-color-accent); font-size: var(--ml-font-size-sm); font-weight: var(--ml-font-weight-bold); letter-spacing: .04em; text-transform: uppercase; }
 
@@ -856,3 +869,31 @@
 
 /* Compact section labels for dense panels, using body typography. */
 .ml-section-label { margin:0; color:inherit; font-family:var(--ml-font-family-body); font-size:inherit; font-weight:var(--ml-font-weight-bold); }
+
+.ml-document-drop-zone { align-items:center; justify-content:center; padding:var(--ml-space-4); border:1px dashed var(--ml-color-border); border-radius:var(--ml-radius-md); color:var(--ml-color-muted); text-align:center; }
+.ml-document-drop-zone.is-dragover { border-color:var(--ml-color-accent); color:var(--ml-color-accent); background:var(--ml-color-surface); }
+
+.ml-document-reference { min-width:0; width:100%; }
+.ml-window .window-content button.ml-document-reference-button { display:flex; align-items:center; gap:var(--ml-space-2); position:relative; isolation:isolate; overflow:hidden; width:100%; height:2rem; min-height:2rem; padding:0 var(--ml-space-3); text-align:left; }
+.ml-document-reference-button > .ml-document-reference-thumbnail { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.ml-document-reference-button::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--ml-color-surface); opacity:0.65; }
+.ml-document-reference-button > span { flex:1; min-width:0; display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.ml-document-reference-menu { background:var(--ml-color-surface-raised); color:var(--ml-color-text); border-color:var(--ml-color-border); font-family:var(--ml-font-family-body); }
+
+.ml-document-reference-button > .ml-document-reference-icon { flex:0 0 1.25rem; width:1.25rem; height:1.25rem; object-fit:contain; border:0; }
+
+.ml-window.ml-detached-element > .window-content { padding:0; overflow:hidden; }
+
+.ml-document-drop-zone { box-sizing:border-box; min-height:5.25rem; }
+.ml-document-drop-zone[data-filled="true"] { padding:0; border-style:solid; }
+.ml-document-reference[data-layout="dropzone"] { position:relative; height:5.25rem; }
+.ml-window .window-content .ml-document-reference[data-layout="dropzone"] > .ml-document-reference-button { height:100%; min-height:100%; padding-right:2.5rem; }
+.ml-document-reference-close { position:absolute; top:var(--ml-space-1); right:var(--ml-space-1); }
+
+.ml-collapsible-section[data-variant="compact"] > summary { align-items:center; }
+.ml-collapsible-section[data-variant="compact"] > summary > .ml-section-label { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ml-collapsible-section[data-variant="compact"] > summary > i { margin-top:0; }
+.ml-field-action-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:var(--ml-space-2); min-width:0; }
+.ml-field-action-row > label { min-width:0; }
+.ml-field-action-row > button { width:auto; white-space:nowrap; }
+.ml-item-row > .ml-field-action-row { flex:1 1 320px; }

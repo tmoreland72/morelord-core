@@ -9,3 +9,8 @@
 
 - Add Core helpers for safe native enchantment preparation and expansion of frozen compendium index rows.
 - Add a compact shared item-row size for thumbnail-and-name catalog links.
+
+- Add shared document reference cards, native detached-element hosting and child-window routing.
+- Share Marketplace catalog presentation with a reward Item picker, indexing allowed physical world/compendium Items without requiring a sale price.
+
+- Add compact collapsible summaries and aligned field/action rows for dense Situation cards while preserving existing section defaults.

@@ -2,6 +2,7 @@
 @import url("./morelord-tokens.css");
 @import url("./morelord-primitives.css");
 @import url("./morelord-components.css");
+@import url("./morelord-item-catalog.css");
 
 /* Canvas distance badge: shared window surface and badge styling, fixed pointer positioning. */
 .ml-core-token-distance { position: fixed; z-index: 100; pointer-events: none; --ml-window-opacity: 100%; }

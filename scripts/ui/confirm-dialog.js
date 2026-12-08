@@ -1,3 +1,4 @@
+import {hostWindowOptions} from './host-window.js';
 /**
  * Compact yes/no confirm built on Foundry DialogV2.
  * The window is about 400px wide and only as tall as its text.
@@ -10,13 +11,13 @@ export async function confirm({
   content = "",
   yesLabel = "Yes",
   noLabel = "No",
-  danger = false
+  danger = false, renderOptions = hostWindowOptions()
 } = {}, dialog = globalThis.foundry?.applications?.api?.DialogV2) {
   if (typeof dialog?.confirm !== "function") throw new Error("Morelord confirm requires Foundry DialogV2.");
   const classes = ["ml-window", "ml-confirm-dialog"];
   if (danger === true) classes.push("ml-confirm-dialog--danger");
   const accepted = await dialog.confirm({
-    classes,
+    classes, renderOptions,
     window: { title: String(title || "Confirm") },
     position: { width: 400, height: "auto" },
     modal: true,

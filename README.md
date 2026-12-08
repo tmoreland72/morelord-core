@@ -589,3 +589,56 @@ Providers expose `api.integrationHealth.describeReference({settingKey,data,path,
 Confirmation text scrolls when the window has limited height; **Confirm Fix** and **Cancel** remain fully visible in the fixed footer. This is shared Core confirmation behavior.
 
 Item previews use a separate read-only sheet window, including for GMs reviewing unlocked compendiums. The normal source sheet retains its editing permissions.
+
+
+<div id="party-overview"></div>
+
+## Party Overview
+
+Available in the development build; not yet included in a published release. Open **Token Controls → Morelord Party Activity**. The window is titled **Party Overview**. Players see their permitted characters; GMs see participating characters. Opening the overview requires no account or premium access. Actions retain the owning module's normal requirements.
+
+| Field or action | Values, default, and effect |
+| --- | --- |
+| **Character** | **All permitted characters** by default, or one character. Narrows activities, supplies, and history. |
+| **Module** | **All modules** by default, or an active module with an overview provider. |
+| **Activities** | Current crafts, Downtime projects, the active Journey, pending Marketplace requests, and pending Game Master roll requests. Open buttons use the original workflow. |
+| **Supplies** | Marketplace manual wishes and Craftworks shortages for marked recipes and active crafts. Craft plans allocate shared inventory once across the selected characters. Required, On hand, Set aside, and Still needed are estimates; this view neither reserves nor spends items. Wishes remain separate from crafting requirements. |
+| **Recent Activity** | Newest-first craft completions, recipe discoveries, completed Downtime projects, travel milestones from the active Journey, Situation rewards, and visible Marketplace transaction cards. Old cards without structured metadata are not retroactively parsed. |
+| **Refresh** | Reads current records again. The open window also refreshes after relevant inventory, settings, chat, and Configure Sources changes. |
+| **Documentation** | Opens this website guide in a new browser tab. |
+| **Close** | Closes the overview without changing campaign records. |
+
+
+Activities and Supplies use compact tables with **Activity** or **Item**, **Details**, **Module**, and **Action** columns. Recent Activity also includes **When**. Column headings never wrap. Long data values stay on one line with ellipses; hover to read their full values. The arrow button in **Action** opens the related record; its tooltip names the destination. Wide tables scroll horizontally inside their own region on narrow windows, while the bottom actions remain outside the scrolling content.
+
+Under **Game Settings → Configure Settings → Morelord Core**, the GM can set **Activity History Days** (1–3,650; default **90**) and **Activity History Entry Limit** (1–2,000; default **250**). Both are world settings. Both limits apply to the displayed history; original records are preserved.
+
+Core creates no additional persistent event log. History reads existing Actor flags, projects, and visible chat messages. Deleting an original record removes its overview entry. Existing module record-management and chat-retention policies still apply. Research stores one discovery timestamp per learned recipe, rather than logging every click. Completed Marketplace cards add a short summary to the existing chat message. Disabling transaction cards means immediate purchases and sales have no history entry here.
+
+For example, select one character to review their unfinished work, or leave **All permitted characters** selected to plan shared crafting supplies.
+
+### Party Overview API
+
+`MorelordCore.party.open()` opens the shared window. `await MorelordCore.party.overview({actorUuid, moduleId})` returns permitted `actors`, `activities`, `supplies`, `history`, and `notices`. Omit either filter to include all permitted records. Core never writes returned records.
+
+An active module may expose `api.partyOverview({actors, user})`, returning optional `activities`, `supplies`, and `history` arrays. Rows have `name`, `detail`, `openLabel`, and an `open()` callback that revalidates permissions and uses the owning module. History also needs a stable `id` and a millisecond Unix `at` timestamp. Providers must return only permitted records for the supplied characters and current user. Core adds module labels, isolates provider failures, deduplicates history by module/id, and applies the configured limits. Providers create no second log.
+
+`MorelordCore.ui.participation.listGroupCharacterActors(group, {actors = game.actors} = {})` returns deduplicated character members of a specific Party/Group, including stored Actor references. It excludes NPCs and characters whose only participants are ignored. Situation Party XP uses this shared helper; the selection does not require player ownership.
+
+The shared `ui.numberControl` also accepts `layout: 'stacked'` for a labeled numeric field with stacked up/down arrows. The default remains `'inline'`. Both layouts use `ui.activateNumberControls`, integer bounds, keyboard editing, and shared disabled reasons. Game Master Situations uses six stacked controls in one reward row.
+
+`ui.openOptionPicker` accepts `optionLabel` (default `'training option'`) and `emptySelection` (default `'Any'`). These set search/count labels and the empty-selection message without changing selection behavior. Game Master document selectors use `'option'` and `'None selected.'`; document type labels are supplied as categories. Existing training consumers keep their labels and defaults.
+
+`ui.createDocumentDropZone({label, documentName, onDrop})` returns Core’s shared document-reference drop target. It accepts Foundry document drag data, validates the expected document type and Configure Sources before resolving, then awaits `onDrop(document)`. Invalid or unavailable drops show an error without invoking the callback. The caller owns reference storage, single versus multiple assignment, and duplicate handling. Game Master uses it for Scenes, Journal Entries and Macros; drops prepare references and never execute them.
+
+### Shared document references, reward browsing, and detached browsers
+
+`ui.createDocumentReferenceButton({name,thumbnail,icon,iconClass,layout,onClick,onRemove,removeLabel})` returns a shared reference component. `layout` defaults to `'compact'`; `'dropzone'` fills a drop-card footprint and includes the top-right remove ×. `thumbnail` is the background image; `icon` is a document image and `iconClass` supplies a basic icon when no image is supplied. Right-click **Remove** and the Context Menu key/Shift+F10 menu invoke `onRemove`; clicking the document invokes `onClick`. The caller owns draft updates and persistence. `ui.createDocumentDropZone` also accepts a `content` node so an assigned Scene card remains a replacement drop target.
+
+`ui.openItemCatalogPicker({selected: [], onConfirm, sourceElement})` opens Core's shared Marketplace-style reward browser. It includes physical world Items and indexes from `sources.getAllowedPacks({documentName:'Item'})`, applying source checks during indexing, selection and award. No purchasing service is called. `selected` contains Item UUIDs; **Confirm Rewards** calls `onConfirm(uuids)`. `sourceElement` keeps the picker in the originating detached browser. The shared catalog template is `modules/morelord-core/templates/components/item-catalog.hbs`; Marketplace uses its existing Buy data and actions, while reward mode uses Add Reward and Confirm Rewards. Shared presentation lives in `styles/morelord-item-catalog.css`; existing Marketplace class names preserve current consumers.
+
+`ui.openDetachedElement({element,title,id,classes:[],onClose})` moves a live UI element into a native Foundry 14 browser window and returns its host Application. `id` is a prefix for an ephemeral window identifier. Closing that host or its browser restores the element before invoking `onClose`; listeners and live state stay on the same node. The original Foundry tab must stay open. Popup errors leave the source UI intact. `ui.hostWindowOptions(sourceElement)` returns the render-window options for child forms in the same detached browser, or an empty object for the main workspace. `ui.confirm` accepts `renderOptions` and otherwise follows the focused native window. `ui.openItemPreview(item, renderOptions)` supports the same routing while preserving read-only behavior. These additions do not change Core's supported Foundry bounds; detached browser creation itself requires Foundry 14.
+
+`ui.openChatMessage(message, renderOptions)` can route a native chat card to the originating detached browser. Without explicit options it follows the focused native window; sizing and stacking use that window’s viewport. Message visibility and request identity remain unchanged. Game Master’s pending-request opener supplies its panel’s host window.
+
+`ui.createCollapsibleSection` accepts `compact: true` for a plain, single-line disclosure label without the standard section heading or description; the default remains unchanged. Saved Game Master Situation cards use this variant. Core’s `ml-field-action-row` places a labeled control and a natural-width action button side by side, aligned at their bottom edges; reward recipient and Award Rewards consume this component.

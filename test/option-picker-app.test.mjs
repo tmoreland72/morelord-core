@@ -55,3 +55,9 @@ test("single selection preserves domain fields, closes after acceptance, and sta
   await assert.rejects(OptionPickerApp.chooseOption.call(app, { preventDefault() {} }, { dataset: { value: choice.value } }), /Instructor no longer available/);
   assert.equal(closed, false);
 });
+
+test("document selectors can replace training labels without changing defaults", () => {
+ const app=new OptionPickerApp({optionLabel:'option',emptySelection:'None selected.'});
+ assert.equal(app.optionLabel,'option'); assert.equal(app.emptySelection,'None selected.');
+ const existing=new OptionPickerApp(); assert.equal(existing.optionLabel,'training option'); assert.equal(existing.emptySelection,'Any');
+});

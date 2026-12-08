@@ -1,0 +1,7 @@
+<section class="ml-app ml-app-shell ml-stack" data-ml-responsive>
+  <div class="ml-page-body ml-stack">
+    {{#each notices}}<div class="ml-callout" data-tone="warning"><p>{{this}}</p></div>{{/each}}
+    <div class="ml-actions"><button type="button" data-action="refreshCatalog"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh Catalog</button></div>
+    {{> "modules/morelord-core/templates/components/item-catalog.hbs"}}
+  </div>
+</section>
