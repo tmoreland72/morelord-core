@@ -525,7 +525,7 @@ Shared stepper sizing: add `data-size="compact"` to `.ml-stepper` for a 10rem co
 Use `<strong class="ml-section-label">Section title</strong>` for dense panels that use body-size labels instead of full section headers. Core owns the typography; do not override it in a consumer.
 
 
-## Integration Health (next update)
+## Integration Health (version 0.10.0)
 
 Open **Game Settings → Morelord Core → Integration Health → Inspect Integrations** as a GM. The menu is GM-only. Opening runs a read-only inspection of active public Morelord modules: required and optional module dependencies and supported versions, published runtime APIs, Core’s shared API/socket availability, packs excluded by D&D5e Configure Sources, and stored UUID or recognized document-ID references in world settings. Account credentials and token/cache/telemetry settings are excluded. Only active modules in the Morelord Tools catalog are included; unrelated modules are inspected only as declared dependencies or referenced content. It does not scan all world documents or all compendium content.
 
@@ -533,7 +533,7 @@ Findings are grouped by module. **error** indicates a required integration or en
 
 | Field or action | Values and effect |
 | --- | --- |
-| **Show** | **Needs attention** (default) or **All findings**, which shows errors and warnings only. |
+| **Show** | **Needs attention** (default) or **All findings**, which includes informational findings. |
 | **Open Document** | When a finding has an affected document, opens its native sheet read-only. It respects Configure Sources and cannot open missing documents. |
 | **Scan Again** | Repeats the inspection; disabled with an explanation while scanning. Source changes refresh an open report. |
 | **Export Report** | Downloads `inspection-report.json` locally. Disabled while scanning. Reports may include private document names, settings paths, and UUIDs; no credentials or account tokens are included. Nothing is uploaded automatically. |
@@ -556,7 +556,7 @@ await MorelordCore.ui.openChatMessage(game.messages.get(messageId));
 
 Dense panels can use Core’s compact label component, `<strong class="ml-section-label">Section title</strong>`, to match body-size section labels without local typography overrides.
 
-### Review and fix missing references (next update)
+### Review and fix missing references (version 0.10.0)
 
 The scan remains read-only. **Show** defaults to **Needs attention**; **All findings** includes disabled triggers, retained project outcomes, optional integrations, and intentional source exclusions. Harmless shop exclusions and legacy trigger snapshots are suppressed. Findings name affected records and combine duplicate UUID/ID references. **Technical details** expands the original setting paths and identifiers.
 
@@ -595,7 +595,7 @@ Item previews use a separate read-only sheet window, including for GMs reviewing
 
 ## Party Overview
 
-Available in the development build; not yet included in a published release. Open **Token Controls → Morelord Party Activity**. The window is titled **Party Overview**. Players see their permitted characters; GMs see participating characters. Opening the overview requires no account or premium access. Actions retain the owning module's normal requirements.
+Available in version 0.10.0. Open **Token Controls → Morelord Party Activity**. The window is titled **Party Overview**. Players see their permitted characters; GMs see participating characters. Opening the overview requires no account or premium access. Actions retain the owning module's normal requirements.
 
 | Field or action | Values, default, and effect |
 | --- | --- |
