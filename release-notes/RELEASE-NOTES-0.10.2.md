@@ -2,7 +2,7 @@
 
 ## What Changed
 
-### Shared catalog layout hotfix
+### Fixed
 
 - Keep item links at their natural clickable width while expanding their surrounding item-cell space.
 - Cap Marketplace Buy, Sell, and Transfer carts at 240px beside listings and stack them below listings in narrow windows.
