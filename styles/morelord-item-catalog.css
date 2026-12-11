@@ -230,7 +230,7 @@
 }
 
 .ml-marketplace-module .ml-marketplace-item-cell .content-link {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1027,7 +1027,7 @@
   position: sticky;
   bottom: 0;
   padding: 10px 12px;
-  background: var(--color-cool-5, #23212a);
+  background: var(--ml-color-footer);
 }
 
 .ml-marketplace-module .ml-marketplace-cart-footer button {
@@ -1076,7 +1076,7 @@
 .ml-marketplace-module .ml-marketplace-sell-layout {
   display: grid;
   flex: 1 1 auto;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
   gap: 1rem;
   min-width: 0;
   min-height: 0;
@@ -1089,14 +1089,14 @@
 }
 
 /* Transfer uses the same inventory/cart proportions and flow as Sell. */
-.ml-marketplace-transfer-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: var(--ml-space-3); }
+.ml-marketplace-transfer-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 240px); gap: var(--ml-space-3); }
 .ml-marketplace-transfer-layout > * { min-width: 0; }
 
 @container (max-width: 700px) { .ml-marketplace-transfer-layout { grid-template-columns: minmax(0, 1fr); } }
 
 /* Keep shopping-cart widths consistent across Marketplace tabs. */
-.ml-marketplace-module .ml-marketplace-buy-layout:has(.ml-marketplace-cart-panel) { display: grid; grid-template-columns: 220px minmax(0, 1fr) 30%; gap: var(--ml-space-3); }
-.ml-marketplace-module .ml-marketplace-buy-layout:has(.ml-marketplace-filter-column:not([open])) { grid-template-columns: 40px minmax(0, 1fr) 30%; }
+.ml-marketplace-module .ml-marketplace-buy-layout:has(.ml-marketplace-cart-panel) { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(200px, 240px); gap: var(--ml-space-3); }
+.ml-marketplace-module .ml-marketplace-buy-layout:has(.ml-marketplace-cart-panel):has(.ml-marketplace-filter-column:not([open])) { grid-template-columns: 40px minmax(0, 1fr) minmax(200px, 240px); }
 .ml-marketplace-source-column { width: 10rem; max-width: 10rem; }
 .ml-marketplace-source-column > .ml-truncate { width: 8rem; }
 @container (max-width: 700px) {

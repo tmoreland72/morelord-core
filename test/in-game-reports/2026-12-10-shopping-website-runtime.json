@@ -1,0 +1,8 @@
+{
+  "runtimeMatchesPriorDeployment": true,
+  "filesCompared": 224,
+  "scheduledHandlerPresent": true,
+  "cron": "*/15 * * * *",
+  "deployment": "da1987b2-9e30-4c52-870c-0e88309e0fe1",
+  "publishedScheduleVerified": true
+}

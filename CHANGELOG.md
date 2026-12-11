@@ -1,5 +1,13 @@
 # Morelord Core Changelog
 
+## 0.10.2
+
+### Shared catalog layout hotfix
+
+- Keep item links at their natural clickable width while expanding their surrounding item-cell space.
+- Cap Marketplace Buy, Sell, and Transfer carts at 240px beside listings and stack them below listings in narrow windows.
+- Use Core's opaque theme-aware cart footer so totals remain readable in light and dark themes.
+
 ## 0.10.1
 
 ### Fixed

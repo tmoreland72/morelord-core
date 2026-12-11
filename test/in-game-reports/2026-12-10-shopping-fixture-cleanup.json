@@ -1,0 +1,162 @@
+{
+  "apply": true,
+  "settings": 9,
+  "canonical": "eeQVENR3KaqEZThB",
+  "nonFixtureDataEqual": true,
+  "removed": 8,
+  "before": [
+    {
+      "key": "morelord-core.locations",
+      "user": null,
+      "value": "{\"iaSCLpRNpVuhz0bT\":{\"id\":\"iaSCLpRNpVuhz0bT\",\"name\":\"Emberwood Village\",\"settlementType\":\"hamlet\",\"sceneIds\":[\"7YArIHOJwr99yp3Z\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"59hSrD3LhT0jH6lk\":{\"id\":\"59hSrD3LhT0jH6lk\",\"name\":\"Spokes Smithy\",\"settlementType\":\"other\",\"sceneIds\":[\"p2fWbHjnohqtfZhG\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"minR448fPP262eQ6\":{\"id\":\"minR448fPP262eQ6\",\"name\":\"Camp Dawn\",\"settlementType\":\"other\",\"sceneIds\":[\"QuFk7ZCleMtA93ZJ\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"rare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"rare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"STMmyXQWncD3TyIK\":{\"id\":\"STMmyXQWncD3TyIK\",\"name\":\"Neverwinter\",\"settlementType\":\"city\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"3xzVNXmS4XxTiNt2\":{\"id\":\"3xzVNXmS4XxTiNt2\",\"name\":\"Phandalin\",\"settlementType\":\"hamlet\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"common\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"EcH7eEHfDYvirN2q\":{\"id\":\"EcH7eEHfDYvirN2q\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"ieR3J7eykSxBiKuR\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"T5HoV0V3igbEgqqY\":{\"id\":\"T5HoV0V3igbEgqqY\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"lrh70cr4UhsPKnjD\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}}}",
+      "_id": "EWVyAeKsRjXkflOG",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "createdTime": 1796947752661,
+        "modifiedTime": 1796948100263,
+        "lastModifiedBy": "Hs8pukOuDjodrN8f",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "key": "morelord-core.locations",
+      "user": null,
+      "value": "{\"iaSCLpRNpVuhz0bT\":{\"id\":\"iaSCLpRNpVuhz0bT\",\"name\":\"Emberwood Village\",\"settlementType\":\"hamlet\",\"sceneIds\":[\"7YArIHOJwr99yp3Z\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"59hSrD3LhT0jH6lk\":{\"id\":\"59hSrD3LhT0jH6lk\",\"name\":\"Spokes Smithy\",\"settlementType\":\"other\",\"sceneIds\":[\"p2fWbHjnohqtfZhG\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"minR448fPP262eQ6\":{\"id\":\"minR448fPP262eQ6\",\"name\":\"Camp Dawn\",\"settlementType\":\"other\",\"sceneIds\":[\"QuFk7ZCleMtA93ZJ\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"rare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"rare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"STMmyXQWncD3TyIK\":{\"id\":\"STMmyXQWncD3TyIK\",\"name\":\"Neverwinter\",\"settlementType\":\"city\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"3xzVNXmS4XxTiNt2\":{\"id\":\"3xzVNXmS4XxTiNt2\",\"name\":\"Phandalin\",\"settlementType\":\"hamlet\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"common\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"EcH7eEHfDYvirN2q\":{\"id\":\"EcH7eEHfDYvirN2q\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"ieR3J7eykSxBiKuR\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"T5HoV0V3igbEgqqY\":{\"id\":\"T5HoV0V3igbEgqqY\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"lrh70cr4UhsPKnjD\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"MyDF5ihqdphq4aFQ\":{\"id\":\"MyDF5ihqdphq4aFQ\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"C6MtQ20OD0bn2TiL\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}}}",
+      "_id": "QpC5vd6toboPaHbN",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "createdTime": 1796948013658,
+        "modifiedTime": 1796948013658,
+        "lastModifiedBy": "Hs8pukOuDjodrN8f",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "key": "morelord-core.locations",
+      "user": null,
+      "value": "{\"iaSCLpRNpVuhz0bT\":{\"id\":\"iaSCLpRNpVuhz0bT\",\"name\":\"Emberwood Village\",\"settlementType\":\"hamlet\",\"sceneIds\":[\"7YArIHOJwr99yp3Z\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"59hSrD3LhT0jH6lk\":{\"id\":\"59hSrD3LhT0jH6lk\",\"name\":\"Spokes Smithy\",\"settlementType\":\"other\",\"sceneIds\":[\"p2fWbHjnohqtfZhG\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"minR448fPP262eQ6\":{\"id\":\"minR448fPP262eQ6\",\"name\":\"Camp Dawn\",\"settlementType\":\"other\",\"sceneIds\":[\"QuFk7ZCleMtA93ZJ\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"rare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"rare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"STMmyXQWncD3TyIK\":{\"id\":\"STMmyXQWncD3TyIK\",\"name\":\"Neverwinter\",\"settlementType\":\"city\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"3xzVNXmS4XxTiNt2\":{\"id\":\"3xzVNXmS4XxTiNt2\",\"name\":\"Phandalin\",\"settlementType\":\"hamlet\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"common\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"EcH7eEHfDYvirN2q\":{\"id\":\"EcH7eEHfDYvirN2q\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"ieR3J7eykSxBiKuR\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}}}",
+      "_id": "YmIhrCD2W7m1x0Eu",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "createdTime": 1796947617826,
+        "modifiedTime": 1796947617826,
+        "lastModifiedBy": "Hs8pukOuDjodrN8f",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "key": "morelord-core.locations",
+      "user": null,
+      "value": "{\"iaSCLpRNpVuhz0bT\":{\"id\":\"iaSCLpRNpVuhz0bT\",\"name\":\"Emberwood Village\",\"settlementType\":\"hamlet\",\"sceneIds\":[\"7YArIHOJwr99yp3Z\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"59hSrD3LhT0jH6lk\":{\"id\":\"59hSrD3LhT0jH6lk\",\"name\":\"Spokes Smithy\",\"settlementType\":\"other\",\"sceneIds\":[\"p2fWbHjnohqtfZhG\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"minR448fPP262eQ6\":{\"id\":\"minR448fPP262eQ6\",\"name\":\"Camp Dawn\",\"settlementType\":\"other\",\"sceneIds\":[\"QuFk7ZCleMtA93ZJ\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"rare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"rare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"STMmyXQWncD3TyIK\":{\"id\":\"STMmyXQWncD3TyIK\",\"name\":\"Neverwinter\",\"settlementType\":\"city\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"3xzVNXmS4XxTiNt2\":{\"id\":\"3xzVNXmS4XxTiNt2\",\"name\":\"Phandalin\",\"settlementType\":\"hamlet\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"common\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"EcH7eEHfDYvirN2q\":{\"id\":\"EcH7eEHfDYvirN2q\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"ieR3J7eykSxBiKuR\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"T5HoV0V3igbEgqqY\":{\"id\":\"T5HoV0V3igbEgqqY\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"lrh70cr4UhsPKnjD\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"wLs0Av8GxwCAhfzz\":{\"id\":\"wLs0Av8GxwCAhfzz\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"dGqVsPtzRhaBmwaw\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}}}",
+      "_id": "cSWAk6OoRdxyox7c",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "createdTime": 1796947920858,
+        "modifiedTime": 1796947920858,
+        "lastModifiedBy": "Hs8pukOuDjodrN8f",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "key": "morelord-core.locations",
+      "user": null,
+      "value": "{\"iaSCLpRNpVuhz0bT\":{\"id\":\"iaSCLpRNpVuhz0bT\",\"name\":\"Emberwood Village\",\"settlementType\":\"hamlet\",\"sceneIds\":[\"7YArIHOJwr99yp3Z\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"59hSrD3LhT0jH6lk\":{\"id\":\"59hSrD3LhT0jH6lk\",\"name\":\"Spokes Smithy\",\"settlementType\":\"other\",\"sceneIds\":[\"p2fWbHjnohqtfZhG\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"minR448fPP262eQ6\":{\"id\":\"minR448fPP262eQ6\",\"name\":\"Camp Dawn\",\"settlementType\":\"other\",\"sceneIds\":[\"QuFk7ZCleMtA93ZJ\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"rare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"rare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"STMmyXQWncD3TyIK\":{\"id\":\"STMmyXQWncD3TyIK\",\"name\":\"Neverwinter\",\"settlementType\":\"city\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"3xzVNXmS4XxTiNt2\":{\"id\":\"3xzVNXmS4XxTiNt2\",\"name\":\"Phandalin\",\"settlementType\":\"hamlet\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"common\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}}}",
+      "_id": "eeQVENR3KaqEZThB",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": 1788137961179,
+        "modifiedTime": 1793656810224,
+        "lastModifiedBy": "ALZYxRDAgwz0gj2K",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "key": "morelord-core.locations",
+      "user": null,
+      "value": "{\"iaSCLpRNpVuhz0bT\":{\"id\":\"iaSCLpRNpVuhz0bT\",\"name\":\"Emberwood Village\",\"settlementType\":\"hamlet\",\"sceneIds\":[\"7YArIHOJwr99yp3Z\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"59hSrD3LhT0jH6lk\":{\"id\":\"59hSrD3LhT0jH6lk\",\"name\":\"Spokes Smithy\",\"settlementType\":\"other\",\"sceneIds\":[\"p2fWbHjnohqtfZhG\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"minR448fPP262eQ6\":{\"id\":\"minR448fPP262eQ6\",\"name\":\"Camp Dawn\",\"settlementType\":\"other\",\"sceneIds\":[\"QuFk7ZCleMtA93ZJ\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"rare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"rare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"STMmyXQWncD3TyIK\":{\"id\":\"STMmyXQWncD3TyIK\",\"name\":\"Neverwinter\",\"settlementType\":\"city\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"3xzVNXmS4XxTiNt2\":{\"id\":\"3xzVNXmS4XxTiNt2\",\"name\":\"Phandalin\",\"settlementType\":\"hamlet\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"common\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"JtRJwJ7TB8ZylBKI\":{\"id\":\"JtRJwJ7TB8ZylBKI\",\"name\":\"Rare market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"XmPItEZyPOebPkCw\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"rare\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}}}",
+      "_id": "fkgMeTof0Nd82i88",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "createdTime": 1796947617918,
+        "modifiedTime": 1796947617918,
+        "lastModifiedBy": "Hs8pukOuDjodrN8f",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "key": "morelord-core.locations",
+      "user": null,
+      "value": "{\"iaSCLpRNpVuhz0bT\":{\"id\":\"iaSCLpRNpVuhz0bT\",\"name\":\"Emberwood Village\",\"settlementType\":\"hamlet\",\"sceneIds\":[\"7YArIHOJwr99yp3Z\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"59hSrD3LhT0jH6lk\":{\"id\":\"59hSrD3LhT0jH6lk\",\"name\":\"Spokes Smithy\",\"settlementType\":\"other\",\"sceneIds\":[\"p2fWbHjnohqtfZhG\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"minR448fPP262eQ6\":{\"id\":\"minR448fPP262eQ6\",\"name\":\"Camp Dawn\",\"settlementType\":\"other\",\"sceneIds\":[\"QuFk7ZCleMtA93ZJ\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"rare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"rare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"STMmyXQWncD3TyIK\":{\"id\":\"STMmyXQWncD3TyIK\",\"name\":\"Neverwinter\",\"settlementType\":\"city\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"3xzVNXmS4XxTiNt2\":{\"id\":\"3xzVNXmS4XxTiNt2\",\"name\":\"Phandalin\",\"settlementType\":\"hamlet\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"common\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"EcH7eEHfDYvirN2q\":{\"id\":\"EcH7eEHfDYvirN2q\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"ieR3J7eykSxBiKuR\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"T5HoV0V3igbEgqqY\":{\"id\":\"T5HoV0V3igbEgqqY\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"lrh70cr4UhsPKnjD\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"ICtGlx5mDXrAahSs\":{\"id\":\"ICtGlx5mDXrAahSs\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"sC93c47lQewW8Ib3\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}}}",
+      "_id": "rSm7bT2VmLiwSmiH",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "createdTime": 1796947835634,
+        "modifiedTime": 1796947835634,
+        "lastModifiedBy": "Hs8pukOuDjodrN8f",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "key": "morelord-core.locations",
+      "user": null,
+      "value": "{\"iaSCLpRNpVuhz0bT\":{\"id\":\"iaSCLpRNpVuhz0bT\",\"name\":\"Emberwood Village\",\"settlementType\":\"hamlet\",\"sceneIds\":[\"7YArIHOJwr99yp3Z\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"59hSrD3LhT0jH6lk\":{\"id\":\"59hSrD3LhT0jH6lk\",\"name\":\"Spokes Smithy\",\"settlementType\":\"other\",\"sceneIds\":[\"p2fWbHjnohqtfZhG\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"minR448fPP262eQ6\":{\"id\":\"minR448fPP262eQ6\",\"name\":\"Camp Dawn\",\"settlementType\":\"other\",\"sceneIds\":[\"QuFk7ZCleMtA93ZJ\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"rare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"rare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"STMmyXQWncD3TyIK\":{\"id\":\"STMmyXQWncD3TyIK\",\"name\":\"Neverwinter\",\"settlementType\":\"city\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"3xzVNXmS4XxTiNt2\":{\"id\":\"3xzVNXmS4XxTiNt2\",\"name\":\"Phandalin\",\"settlementType\":\"hamlet\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"common\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"EcH7eEHfDYvirN2q\":{\"id\":\"EcH7eEHfDYvirN2q\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"ieR3J7eykSxBiKuR\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"BqO5GKPFL8jemH3f\":{\"id\":\"BqO5GKPFL8jemH3f\",\"name\":\"Rare market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"xxs725m7j01EYGc5\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"rare\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}}}",
+      "_id": "sE2InNH23yZLC2r1",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "createdTime": 1796947752786,
+        "modifiedTime": 1796947752786,
+        "lastModifiedBy": "Hs8pukOuDjodrN8f",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "key": "morelord-core.locations",
+      "user": null,
+      "value": "{\"iaSCLpRNpVuhz0bT\":{\"id\":\"iaSCLpRNpVuhz0bT\",\"name\":\"Emberwood Village\",\"settlementType\":\"hamlet\",\"sceneIds\":[\"7YArIHOJwr99yp3Z\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"59hSrD3LhT0jH6lk\":{\"id\":\"59hSrD3LhT0jH6lk\",\"name\":\"Spokes Smithy\",\"settlementType\":\"other\",\"sceneIds\":[\"p2fWbHjnohqtfZhG\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"uncommon\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"minR448fPP262eQ6\":{\"id\":\"minR448fPP262eQ6\",\"name\":\"Camp Dawn\",\"settlementType\":\"other\",\"sceneIds\":[\"QuFk7ZCleMtA93ZJ\"],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"rare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"rare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"STMmyXQWncD3TyIK\":{\"id\":\"STMmyXQWncD3TyIK\",\"name\":\"Neverwinter\",\"settlementType\":\"city\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"marketplace\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"veryRare\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"3xzVNXmS4XxTiNt2\":{\"id\":\"3xzVNXmS4XxTiNt2\",\"name\":\"Phandalin\",\"settlementType\":\"hamlet\",\"sceneIds\":[],\"capabilities\":[{\"type\":\"forge\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"workshop\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"temple\",\"tier\":\"common\",\"specialty\":null,\"source\":null},{\"type\":\"alchemist\",\"tier\":\"common\",\"specialty\":null,\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"EcH7eEHfDYvirN2q\":{\"id\":\"EcH7eEHfDYvirN2q\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"ieR3J7eykSxBiKuR\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"T5HoV0V3igbEgqqY\":{\"id\":\"T5HoV0V3igbEgqqY\",\"name\":\"Common market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"lrh70cr4UhsPKnjD\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"common\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}},\"lrF353ALcR7Yn1lL\":{\"id\":\"lrF353ALcR7Yn1lL\",\"name\":\"Rare market regression\",\"settlementType\":\"town\",\"sceneIds\":[\"tVuQAErRRW9u8NDO\"],\"capabilities\":[{\"type\":\"marketplace\",\"tier\":\"rare\",\"specialty\":[],\"source\":null}],\"notes\":\"\",\"metadata\":{}}}",
+      "_id": "zlOTCME49gCR8SeD",
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.2",
+        "createdTime": 1796947835766,
+        "modifiedTime": 1796947835766,
+        "lastModifiedBy": "Hs8pukOuDjodrN8f",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ]
+}
