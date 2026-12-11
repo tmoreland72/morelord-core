@@ -642,3 +642,8 @@ The shared `ui.numberControl` also accepts `layout: 'stacked'` for a labeled num
 `ui.openChatMessage(message, renderOptions)` can route a native chat card to the originating detached browser. Without explicit options it follows the focused native window; sizing and stacking use that window’s viewport. Message visibility and request identity remain unchanged. Game Master’s pending-request opener supplies its panel’s host window.
 
 `ui.createCollapsibleSection` accepts `compact: true` for a plain, single-line disclosure label without the standard section heading or description; the default remains unchanged. Saved Game Master Situation cards use this variant. Core’s `ml-field-action-row` places a labeled control and a natural-width action button side by side, aligned at their bottom edges; reward recipient and Award Rewards consume this component.
+
+
+## Shared catalog hotfix
+
+Core 0.10.2 keeps catalog item links at their natural width while the surrounding item-cell space expands. Marketplace Buy, Sell, and Transfer carts are capped at 240px beside listings and stack at narrow widths. Cart footers use the opaque theme-aware footer token. Marketplace and the Game Master reward picker consume the same shared catalog.

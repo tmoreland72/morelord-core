@@ -4,7 +4,7 @@ description: Connect a Foundry VTT world to Morelord Gaming and manage shared pr
 slug: morelord-core
 product: morelord-core
 audience: game-master
-version: 0.10.1
+version: 0.10.2
 foundry: 14
 ---
 
@@ -659,4 +659,9 @@ The shared `ui.numberControl` also accepts `layout: 'stacked'` for a labeled num
 
 ### Compact catalog variant selectors (version 0.10.1)
 
-The shared item catalog gives item-name links the available row width. Where a consumer offers equipment variants, the compact selector aligns to the right edge of the item cell. Reward selection continues to use the same shared item rows without adding equipment-variant controls.
+The shared item catalog gives the item-cell space the available row width while keeping item-name links at their natural clickable width. Where a consumer offers equipment variants, the compact selector aligns to the right edge of the item cell. Reward selection continues to use the same shared item rows without adding equipment-variant controls.
+
+
+## Shared catalog layout correction
+
+Core 0.10.2 caps Marketplace Buy, Sell, and Transfer carts at 240px beside their listings and stacks them below listings in narrow windows. The Game Master reward picker consumes the same shared catalog. Cart footers use Core's opaque footer token in both themes.
