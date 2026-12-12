@@ -1,5 +1,12 @@
 # Morelord Core Changelog
 
+## 0.10.3
+
+### Fixes
+
+- Core's background-render guard and Game Master's tray patches now share Core's libWrapper-aware method registration. Background refreshes restore inherited focus methods.
+- libWrapper remains optional; worlds without it retain the existing window behavior.
+
 ## 0.10.2
 
 ### Fixed
