@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-12-12T17:10:02.446Z",
+  "workflows": {
+    "core": 49000203835,
+    "gameMaster": 49000327066,
+    "documentation": 49001320918
+  },
+  "modules": [
+    {
+      "id": "morelord-core",
+      "version": "0.10.3",
+      "manifestUrl": "https://raw.githubusercontent.com/tmoreland72/morelord-core/main/module.json",
+      "listingUrl": "https://foundryvtt.com/packages/morelord-core",
+      "documentationUrl": "https://morelordgaming.com/docs/morelord-core",
+      "manifestVersion": "0.10.3",
+      "compatibility": {
+        "minimum": "13",
+        "verified": "14.371"
+      },
+      "checks": {
+        "manifestVersion": true,
+        "verifiedBuild": true,
+        "foundryListing": true,
+        "guideVersion": true,
+        "guideBehavior": true,
+        "coreDependency": true
+      }
+    },
+    {
+      "id": "morelord-game-master",
+      "version": "0.6.3",
+      "manifestUrl": "https://raw.githubusercontent.com/tmoreland72/morelord-game-master/main/module.json",
+      "listingUrl": "https://foundryvtt.com/packages/morelord-game-master",
+      "documentationUrl": "https://morelordgaming.com/docs/morelord-game-master",
+      "manifestVersion": "0.6.3",
+      "compatibility": {
+        "minimum": "14",
+        "verified": "14.371"
+      },
+      "coreMinimum": "0.10.3",
+      "checks": {
+        "manifestVersion": true,
+        "verifiedBuild": true,
+        "foundryListing": true,
+        "guideVersion": true,
+        "guideBehavior": true,
+        "coreDependency": true
+      }
+    }
+  ],
+  "feedChecks": [
+    {
+      "id": "morelord-core",
+      "version": "0.10.3",
+      "present": true
+    },
+    {
+      "id": "morelord-game-master",
+      "version": "0.6.3",
+      "present": true
+    }
+  ],
+  "websiteRuntime": {
+    "filesCompared": 224,
+    "different": []
+  },
+  "ok": true
+}

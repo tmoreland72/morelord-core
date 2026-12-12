@@ -1,0 +1,42 @@
+{
+  "morelord-core": {
+    "version": "0.10.3",
+    "compatibility": {
+      "minimum": "13",
+      "verified": "14.371"
+    },
+    "archiveSha256": "f16ff20a08c44d54a22462fe975cecb46effafc97db369b36265770a4be79bcc",
+    "testedSourcesMatch": {
+      "scripts/ui/method-wrapper.js": true,
+      "scripts/ui/background-render.js": true
+    },
+    "changelogAtRoot": true,
+    "tmpExcluded": true,
+    "notesExcluded": true
+  },
+  "morelord-game-master": {
+    "version": "0.6.3",
+    "compatibility": {
+      "minimum": "14",
+      "verified": "14.371"
+    },
+    "archiveSha256": "3c23d009c4bc280b7acd363a923c72b6e775a637de48dc6decd9fa24367b1418",
+    "testedSourcesMatch": {
+      "scripts/tray-stack.mjs": true
+    },
+    "changelogAtRoot": true,
+    "tmpExcluded": true,
+    "notesExcluded": true
+  },
+  "offlineReleaseChecks": {
+    "corePassed": 289,
+    "gameMasterPassed": 181,
+    "designSystemModulesPassed": 7
+  },
+  "latestStableFoundry": {
+    "version": "14.371",
+    "officialSource": "https://foundryvtt.com/releases/",
+    "checkedOn": "2026-12-12"
+  },
+  "ok": true
+}
