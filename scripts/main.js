@@ -63,7 +63,6 @@ import { itemCard } from "./ui/item-card.js";
 import { deleriumSearch } from "./services/delerium-search.js";
 
 const MODULE_ID = "morelord-core";
-guardApplicationRender(globalThis.foundry?.applications?.api?.ApplicationV2);
 const sourceFilter = new Dnd5eSourceFilterService();
 
 function publishedSources() {
@@ -624,6 +623,7 @@ class MorelordDiscordApp extends ApplicationV2 {
 }
 
 Hooks.once("init", () => {
+  guardApplicationRender(globalThis.foundry?.applications?.api?.ApplicationV2);
   registerDisabledTooltipHelper();
   const coreModule = game.modules.get(MODULE_ID);
   if (coreModule) {

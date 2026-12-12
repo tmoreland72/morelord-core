@@ -1,0 +1,1449 @@
+{
+  "baseline": false,
+  "environment": {
+    "world": "dev1",
+    "foundry": "14.371",
+    "system": "6.1.2",
+    "modules": [
+      {
+        "id": "3ds-atlas",
+        "version": "1.7.5"
+      },
+      {
+        "id": "asset-librarian",
+        "version": "1.5.6"
+      },
+      {
+        "id": "autoanimations",
+        "version": "8.0.8"
+      },
+      {
+        "id": "automated-conditions-5e",
+        "version": "14.612.3.2"
+      },
+      {
+        "id": "blfx-assets-pack01",
+        "version": "1.0.35"
+      },
+      {
+        "id": "blfx-assets-pack02",
+        "version": "1.0.4"
+      },
+      {
+        "id": "boss-loot-adventures-premium",
+        "version": "2.3.3"
+      },
+      {
+        "id": "boss-loot-assets-premium",
+        "version": "3.6.3"
+      },
+      {
+        "id": "campaign-codex",
+        "version": "6.9.971"
+      },
+      {
+        "id": "dae",
+        "version": "14.6.11"
+      },
+      {
+        "id": "demon-queen-awakens",
+        "version": "6.0.0"
+      },
+      {
+        "id": "dice-so-nice",
+        "version": "6.4.6"
+      },
+      {
+        "id": "dnd-arcana-unleashed",
+        "version": "1.0.2"
+      },
+      {
+        "id": "dnd-dungeon-masters-guide",
+        "version": "3.0.0"
+      },
+      {
+        "id": "dnd-monster-manual",
+        "version": "1.4.0"
+      },
+      {
+        "id": "dnd-players-handbook",
+        "version": "3.0.0"
+      },
+      {
+        "id": "dnd-ravenloft-horrors-within",
+        "version": "2.0.0"
+      },
+      {
+        "id": "dnd-world-warcraft",
+        "version": "1.1.0"
+      },
+      {
+        "id": "dnd5e-animations",
+        "version": "3.3.0"
+      },
+      {
+        "id": "drakkenheim-core",
+        "version": "3.0.0"
+      },
+      {
+        "id": "drakkenheim-monsters",
+        "version": "2.0.1"
+      },
+      {
+        "id": "drakkenheim-scgd",
+        "version": "3.0.0"
+      },
+      {
+        "id": "fa-battlemaps",
+        "version": "1.2.36"
+      },
+      {
+        "id": "fxmaster",
+        "version": "8.5.1"
+      },
+      {
+        "id": "fxmaster-plus",
+        "version": "1.1.17"
+      },
+      {
+        "id": "gm-vision",
+        "version": "2.0.5"
+      },
+      {
+        "id": "grim-hollow-core",
+        "version": "3.0.0"
+      },
+      {
+        "id": "grim-hollow-players-guide",
+        "version": "2.0.2"
+      },
+      {
+        "id": "heliana-core",
+        "version": "2.4.2"
+      },
+      {
+        "id": "hero-mancer",
+        "version": "3.4.6"
+      },
+      {
+        "id": "house-divided",
+        "version": "5.0.2"
+      },
+      {
+        "id": "lib-wrapper",
+        "version": "1.13.5.1"
+      },
+      {
+        "id": "mage-hand-press-core",
+        "version": "2.3.0"
+      },
+      {
+        "id": "mage-hand-press-valdas-spire-of-secrets",
+        "version": "2.3.0"
+      },
+      {
+        "id": "mini-rolltable",
+        "version": "0.2.6"
+      },
+      {
+        "id": "mini-scene-navigation",
+        "version": "0.5.1"
+      },
+      {
+        "id": "mini-spell-picker",
+        "version": "0.3.9"
+      },
+      {
+        "id": "mini-tweaks",
+        "version": "0.3.4"
+      },
+      {
+        "id": "mini-uploader",
+        "version": "3.5"
+      },
+      {
+        "id": "monks-active-tiles",
+        "version": "14.01"
+      },
+      {
+        "id": "monks-combat-details",
+        "version": "14.03"
+      },
+      {
+        "id": "monks-little-details",
+        "version": "14.01"
+      },
+      {
+        "id": "monks-sound-enhancements",
+        "version": "14.01"
+      },
+      {
+        "id": "morelord-character-export",
+        "version": "0.3.8"
+      },
+      {
+        "id": "morelord-compendium",
+        "version": "1.1.0"
+      },
+      {
+        "id": "morelord-core",
+        "version": "0.10.1"
+      },
+      {
+        "id": "morelord-craftworks",
+        "version": "0.6.0"
+      },
+      {
+        "id": "morelord-downtime",
+        "version": "0.4.0"
+      },
+      {
+        "id": "morelord-encounters",
+        "version": "0.5.0"
+      },
+      {
+        "id": "morelord-game-master",
+        "version": "0.6.2"
+      },
+      {
+        "id": "morelord-journeys",
+        "version": "0.7.0"
+      },
+      {
+        "id": "morelord-marketplace",
+        "version": "0.13.1"
+      },
+      {
+        "id": "plutonium",
+        "version": "2.20.7.v14"
+      },
+      {
+        "id": "psfx-ambience",
+        "version": "0.13.0"
+      },
+      {
+        "id": "psfx-music",
+        "version": "0.3.0"
+      },
+      {
+        "id": "psfx-patreon",
+        "version": "0.18.0"
+      },
+      {
+        "id": "quick-insert",
+        "version": "3.8.0"
+      },
+      {
+        "id": "sequencer",
+        "version": "4.3.2"
+      },
+      {
+        "id": "socketlib",
+        "version": "v1.1.4"
+      },
+      {
+        "id": "tagger",
+        "version": "1.6.0"
+      },
+      {
+        "id": "tidy5e-sheet",
+        "version": "15.1.2"
+      },
+      {
+        "id": "token-action-hud-core",
+        "version": "2.1.2"
+      },
+      {
+        "id": "token-action-hud-dnd5e",
+        "version": "2.2.0"
+      },
+      {
+        "id": "vision-5e",
+        "version": "3.2.3"
+      },
+      {
+        "id": "vtta-tokenizer",
+        "version": "5.1.0"
+      },
+      {
+        "id": "wgtngm-light-switch",
+        "version": "1.2.2"
+      },
+      {
+        "id": "wgtngm-mini-edit",
+        "version": "0.7.7"
+      },
+      {
+        "id": "wm5e",
+        "version": "14.610.2"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "core.window-patches-with-monks",
+      "status": "pass",
+      "durationMs": 2041
+    },
+    {
+      "id": "morelord-game-master.panel-layout",
+      "status": "pass",
+      "durationMs": 1009
+    },
+    {
+      "id": "morelord-game-master.panel-layout",
+      "status": "pass",
+      "durationMs": 944
+    },
+    {
+      "id": "core.all-global-window-patches-registered",
+      "status": "pass"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype.isExpiryEvent",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.expirySupportsDuration",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype.getDurationParts",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype.getSheetContext",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype.richTooltip",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype._prepareDuration",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype.getSpecialDurationParts",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Actor.documentClass.prototype.applyActiveEffects",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype.shouldApplyChange",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.applyChange",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Actor.documentClass.prototype.prepareData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype.isSuppressed",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype.getReplacementData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Actor.documentClass.prototype.prepareBaseData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "dnd5e.dataModels.actor.CreatureTemplate.prototype.prepareSkill",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "Roll.replaceFormulaData",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Actor.documentClass.prototype.getRollData",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype._preCreate",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Item.documentClass.prototype._preCreate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Actor.documentClass.prototype._preCreate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype._preDelete",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass.prototype._preUpdate",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Item.documentClass._onCreateOperation",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass._onCreateOperation",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Item.documentClass._onUpdateOperation",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass._onUpdateOperation",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Item.documentClass._onDeleteOperation",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActiveEffect.documentClass._onDeleteOperation",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Actor.documentClass._onCreateOperation",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Actor.documentClass._onUpdateOperation",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.ActorDelta.documentClass._onUpdateOperation",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "fa-battlemaps",
+      "target": "foundry.applications.sidebar.apps.Compendium.prototype._getEntryContextOptions",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "fa-battlemaps",
+      "target": "foundry.applications.sidebar.tabs.CompendiumDirectory.prototype._getEntryContextOptions",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.applications.sheets.WallConfig.prototype._prepareSubmitData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.applications.ux.TextEditor.prototype.constructor.truncateText",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.applications.elements.HTMLStringTagsElement.prototype.constructor.renderTag",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-combat-details",
+      "target": "Combat.prototype.nextTurn",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-combat-details",
+      "target": "foundry.documents.Combatant.prototype.getInitiativeRoll",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-combat-details",
+      "target": "CONFIG.Item.documentClass.prototype.use",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-combat-details",
+      "target": "foundry.applications.apps.CombatTrackerConfig.prototype._onSubmitForm",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-combat-details",
+      "target": "Combat.prototype.startCombat",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-combat-details",
+      "target": "Combat.prototype.rollInitiative",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-combat-details",
+      "target": "TokenDocument.prototype.constructor.deleteCombatants",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-combat-details",
+      "target": "foundry.applications.sidebar.tabs.CombatTracker.prototype.setPosition",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-combat-details",
+      "target": "CONFIG.Combat.documentClass.prototype._sortCombatants",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-little-details",
+      "target": "foundry.applications.sidebar.tabs.CompendiumDirectory.prototype._onSearchFilter",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-little-details",
+      "target": "foundry.applications.hud.TokenHUD.prototype._getStatusEffectChoices",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-little-details",
+      "target": "foundry.canvas.layers.TokenLayer.prototype.releaseAll",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-little-details",
+      "target": "foundry.canvas.groups.EffectsCanvasGroup.prototype.animateDarkness",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-little-details",
+      "target": "foundry.canvas.placeables.Token.prototype._getDragConstrainOptions",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-little-details",
+      "target": "foundry.applications.api.DocumentSheetV2.prototype._renderFrame",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-little-details",
+      "target": "foundry.applications.sidebar.tabs.ChatLog.prototype.notify",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-little-details",
+      "target": "foundry.applications.sidebar.tabs.ActorDirectory.prototype.renderPopout",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-little-details",
+      "target": "foundry.applications.api.ApplicationV2.prototype.setPosition",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-core",
+      "target": "foundry.applications.api.ApplicationV2.prototype.render",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.data.fields.DocumentUUIDField.prototype._validateType",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.applications.ux.TextEditor.implementation._createContentLink",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.applications.ux.TextEditor.implementation.getContentLink",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "dnd5e.dataModels.activity.CastActivityData.schema",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "dnd5e.dataModels.advancement.ItemGrantConfigurationData.schema",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "CONFIG.Actor.documentClass.prototype.getRollData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "sequencer",
+      "target": "PIXI.BaseImageResource.prototype.upload",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.Tile.prototype._onUpdate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.Drawing.prototype._onUpdate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.AmbientLight.prototype._onUpdate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.AmbientSound.prototype._onUpdate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.Note.prototype._onUpdate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.TokenLayer.prototype.releaseAll",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.TilesLayer.prototype._onDropData",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.Tile.prototype.constructor.createPreview",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.Tile.prototype.draw",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.Token.prototype.draw",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.containers.DoorControl.prototype._onMouseDown",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.applications.sidebar.tabs.PlaylistDirectory.prototype._onClickEntry",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.TokenLayer.prototype._onClickLeft",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.TokenLayer.prototype._onClickRight",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.TokenLayer.prototype._onClickLeft2",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.TokenLayer.prototype._onClickRight2",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.TilesLayer.prototype._onClickLeft",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.DrawingsLayer.prototype._onClickLeft",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.WallsLayer.prototype._onClickLeft",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.LightingLayer.prototype._onClickLeft",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.SoundsLayer.prototype._onClickLeft",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.RegionLayer.prototype._onClickLeft",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.NotesLayer.prototype._onClickLeft",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.TilesLayer.prototype._deactivate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.layers.TilesLayer.prototype._draw",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "CONFIG.ui.actors.prototype._onClickEntry",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "CONFIG.ui.items.prototype._onClickEntry",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "CONFIG.ui.journal.prototype._onClickEntry",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "CONFIG.ui.scenes.prototype._onClickEntry",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "CONFIG.ui.macros.prototype._onClickEntry",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "CONFIG.ui.tables.prototype._onClickEntry",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.applications.sidebar.apps.Compendium.prototype._onClickEntry",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.applications.sheets.WallConfig.prototype._processSubmitData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.helpers.interaction.ClientKeybindings.prototype._registerCoreKeybindings",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.AmbientLight.prototype._onClickLeft",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.AmbientSound.prototype._onClickLeft",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.MeasuredTemplate.prototype._onClickLeft",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "monks-active-tiles",
+      "target": "foundry.canvas.placeables.Note.prototype._onClickLeft",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.applications.sidebar.tabs.ActorDirectory.prototype._onDrop",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.applications.sidebar.apps.Compendium.prototype._onDrop",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "dae",
+      "target": "CONFIG.Actor.documentClass.prototype._prepareArmorClassAttribution",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-encounters",
+      "target": "CONFIG.Combat.documentClass.prototype._sortCombatants",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-encounters",
+      "target": "CONFIG.Combat.documentClass.prototype.rollInitiative",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "morelord-encounters",
+      "target": "CONFIG.Combat.documentClass.prototype.startCombat",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-encounters",
+      "target": "CONFIG.Combat.documentClass.prototype.nextRound",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-encounters",
+      "target": "CONFIG.Combat.documentClass.prototype.nextTurn",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "CONFIG.Actor.sheetClasses.character[\"dnd5e.Tidy5eCharacterSheetQuadrone\"].cls.prototype.findItem",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "CONFIG.Actor.sheetClasses.character[\"dnd5e.Tidy5eCharacterSheetQuadrone\"].cls.__proto__.prototype._onDrop",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "CONFIG.Actor.sheetClasses.npc[\"dnd5e.Tidy5eNpcSheetQuadrone\"].cls.__proto__.prototype._onDrop",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "CONFIG.Actor.sheetClasses.group[\"dnd5e.Tidy5eGroupSheetQuadrone\"].cls.__proto__.prototype._onDrop",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "CONFIG.Actor.sheetClasses.encounter[\"dnd5e.Tidy5eEncounterSheetQuadrone\"].cls.__proto__.prototype._onDrop",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "ui.notifications.notify",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.dnd5e.documents.activity.SummonActivity.prototype.placeSummons",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.dnd5e.documents.activity.CastActivity.prototype.getCachedSpellData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.dnd5e.documents.activity.CastActivity.metadata.sheetClass.prototype._prepareContext",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.dnd5e.documents.activity.CastActivity.prototype.cachedSpell",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.dnd5e.tooltips._onTooltipActivate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.dnd5e.applications.actor.CharacterActorSheet.prototype._prepareItemFacility",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "CONFIG.Item.dataModels.facility.prototype.getSheetData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.canvas.placeables.Token.prototype.animate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "$.prototype.animate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "HTMLElement.prototype.animate",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.keyboard._processKeyboardContext",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.keyboard.hasFocus",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.applications.sheets.ActiveEffectConfig.prototype._initializeApplicationOptions",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.system.applications.actor.CharacterActorSheet.prototype._onDrop",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.system.applications.actor.CharacterActorSheet.prototype._initializeApplicationOptions",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.system.applications.actor.CharacterActorSheet.prototype._onDropCreateItems",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "CONFIG.Item.documentClass.prototype.getRollData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.system.registry.spellLists.forSpell",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "Folder.prototype._onClickDocumentLink",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "Item.prototype._onClickDocumentLink",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.applications.ux.TextEditor.implementation.getDragEventData",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.applications.elements.HTMLDocumentTagsElement.prototype._activateListeners",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.applications.sheets.NoteConfig.prototype._renderHTML",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "foundry.canvas.layers.NotesLayer.prototype._createPreview",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "game.settings.get",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "Actor.fromDropData",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "Item.fromDropData",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "JournalEntry.fromDropData",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "plutonium",
+      "target": "RollTable.fromDropData",
+      "type": {
+        "value": 2
+      }
+    },
+    {
+      "id": "morelord-game-master",
+      "target": "foundry.applications.api.ApplicationV2.prototype.bringToFront",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-game-master",
+      "target": "foundry.applications.api.ApplicationV2.prototype.setPosition",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-game-master",
+      "target": "foundry.applications.api.ApplicationV2.prototype.render",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-game-master",
+      "target": "foundry.applications.api.ApplicationV2.prototype.renderChild",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-game-master",
+      "target": "foundry.appv1.api.Application.prototype.bringToTop",
+      "type": {
+        "value": 1
+      }
+    },
+    {
+      "id": "morelord-game-master",
+      "target": "foundry.appv1.api.Application.prototype.setPosition",
+      "type": {
+        "value": 1
+      }
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "%cPlutonium color: #337ab7; font-weight: bold; | Dynamic effects using Active Effects (DAE) detected! Setting compatibility config: ui.isExpandActiveEffectConfig = false (was true). If you encounter unexpected issues, consider disabling either module.",
+    "%cPlutonium color: #337ab7; font-weight: bold; | Dynamic effects using Active Effects (DAE) detected! Setting compatibility config: ui.isExtendActiveEffectConfig = false (was true). If you encounter unexpected issues, consider disabling either module.",
+    "%cPlutonium color: #337ab7; font-weight: bold; | Plutonium backend not detected. Some features may be unavailable. If you have not attempted to install the backend mod (see: the module README), please ignore the above 404. Alternatively, you can disable the backend check in the config.",
+    "dae | Actor Eldrick Runeweaver system.bonuses.abilities.save deprecated use system.rolls.ability.save.bonus instead.",
+    "dae | Actor Eldrick Runeweaver system.bonuses.msak.attack deprecated use system.rolls.attack.msak.bonus instead.",
+    "dae | Actor Eldrick Runeweaver system.bonuses.rsak.attack deprecated use system.rolls.attack.rsak.bonus instead.",
+    "dae | Actor Grustan system.bonuses.rwak.attack deprecated use system.rolls.attack.rwak.bonus instead.",
+    "dae | Actor Scrap Reautomata system.bonuses.mwak.damage deprecated use system.rolls.damage.mwak.bonus instead.",
+    "Error: The renderChatMessage hook is deprecated. Please use renderChatMessageHTML instead, which now passes an HTMLElement argument instead of jQuery.\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "AC5E LOADED | v14.612.3.2 | dnd5e 6.1.2 | foundry 14.371",
+    "Automated Conditions 5e added the following (mainly) dnd5e hooks: [object Object]",
+    "automated-conditions-5e no migration needed",
+    "tidy5e-sheet | This feature is no longer supported. The API for it will be removed in a future Tidy version.",
+    "Automated Animations | A JB2A Module (Free OR Patreon) is REQUIRED for Automated Animations to Work ",
+    "Error: The renderChatMessage hook is deprecated. Please use renderChatMessageHTML instead, which now passes an HTMLElement argument instead of jQuery.\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: The renderChatMessage hook is deprecated. Please use renderChatMessageHTML instead, which now passes an HTMLElement argument instead of jQuery.\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: The renderChatMessage hook is deprecated. Please use renderChatMessageHTML instead, which now passes an HTMLElement argument instead of jQuery.\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: The V1 Application framework is deprecated, and will be removed in a later core software version. Please use the V2 version of the Application framework available under foundry.applications.api.ApplicationV2.\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 16",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Error: You are accessing the global \"_maxZ\" which is now namespaced under foundry.applications.api.ApplicationV2._maxZ\nDeprecated since Version 13\nBackwards-compatible support will be removed in Version 15",
+    "Foundry Virtual Tabletop requires usable window dimensions of 1024px by 768px or greater. The current dimensions of this window are 700px by 700px. You must enlarge the size of your window, or else some features of the software will not work properly. "
+  ],
+  "relevantConflicts": [],
+  "relevantWarnings": [],
+  "browserErrors": [],
+  "ok": true
+}

@@ -1,4 +1,4 @@
-const GUARDED = Symbol("morelordBackgroundRender");
+import {registerMethodWrapper} from "./method-wrapper.js";
 const suppressDepth = new WeakMap();
 const nativeBringToFront = new WeakMap();
 
@@ -23,7 +23,7 @@ export function renderInBackground(application, options = {}) {
 function suppressBringToFront(application) {
   const depth = suppressDepth.get(application) ?? 0;
   if (depth === 0) {
-    nativeBringToFront.set(application, application.bringToFront);
+    nativeBringToFront.set(application, Object.getOwnPropertyDescriptor(application, "bringToFront"));
     application.bringToFront = function keepBehind() {};
   }
   suppressDepth.set(application, depth + 1);
@@ -36,22 +36,21 @@ function restoreBringToFront(application) {
     return;
   }
   const original = nativeBringToFront.get(application);
-  if (original) application.bringToFront = original;
+  if (original) Object.defineProperty(application, "bringToFront", original);
+  else delete application.bringToFront;
   suppressDepth.delete(application);
   nativeBringToFront.delete(application);
 }
 
-export function guardApplicationRender(ApplicationV2) {
-  const prototype = ApplicationV2?.prototype;
-  if (typeof prototype?.render !== "function" || prototype.render[GUARDED]) return false;
-  const original = prototype.render;
-  function renderKeepingFocus(options = {}, legacy) {
+export function guardApplicationRender(ApplicationV2, env = globalThis) {
+  if (!ApplicationV2) return false;
+  function renderKeepingFocus(wrapped, options = {}, legacy) {
     const normalized = typeof options === "boolean" ? { force: options } : (options ?? {});
     const raise = !this.rendered || normalized.focus === true;
-    if (raise) return original.call(this, options, legacy);
+    if (raise) return wrapped(options, legacy);
     suppressBringToFront(this);
     try {
-      const result = original.call(this, options, legacy);
+      const result = wrapped(options, legacy);
       if (result && typeof result.finally === "function") return result.finally(() => restoreBringToFront(this));
       restoreBringToFront(this);
       return result;
@@ -60,7 +59,5 @@ export function guardApplicationRender(ApplicationV2) {
       throw error;
     }
   }
-  renderKeepingFocus[GUARDED] = true;
-  prototype.render = renderKeepingFocus;
-  return true;
+  return registerMethodWrapper("morelord-core", "foundry.applications.api.ApplicationV2.prototype.render", renderKeepingFocus, "WRAPPER", env);
 }

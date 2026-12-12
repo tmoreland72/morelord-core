@@ -647,3 +647,14 @@ The shared `ui.numberControl` also accepts `layout: 'stacked'` for a labeled num
 ## Shared catalog hotfix
 
 Core 0.10.2 keeps catalog item links at their natural width while the surrounding item-cell space expands. Marketplace Buy, Sell, and Transfer carts are capped at 240px beside listings and stack at narrow widths. Cart footers use the opaque theme-aware footer token. Marketplace and the Game Master reward picker consume the same shared catalog.
+
+## Shared method wrappers
+
+Global window patches use `registerMethodWrapper` from `scripts/ui/method-wrapper.js` during `init` or later. It registers through libWrapper when available, preserves wrapper chains and return values, and prevents duplicate registration for each module/method. Without libWrapper it chains the existing method. Feature-specific stacking remains in its owning module. Pass a registration callback defined in the consuming module so libWrapper attributes it to that module:
+
+```js
+import {registerMethodWrapper} from '../../morelord-core/scripts/ui/method-wrapper.js';
+registerMethodWrapper(MODULE_ID, 'foundry.applications.api.ApplicationV2.prototype.setPosition',
+  function(wrapped, ...args) { return wrapped(...args); }, 'WRAPPER', globalThis,
+  (...args) => libWrapper.register(...args));
+```

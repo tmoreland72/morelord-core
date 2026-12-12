@@ -14,8 +14,8 @@ function trackedApplication() {
       return Promise.resolve().then(() => this);
     }
   }
-  assert.equal(guardApplicationRender(App), true);
-  assert.equal(guardApplicationRender(App), false);
+  assert.equal(guardApplicationRender(App, {foundry: {applications: {api: {ApplicationV2: App}}}}), true);
+  assert.equal(guardApplicationRender(App, {foundry: {applications: {api: {ApplicationV2: App}}}}), false);
   return { App, calls };
 }
 
@@ -28,6 +28,7 @@ test("re-rendering an open window does not bring it to the front", async () => {
   assert.deepEqual(calls, []);
   await open.render({ force: true, focus: true });
   assert.deepEqual(calls, ["front"]);
+  assert.equal(Object.hasOwn(open, "bringToFront"), false, "Inherited methods stay inherited after a refresh.");
   open.bringToFront();
   assert.deepEqual(calls, ["front", "front"]);
 });
@@ -49,4 +50,23 @@ test("a background render passes force false and focus false and skips a closed 
   assert.deepEqual(seen, [{ parts: ["body"], force: false, focus: false }]);
   const closed = { rendered: false, render() { throw new Error("should not render"); } };
   assert.equal(await renderInBackground(closed), closed);
+});
+
+
+test('failed and overlapping refreshes restore the original own focus method', async()=>{
+  let finish;
+  class App {
+    rendered=true;
+    bringToFront() {}
+    render(options) {if(options.fail)throw Error('render failure');return new Promise(resolve=>{finish=resolve;});}
+  }
+  guardApplicationRender(App,{foundry:{applications:{api:{ApplicationV2:App}}}});
+  const app=new App();
+  const own=function(){};
+  app.bringToFront=own;
+  const pending=app.render({});
+  assert.throws(()=>app.render({fail:true}),/render failure/);
+  assert.notEqual(app.bringToFront,own);
+  finish(app);await pending;
+  assert.equal(app.bringToFront,own);
 });
