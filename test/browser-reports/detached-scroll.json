@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "baseline": true,
+      "scrollTop": 0,
+      "clientHeight": 5431,
+      "scrollHeight": 5431,
+      "footerInInner": false
+    },
+    {
+      "baseline": false,
+      "scrollTop": 500,
+      "clientHeight": 459,
+      "scrollHeight": 5431,
+      "footerInInner": true
+    }
+  ]
+}

@@ -13,9 +13,6 @@ export async function openChatMessage(message, renderOptions = hostWindowOptions
   const width=Math.max(240,Math.min(480,view.innerWidth-32)),height=Math.max(180,Math.min(560,view.innerHeight-48));
   app.element.querySelector('.window-content')?.classList.add('ml-app','ml-app-shell');
   app.bringToFront();
-  const top=[...host.querySelectorAll('.application,.ml-window')].filter(element=>element!==app.element&&element.getClientRects().length).reduce((max,element)=>Math.max(max,Number(view.getComputedStyle(element).zIndex)||0),100);
-  const ceiling=Number(view.getComputedStyle(host.documentElement).getPropertyValue('--z-index-tooltip'))||9999;
-  const zIndex=Math.min(ceiling-1,top+1);
-  app.setPosition({width,height,left:Math.max(8,(view.innerWidth-width)/2),top:Math.max(8,(view.innerHeight-height)/2),zIndex});
-  app.element.style.setProperty('z-index',String(zIndex),'important');return app;
+  app.setPosition({width,height,left:Math.max(8,(view.innerWidth-width)/2),top:Math.max(8,(view.innerHeight-height)/2)});
+  return app;
 }

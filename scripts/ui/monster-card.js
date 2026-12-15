@@ -1,8 +1,8 @@
-import { actorIdentity } from "./actor-identity.js";
+import { actorIdentity, actorSourceOrigin } from "./actor-identity.js";
 import { activateImageFallbacks } from "./image-fallbacks.js";
 
 /** Shared monster identity, CR/source, and action card. Callers supply action behavior. */
-export function createMonsterCard(monster, { quantity = null, showDetails = true, actions = [] } = {}) {
+export function createMonsterCard(monster, { quantity = null, showDetails = true, showOrigin = false, actions = [] } = {}) {
   const card = document.createElement("article");
   card.className = "ml-card ml-monster-card";
   const copy = document.createElement("span");
@@ -11,9 +11,11 @@ export function createMonsterCard(monster, { quantity = null, showDetails = true
   const name = document.createElement("strong");
   name.innerHTML = `${quantity == null ? "" : `${Number(quantity)}× `}${actorIdentity(monster)}`;
   copy.append(name);
-  if (showDetails) {
+  const origin = showOrigin ? actorSourceOrigin(monster) : "";
+  if (showDetails || origin) {
     const detail = document.createElement("small");
-    detail.textContent = `CR ${monster.cr ?? "?"} · ${monster.sourceLabel ?? monster.packLabel ?? monster.sourceId ?? "Unknown source"}`;
+    const source = [origin, monster.sourceLabel ?? monster.packLabel ?? monster.sourceId ?? "Unknown source"].filter(Boolean).join(" · ");
+    detail.textContent = showDetails ? `CR ${monster.cr ?? "?"} · ${source}` : origin;
     copy.append(detail);
   }
   for (const text of [monster.requirements, monster.category].filter(Boolean)) {

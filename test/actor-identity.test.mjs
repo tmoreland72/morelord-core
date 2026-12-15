@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { actorIdentity, decorateActorSelect } from "../scripts/ui/actor-identity.js";
+import { actorIdentity, actorSourceOrigin, decorateActorSelect } from "../scripts/ui/actor-identity.js";
 
 test("actor identities escape names and image attributes and retain a saved portrait", () => {
   const html = actorIdentity({ name: '<A & B>', img: 'portraits/hero" onerror="bad.webp' });
@@ -37,4 +37,12 @@ test("actor identities resolve current portraits and fall back for deleted actor
     assert.ok(html.includes('icons/svg/mystery-man.svg'));
     assert.ok(html.includes('Saved name'));
   } finally { globalThis.fromUuidSync = prior; }
+});
+
+
+test('actor storage labels distinguish world copies from their compendium provenance',()=>{
+  assert.equal(actorSourceOrigin({uuid:'Actor.local',system:{source:{uuid:'Compendium.book.actors.Actor.original'}}}),'World');
+  assert.equal(actorSourceOrigin({uuid:'Compendium.book.actors.Actor.original'}),'Server');
+  assert.equal(actorSourceOrigin({actorUuid:'Actor.saved'}),'World');
+  assert.equal(actorSourceOrigin({name:'Unknown saved creature'}),'');
 });

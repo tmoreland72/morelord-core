@@ -1,7 +1,7 @@
 /**
  * Shared list and grid reordering on Foundry's DragDrop controller.
  *
- * Foundry 13 and 14 (Core's minimum and verified versions) both expose
+ * Foundry 14 exposes
  * `foundry.applications.ux.DragDrop` with `dragSelector`, `dropSelector`,
  * `permissions`, `callbacks` (dragstart, dragover, drop, dragenter, dragleave,
  * dragend), and `bind(html)`. `DragDrop.createDragImage` only accepts an
@@ -353,7 +353,7 @@ function normalize(options = {}) {
 function dragDropClass() {
   const DragDrop = globalThis.foundry?.applications?.ux?.DragDrop;
   if (typeof DragDrop !== "function") {
-    throw new Error("Morelord sortable requires foundry.applications.ux.DragDrop (Foundry VTT 13+).");
+    throw new Error("Morelord sortable requires foundry.applications.ux.DragDrop (Foundry VTT 14+).");
   }
   return DragDrop;
 }

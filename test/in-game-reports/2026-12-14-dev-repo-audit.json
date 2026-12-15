@@ -1,0 +1,146 @@
+{
+  "repos": [
+    {
+      "module": "core",
+      "version": "0.10.3",
+      "branch": "codex/integration-health",
+      "aheadBehind": "0\t8",
+      "nativeLockPresent": true,
+      "lockIgnored": true,
+      "pendingTrackedFileCount": 15
+    },
+    {
+      "module": "character-export",
+      "version": "0.3.8",
+      "branch": "main",
+      "aheadBehind": "0\t0",
+      "nativeLockPresent": true,
+      "lockIgnored": true,
+      "pendingTrackedFileCount": 1
+    },
+    {
+      "module": "craftworks",
+      "version": "0.6.1",
+      "branch": "main",
+      "aheadBehind": "0\t0",
+      "nativeLockPresent": true,
+      "lockIgnored": true,
+      "pendingTrackedFileCount": 1
+    },
+    {
+      "module": "downtime",
+      "version": "0.4.1",
+      "branch": "main",
+      "aheadBehind": "0\t0",
+      "nativeLockPresent": true,
+      "lockIgnored": true,
+      "pendingTrackedFileCount": 1
+    },
+    {
+      "module": "encounters",
+      "version": "0.5.0",
+      "branch": "codex/encounter-objectives-variants",
+      "aheadBehind": "0\t0",
+      "nativeLockPresent": true,
+      "lockIgnored": true,
+      "pendingTrackedFileCount": 13
+    },
+    {
+      "module": "journeys",
+      "version": "0.7.0",
+      "branch": "codex/journey-day-number-controls",
+      "aheadBehind": "0\t0",
+      "nativeLockPresent": true,
+      "lockIgnored": true,
+      "pendingTrackedFileCount": 1
+    },
+    {
+      "module": "marketplace",
+      "version": "0.13.3",
+      "branch": "main",
+      "aheadBehind": "0\t0",
+      "nativeLockPresent": true,
+      "lockIgnored": true,
+      "pendingTrackedFileCount": 1
+    },
+    {
+      "module": "game-master",
+      "version": "0.6.3",
+      "branch": "codex/game-master-roll-presets",
+      "aheadBehind": "0\t4",
+      "nativeLockPresent": true,
+      "lockIgnored": true,
+      "pendingTrackedFileCount": 25
+    },
+    {
+      "module": "compendium",
+      "version": "1.1.0",
+      "branch": "master",
+      "aheadBehind": "0\t0",
+      "nativeLockPresent": true,
+      "lockIgnored": true,
+      "pendingTrackedFileCount": 48
+    }
+  ],
+  "recloned": [
+    "craftworks",
+    "downtime",
+    "marketplace"
+  ],
+  "survivingCopies": "tmp/dev-repo-audit-2026-12-14",
+  "world": "dev1",
+  "livePackageLocks": [
+    {
+      "id": "morelord-character-export",
+      "locked": true
+    },
+    {
+      "id": "morelord-compendium",
+      "locked": true
+    },
+    {
+      "id": "morelord-core",
+      "locked": true
+    },
+    {
+      "id": "morelord-craftworks",
+      "locked": true
+    },
+    {
+      "id": "morelord-downtime",
+      "locked": true
+    },
+    {
+      "id": "morelord-encounters",
+      "locked": true
+    },
+    {
+      "id": "morelord-game-master",
+      "locked": true
+    },
+    {
+      "id": "morelord-journeys",
+      "locked": true
+    },
+    {
+      "id": "morelord-marketplace",
+      "locked": true
+    }
+  ],
+  "allNineLocksVerifiedInFoundry": true,
+  "liveChecksPassed": true,
+  "deprecatedGlobalCounterWarnings": 0,
+  "restoredRepoTests": {
+    "craftworks": {
+      "passed": 204,
+      "skipped": 1
+    },
+    "downtime": {
+      "passed": 143
+    },
+    "marketplace": {
+      "passed": 106
+    }
+  },
+  "unpublishedWorkPreservedInOtherRepos": true
+}

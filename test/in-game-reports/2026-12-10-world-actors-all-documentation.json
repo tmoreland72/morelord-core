@@ -1,0 +1,56 @@
+{
+  "pages": [
+    {
+      "url": "https://morelordgaming.com/docs/morelord-encounters/gm-manual",
+      "status": 200,
+      "checks": [
+        {
+          "phrase": "World Actors — All World NPCs",
+          "found": true
+        },
+        {
+          "phrase": "World Actors (No Source Book)",
+          "found": true
+        },
+        {
+          "phrase": "Urban Ranger",
+          "found": true
+        },
+        {
+          "phrase": "Chaplain",
+          "found": true
+        },
+        {
+          "phrase": "Adjust NPC CR",
+          "found": true
+        },
+        {
+          "phrase": "0.5.0",
+          "found": true
+        }
+      ]
+    },
+    {
+      "url": "https://morelordgaming.com/docs/morelord-core",
+      "status": 200,
+      "checks": [
+        {
+          "phrase": "World Actors — All World NPCs",
+          "found": true
+        },
+        {
+          "phrase": "World Actors (No Source Book)",
+          "found": true
+        },
+        {
+          "phrase": "deduplicateActorSources",
+          "found": true
+        },
+        {
+          "phrase": "0.10.1",
+          "found": true
+        }
+      ]
+    }
+  ]
+}

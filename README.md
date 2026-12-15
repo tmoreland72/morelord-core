@@ -227,6 +227,8 @@ gh workflow run release.yml -f version=x.y.z
 
 ## Shared source-book labels
 
+`core.sources.getWorldActorIndex()` returns current world NPC source data with native `Actor.<id>` UUIDs. It does not import documents. `core.sources.isWorldActorSourceAllowed(actor)` checks recorded compendium provenance first, then recognized source-book Actor/Adventure containers through Configure Sources. Unidentified world content remains available. Encounters retains every eligible Actor from the selected sources, including same-name world and server copies and different-CR world copies. Each UUID remains independently selectable; a world Actor never silently replaces a selected server entry.
+
 Use `core.sources.resolveBookLabel({ book, custom, pack })` for source filters and displayed book names. Pass both structured source fields and the containing compendium; a legacy string source belongs in `book`. Core resolves configured/localized book labels, strips page references such as `PHB Pg. 220`, replaces generic pack labels with the owning book, and supplies canonical SRD names. Explicit editions remain distinct. Consumers should display the returned label without title-casing it.
 
 ## Shared UI services
@@ -251,7 +253,7 @@ Accent buttons can opt into `data-variant="outline"`: transparent at rest, orang
 
 ## Reordering lists and grids
 
-`game.modules.get("morelord-core").api.sortable` reorders cards inside a list or a wrapping grid. It is available from the `ready` hook. It uses Foundry's `foundry.applications.ux.DragDrop` (Foundry 13 and later). Give each card a stable id. The whole card is the drag target, including its text and artwork. Buttons, links, fields, and disclosure summaries inside a card keep their own clicks.
+`game.modules.get("morelord-core").api.sortable` reorders cards inside a list or a wrapping grid. It is available from the `ready` hook. It uses Foundry's `foundry.applications.ux.DragDrop` (Foundry 14 and later). Give each card a stable id. The whole card is the drag target, including its text and artwork. Buttons, links, fields, and disclosure summaries inside a card keep their own clicks.
 
 ```html
 <div class="ml-grid" data-columns="2">
@@ -394,7 +396,7 @@ await search.finalize(session);
 await search.rollAndAward(session, recipientUuid);
 ```
 
-Zones are Outer City (DC 15) and Inner City (DC 20). Skills are Arcana (`arc`), Investigation (`inv`), and Survival (`sur`). `getZones()` and `getSkillOptions()` return copies. A check takes one hour and covers a quarter mile. Pass the d20 face from `rolls.naturalD20`. A natural 20, or a total at least 5 above the DC, is two successes. Any other pass is one. A failure adds one failure. A decline adds none.
+Zones are Outer City (DC 10) and Inner City (DC 15). Arcana (`arc`) is the only skill. `getZones()` and `getSkillOptions()` return copies. A check takes one hour and covers a quarter mile. Pass the d20 face from `rolls.naturalD20`. A total at least 5 above the DC earns two successes. A natural 20 uses its check total, with no automatic success or bonus success. Any other pass is one. A failure adds one failure. A decline adds none.
 
 `finalize(session)` awards nothing for fewer than three successes. Three successes award a Delerium Chip (`3d6`). Four add a Delerium Fragment (`1d6`). Five or more also add a Delerium Shard (`1`). The order is Chip, then Fragment, then Shard. Two or more failures set `randomEncounter` and still keep any rewards. Each item has to be in an allowed Monsters of Drakkenheim Item pack. Configure Sources can exclude a pack. The first allowed exact, case-insensitive name match is stored with its uuid, name, image, formula, and rarity.
 
@@ -550,7 +552,7 @@ await MorelordCore.health.open();
 await MorelordCore.ui.openChatMessage(game.messages.get(messageId));
 ```
 
-`openChatMessage` reopens the existing native card at a readable on-screen size above other windows. It respects message visibility, creates no request or result, and changes no document data.
+`openChatMessage` reopens and focuses the existing native card at a readable on-screen size. Subsequent focus follows Foundry's window ordering and Game Master's existing popup handling; Core does not force the card above unrelated elevated windows. It respects message visibility, creates no request or result, and changes no document data.
 
 `MorelordCore.ui.openFindingsReport({id, title, description, scan, documentation})` supplies the same shared report UI to independent consumers. `scan({signal, onProgress})` returns `{findings, summary}`; each finding has `group`, `severity` (`error`, `warning`, or `info`), `title`, `detail`, `remedy`, and optional `ownerUuid`. Only GMs may open reports. `signal` cancels work and `onProgress(text)` updates the status line. This UI helper does not register a consumer as a Morelord product.
 
@@ -658,3 +660,12 @@ registerMethodWrapper(MODULE_ID, 'foundry.applications.api.ApplicationV2.prototy
   function(wrapped, ...args) { return wrapped(...args); }, 'WRAPPER', globalThis,
   (...args) => libWrapper.register(...args));
 ```
+
+The shared `createMonsterCard` component accepts `showOrigin: true` (default: false) to display **World** for native world Actor UUIDs or **Server** for compendium UUIDs. The origin remains visible when `showDetails: false`. `actorSourceOrigin` in `scripts/ui/actor-identity.js` provides the same label for custom rows without changing names or UUIDs.
+
+
+## Shared acquisition progress and scene readiness
+
+`SearchRollManagerApp` in `scripts/ui/search-roll-manager-app.js` accepts `{moduleId, messageId, read, reopen, cancel, finalize}`. The caller supplies its authoritative session reader and transport callbacks, retaining visibility and duplicate-resolution rules. Craftworks and Game Master consume it. `watchSearchCancellation` closes their player windows on an authoritative cancelled request. The `ml-roll-progress` / `ml-roll-progress__row` component is shared by Harvest, Gather and the search manager; actions retain natural width.
+
+`waitForSceneReady(scene, {timeoutMs = 30000})` in `scripts/services/scene-ready.js` resolves only when Foundry's canvas is ready for that Scene ID. Game Master and Encounters use it after activation/viewing rather than assuming the queued canvas draw has completed.

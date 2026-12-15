@@ -1,3 +1,4 @@
+import {percentageSliderHTML,activateRangeControls} from './ui/range-control.js';
 import {openItemCatalogPicker} from './ui/item-catalog-picker-app.js';
 import {openDetachedElement,hostWindowOptions} from './ui/detached-element.js';
 import {createDocumentReferenceButton} from './ui/document-reference-button.js';
@@ -24,6 +25,7 @@ import { IgnoredUsersApp } from "./ui/ignored-users-app.js";
 import { WindowGeometryService } from "./services/window-geometry-service.js";
 import { Dnd5eSourceFilterService } from "./services/dnd5e-source-filter-service.js";
 import { CONFIGURE_SOURCES_CHANGED, filterAllowed, getAllowedPack, getAllowedPacks, installConfigureSourcesWatcher, isPackAllowed, isSourceAllowed, isUuidAllowed, onConfigureSourcesChanged } from "./services/allowed-packs.js";
+import { actorSourceName, getWorldActorIndex, isWorldActorSourceAllowed } from './services/world-actor-sources.js';
 import { resolveBookLabel, resolvePackLabel } from "./services/source-book-service.js";
 import { BUILTIN_CAPABILITY_TYPES, CapabilityRegistry } from "./location/capability-registry.js";
 import { FORGE_SPECIALTY_CATALOG, TRAINING_SPECIALTY_CATALOG, buildSpecialtyOptions, listForgeSpecialties, listTrainingSpecialties } from "./location/training-specialties.js";
@@ -72,6 +74,9 @@ function publishedSources() {
     filter: sourceFilter,
     getAllowedPacks,
     getAllowedPack,
+    getWorldActorIndex,
+    isWorldActorSourceAllowed,
+    actorSourceName,
     isSourceAllowed,
     isPackAllowed,
     isUuidAllowed,
@@ -772,7 +777,7 @@ Hooks.once("ready", async () => {
       activateCollapsibleSections,
       createCollapsibleSection,
       createChoiceGroup,
-      numberControl, activateNumberControls, createDocumentDropZone, createDocumentReferenceButton, openDetachedElement, hostWindowOptions,
+      numberControl, activateNumberControls, percentageSliderHTML, activateRangeControls, createDocumentDropZone, createDocumentReferenceButton, openDetachedElement, hostWindowOptions,
       renderPreservingScroll,
       renderInBackground,
       setDisabled,

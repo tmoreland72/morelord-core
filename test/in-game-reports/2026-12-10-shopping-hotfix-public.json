@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "module": "morelord-core",
+      "version": "0.10.2",
+      "manifestVersion": "0.10.2",
+      "verified": "14.371",
+      "foundryVersionListed": true,
+      "foundryCompatibilityMatches": true,
+      "ok": true
+    },
+    {
+      "module": "morelord-craftworks",
+      "version": "0.6.1",
+      "manifestVersion": "0.6.1",
+      "verified": "14.371",
+      "foundryVersionListed": true,
+      "foundryCompatibilityMatches": true,
+      "ok": true
+    },
+    {
+      "module": "morelord-downtime",
+      "version": "0.4.1",
+      "manifestVersion": "0.4.1",
+      "verified": "14.371",
+      "foundryVersionListed": true,
+      "foundryCompatibilityMatches": true,
+      "ok": true
+    },
+    {
+      "module": "morelord-marketplace",
+      "version": "0.13.2",
+      "manifestVersion": "0.13.2",
+      "verified": "14.371",
+      "foundryVersionListed": true,
+      "foundryCompatibilityMatches": true,
+      "ok": true
+    }
+  ],
+  "releaseFeed": [
+    {
+      "module": "core",
+      "version": "0.10.2",
+      "listed": true
+    },
+    {
+      "module": "craftworks",
+      "version": "0.6.1",
+      "listed": true
+    },
+    {
+      "module": "downtime",
+      "version": "0.4.1",
+      "listed": true
+    },
+    {
+      "module": "marketplace",
+      "version": "0.13.2",
+      "listed": true
+    }
+  ]
+}

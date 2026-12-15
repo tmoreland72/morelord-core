@@ -1116,3 +1116,5 @@
 .ml-core-reward-catalog-table .ml-marketplace-source-column > .ml-truncate { width:100%; }
 .ml-core-reward-catalog-table .ml-marketplace-item-cell a { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .ml-core-reward-catalog-table button { white-space:nowrap; }
+
+.ml-marketplace-module .ml-marketplace-cart-item-name { display:block; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

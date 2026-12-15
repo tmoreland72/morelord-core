@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "module": "morelord-core",
+      "version": "0.10.2",
+      "verified": "14.371",
+      "rootChangelog": true,
+      "workingFilesExcluded": true,
+      "archiveBytes": 342334
+    },
+    {
+      "module": "morelord-craftworks",
+      "version": "0.6.1",
+      "verified": "14.371",
+      "rootChangelog": true,
+      "workingFilesExcluded": true,
+      "archiveBytes": 12505021
+    },
+    {
+      "module": "morelord-downtime",
+      "version": "0.4.1",
+      "verified": "14.371",
+      "rootChangelog": true,
+      "workingFilesExcluded": true,
+      "archiveBytes": 164466
+    },
+    {
+      "module": "morelord-marketplace",
+      "version": "0.13.2",
+      "verified": "14.371",
+      "rootChangelog": true,
+      "workingFilesExcluded": true,
+      "archiveBytes": 25690091
+    }
+  ],
+  "workflows": {
+    "core": 48690836632,
+    "craftworks": 48690836476,
+    "downtime": 48691027140,
+    "marketplace": 48691094868
+  },
+  "websiteDeployment": "60693816-3d00-4fba-a1a0-8ce1cb15da66"
+}

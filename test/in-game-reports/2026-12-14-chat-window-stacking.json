@@ -1,0 +1,13 @@
+{
+  "world": "dev1",
+  "foundry": "14.371",
+  "system": "6.1.2",
+  "results": [
+    {
+      "id": "core.chat-cards-follow-native-stacking",
+      "status": "pass",
+      "durationMs": 10017
+    }
+  ],
+  "ok": true
+}

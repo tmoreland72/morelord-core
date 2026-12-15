@@ -1,0 +1,11 @@
+<div class="ml-marketplace-cart-line">
+  <img src="{{img}}" alt="{{name}}" data-link data-uuid="{{uuid}}" title="Open {{name}}">
+  <div class="ml-marketplace-cart-line-details">
+    <a class="content-link ml-marketplace-cart-item-name" data-link data-uuid="{{uuid}}">{{name}}</a>
+    {{#unless hidePrice}}<div class="ml-marketplace-cart-line-pricing"><span>{{buyPrice}} each</span><strong>{{lineTotal}}</strong></div>{{/unless}}
+    <div class="ml-marketplace-cart-quantity-row"><span>Qty</span>
+      {{> "modules/morelord-core/templates/components/quantity-controls.hbs" action=quantityAction clearAction=quantityAction cartType=cartType stockKey=stockKey name=name quantity=quantity increaseEnabled=true classes="ml-marketplace-quantity-stepper ml-marketplace-cart-stepper" quantityClass="ml-marketplace-cart-qty"}}
+    </div>
+    {{#if showRecipient}}<label class="ml-stack" data-gap="1"><span>Recipient</span><select data-reward-recipient="{{uuid}}"><option value="">Choose character or Party</option>{{#each recipients}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}
+  </div>
+</div>

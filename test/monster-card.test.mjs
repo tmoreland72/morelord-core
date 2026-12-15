@@ -15,6 +15,11 @@ test("shared monster cards preserve portraits, escaped identity, CR/source and s
     assert.match(source.children[0].children[0].innerHTML, /portrait&quot;/);
     assert.equal(source.children[0].children[1].textContent, "CR 3 · Book");
     assert.deepEqual(source.children[1].children, [open]);
+    const world = createMonsterCard({...monster,uuid:'Actor.local'}, {showOrigin:true});
+    const server = createMonsterCard({...monster,uuid:'Compendium.book.actors.Actor.original'}, {showOrigin:true});
+    assert.equal(world.children[0].children[1].textContent, 'CR 3 · World · Book');
+    assert.equal(server.children[0].children[1].textContent, 'CR 3 · Server · Book');
+    assert.equal(createMonsterCard({...monster,uuid:'Actor.local'}, {showOrigin:true,showDetails:false}).children[0].children[1].textContent, 'World');
     const encounter = createMonsterCard(monster, { quantity: 2, actions: [reroll, open] });
     assert.match(encounter.children[0].children[0].innerHTML, /^2× /);
     assert.deepEqual(encounter.children[1].children, [reroll, open]);

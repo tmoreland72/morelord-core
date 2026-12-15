@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-14T15:34:43.738Z",
+  "documentationWorkflow": 49322120718,
+  "documentation": [
+    {
+      "url": "https://morelordgaming.com/docs/morelord-core",
+      "status": 200,
+      "previewVisible": true,
+      "labelsPresent": true
+    },
+    {
+      "url": "https://morelordgaming.com/docs/morelord-encounters/gm-manual",
+      "status": 200,
+      "previewVisible": true,
+      "labelsPresent": true
+    }
+  ],
+  "offlineTests": {
+    "core": 293,
+    "encounters": 162,
+    "craftworks": 204,
+    "gameMaster": 183,
+    "craftworksExistingSkip": 1,
+    "designSystemModules": 7
+  },
+  "behavior": {
+    "sameNamesRetained": true,
+    "originLabels": [
+      "World",
+      "Server"
+    ],
+    "sourceSelectionRespected": true,
+    "sourceFilteringRetained": true,
+    "uuidReferencesUnchanged": true
+  },
+  "sharedAssets": [
+    "Core actorSourceOrigin",
+    "Core createMonsterCard showOrigin option",
+    "Core world Actor index and eligibility filtering"
+  ],
+  "liveVerification": "Skipped: running Foundry is at Setup (active:false), so Dev1 world identity cannot be verified. No server restart or world launch was performed.",
+  "moduleReleasePublished": false,
+  "documentationVerified": true,
+  "serverRestarted": false
+}

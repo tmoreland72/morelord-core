@@ -5,6 +5,7 @@ const url = process.env.FOUNDRY_TEST_URL || 'http://127.0.0.1:31400';
 const status = await (await fetch(`${url}/api/status`)).json();
 if(status.world !== 'dev1') throw Error(`Dev1 required; current world: ${status.world}`);
 const baseline = process.argv.includes('--baseline');
+const reportDate = process.env.FOUNDRY_TEST_REPORT_DATE || new Date().toISOString().slice(0,10);
 if(baseline) {
   await mkdir(new URL('../../morelord-game-master/tmp/',import.meta.url),{recursive:true});
   await writeFile(new URL('../../morelord-game-master/tmp/tray-stack-baseline.mjs',import.meta.url),execFileSync('git',['show','v0.6.2:scripts/tray-stack.mjs'],{cwd:new URL('../../morelord-game-master/',import.meta.url)}));
@@ -40,16 +41,17 @@ try {
     results.push(...await browser.evaluate(`await (async()=>{const {runChecks}=await import('/modules/morelord-core/scripts/testing/in-game.js');const {panelChecks}=await import('/modules/morelord-game-master/scripts/testing/panel.mjs');return runChecks(panelChecks);})()`));
     await browser.evaluate('game.modules.get("morelord-game-master").api.toggle(true);ui.notifications.clear();');
     const shot=await browser.command('Page.captureScreenshot',{format:'png'});
-    await writeFile(new URL('2026-12-12-window-patches-narrow.png',output),Buffer.from(shot.data,'base64'));
+    await writeFile(new URL(`${reportDate}-window-patches-narrow.png`,output),Buffer.from(shot.data,'base64'));
   }
   const audit=await browser.evaluate('__windowAudit');
   const expected=['bringToFront','setPosition','render','renderChild'].map(name=>`foundry.applications.api.ApplicationV2.prototype.${name}`).concat(['bringToTop','setPosition'].map(name=>`foundry.appv1.api.Application.prototype.${name}`));
   if(!baseline) results.push({id:'core.all-global-window-patches-registered',status:expected.every(target=>audit.registrations.some(r=>r.id==='morelord-game-master'&&r.target===target))&&audit.registrations.some(r=>r.id==='morelord-core'&&r.target==='foundry.applications.api.ApplicationV2.prototype.render')?'pass':'fail'});
   const relevantConflicts=audit.conflicts.filter(c=>/morelord/.test(JSON.stringify(c)));
   const relevantWarnings=audit.warnings.filter(w=>/morelord/i.test(w)&&/non-libWrapper|conflict|not allowed|Error detected/i.test(w));
-  const report={baseline,environment,results,...audit,relevantConflicts,relevantWarnings,browserErrors:browser.errors};
+  const packageLocks=await browser.evaluate(`game.data.modules.filter(m=>m.id.startsWith('morelord-')).map(m=>({id:m.id,locked:m.locked}))`);
+  const report={baseline,environment,results,...audit,relevantConflicts,relevantWarnings,packageLocks,browserErrors:browser.errors};
   report.ok=baseline?relevantConflicts.length>0||relevantWarnings.length>0:results.every(r=>r.status==='pass')&&!relevantConflicts.length&&!relevantWarnings.length;
-  await writeFile(new URL(`2026-12-12-window-patches${baseline?'-baseline':''}.json`,output),JSON.stringify(report,null,2));
+  await writeFile(new URL(`${reportDate}-window-patches${baseline?'-baseline':''}.json`,output),JSON.stringify(report,null,2));
   console.log(JSON.stringify({ok:report.ok,baseline,results,registrations:audit.registrations.filter(r=>/morelord|monks-little/.test(r.id)),relevantConflicts,relevantWarnings,browserErrors:browser.errors},null,2));
   if(!report.ok)process.exitCode=1;
 } finally { await browser.close(); }

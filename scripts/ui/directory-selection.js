@@ -187,8 +187,8 @@ function worldDirectory(app) {
 }
 
 /**
- * Foundry v13 and v14 CompendiumDirectory (tabName "compendium") lists packs, not world documents.
- * Pack rows use data-pack in v13. v14 keeps the same collection id on CompendiumPackDirectoryContext.
+ * Foundry v14 CompendiumDirectory (tabName "compendium") lists packs, not world documents.
+ * Pack rows identify their collection with data-pack or CompendiumPackDirectoryContext entry ids.
  * A row without data-pack is included only when its entry id is a pack collection id.
  */
 function packRowId(row, packs) {

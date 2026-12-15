@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "repos": [
+    {
+      "repo": "morelord-core",
+      "previousHead": "08c327f6074299923fca71a2f0d3eb2b28a8f82d",
+      "releaseHead": "64911873e774772a88c8ac60060e7522db8ef1bd",
+      "tracking": "origin/main",
+      "ahead": 0,
+      "behind": 0,
+      "unpublishedChangesPreserved": true,
+      "missingSavedFiles": [],
+      "intentionalDocumentationMerges": [
+        "AGENTS.md",
+        "CORE-GM-PRODUCT-GUIDE.md",
+        "README.md"
+      ],
+      "packFilesVerifiedAgainstStash": 0,
+      "checkpoint": "ecf2a03d811c52f7bec01eda4600a823561b4e58",
+      "backupDirectory": "E:\\Foundry14Dev-Data\\Data\\modules\\morelord-core\\tmp\\release-sync-2026-12-14",
+      "nativePackageLockPresent": true
+    },
+    {
+      "repo": "morelord-game-master",
+      "previousHead": "031860a69850bd5a995c196fa59d742bb87658d6",
+      "releaseHead": "6c53d8be8393913e6881b53002200c073f94910b",
+      "tracking": "origin/main",
+      "ahead": 0,
+      "behind": 0,
+      "unpublishedChangesPreserved": true,
+      "missingSavedFiles": [],
+      "intentionalDocumentationMerges": [
+        "AGENTS.md"
+      ],
+      "packFilesVerifiedAgainstStash": 8,
+      "checkpoint": "120e977bb7ebbab92b2395660e36f72ca51e51cc",
+      "backupDirectory": "E:\\Foundry14Dev-Data\\Data\\modules\\morelord-game-master\\tmp\\release-sync-2026-12-14",
+      "nativePackageLockPresent": true
+    }
+  ],
+  "offlineTests": {
+    "core": 293,
+    "gameMaster": 183,
+    "designSystemModules": 7
+  },
+  "serverRestarted": false,
+  "liveTesting": "Not run; user requested the server remain stopped.",
+  "ok": true
+}

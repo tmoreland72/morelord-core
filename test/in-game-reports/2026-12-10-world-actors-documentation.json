@@ -1,0 +1,53 @@
+{
+  "websiteVersion": "5f006b04-c40d-4ad5-a1f7-3cc79c7e6d88",
+  "pages": [
+    {
+      "url": "https://morelordgaming.com/docs/morelord-encounters/gm-manual",
+      "status": 200,
+      "checks": [
+        {
+          "phrase": "Imported NPCs also appear",
+          "found": true
+        },
+        {
+          "phrase": "highest-CR local copy wins",
+          "found": true
+        },
+        {
+          "phrase": "Urban Ranger",
+          "found": true
+        },
+        {
+          "phrase": "Chaplain",
+          "found": true
+        },
+        {
+          "phrase": "0.5.0",
+          "found": true
+        }
+      ]
+    },
+    {
+      "url": "https://morelordgaming.com/docs/morelord-core",
+      "status": 200,
+      "checks": [
+        {
+          "phrase": "Imported creature sources",
+          "found": true
+        },
+        {
+          "phrase": "deduplicateActorSources",
+          "found": true
+        },
+        {
+          "phrase": "highest-CR local copy wins",
+          "found": true
+        },
+        {
+          "phrase": "0.10.1",
+          "found": true
+        }
+      ]
+    }
+  ]
+}

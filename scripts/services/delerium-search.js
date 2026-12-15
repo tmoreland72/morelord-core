@@ -15,14 +15,12 @@ const DRAKKENHEIM_MODULES = Object.freeze([
 const MONSTERS_PACKAGE = "drakkenheim-monsters";
 
 const ZONES = Object.freeze([
-  Object.freeze({ id: "outer", name: "Outer City", dc: 15 }),
-  Object.freeze({ id: "inner", name: "Inner City", dc: 20 })
+  Object.freeze({ id: "outer", name: "Outer City", dc: 10 }),
+  Object.freeze({ id: "inner", name: "Inner City", dc: 15 })
 ]);
 
 const SKILLS = Object.freeze([
-  Object.freeze({ id: "arc", label: "Arcana" }),
-  Object.freeze({ id: "inv", label: "Investigation" }),
-  Object.freeze({ id: "sur", label: "Survival" })
+  Object.freeze({ id: "arc", label: "Arcana" })
 ]);
 
 const REWARDS = Object.freeze([
@@ -101,11 +99,11 @@ function requireUnresolved(session, userId) {
 export function attempt(session, { userId, actorUuid, skillId, total, naturalD20 } = {}) {
   const open = requireOpen(session);
   requireUnresolved(open, userId);
-  if (!SKILLS.some(skill => skill.id === skillId)) throw new Error("Choose Arcana, Investigation, or Survival.");
+  if (!SKILLS.some(skill => skill.id === skillId)) throw new Error("Choose Arcana.");
   const numericTotal = Number(total);
   const rolledNatural20 = Number(naturalD20) === 20;
-  const passed = rolledNatural20 || (Number.isFinite(numericTotal) && numericTotal >= open.zone.dc);
-  const successes = passed ? ((rolledNatural20 || numericTotal >= open.zone.dc + 5) ? 2 : 1) : 0;
+  const passed = Number.isFinite(numericTotal) && numericTotal >= open.zone.dc;
+  const successes = passed ? (numericTotal >= open.zone.dc + 5 ? 2 : 1) : 0;
   const state = {
     userId,
     actorUuid,

@@ -280,7 +280,7 @@
                 <td>
             <div class="ml-actions ml-marketplace-row-actions ml-marketplace-actions">
                     {{#if ../rewardMode}}
-                      <button type="button" data-action="addReward" data-uuid="{{uuid}}" {{#if rewardSelected}}disabled data-ml-disabled-reason="Already added to rewards."{{/if}}><i class="fa-solid fa-gift" aria-hidden="true"></i> {{#if rewardSelected}}Added{{else}}Add Reward{{/if}}</button>
+                      {{#if rewardQuantity}}{{> "modules/morelord-core/templates/components/quantity-controls.hbs" action="adjustReward" clearAction="adjustReward" stockKey=uuid name=name quantity=rewardQuantity increaseEnabled=true classes="ml-marketplace-quantity-stepper" quantityClass="ml-marketplace-cart-qty"}}{{else}}<button type="button" class="ml-icon-button" data-action="addReward" data-uuid="{{uuid}}" aria-label="Add {{name}} to rewards" title="Add {{name}} to rewards"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>{{/if}}
                     {{else}}
                     {{#if ../isGM}}<button type="button" class="ml-icon-button" data-action="editItemOverride" data-pack-id="{{packId}}" data-document-id="{{documentId}}" title="Edit item override" aria-label="Edit {{name}} price, rarity, and availability"><i class="fa-solid fa-coins"></i></button>{{/if}}
                     {{#unless ../isShop}}
@@ -327,8 +327,7 @@
     <aside class="ml-marketplace-cart-panel">
       <div class="ml-marketplace-cart-heading"><div class="ml-marketplace-cart-title"><i class="fa-solid fa-gift" aria-hidden="true"></i><strong>Rewards</strong></div><span class="ml-marketplace-cart-count">{{cartCount}}</span></div>
       <div class="ml-marketplace-cart-items" data-ml-scroll-key="reward-items">
-        {{#each cartItems}}<div class="ml-marketplace-cart-line"><img src="{{img}}" alt=""><div class="ml-marketplace-cart-line-details"><a class="content-link" data-link data-uuid="{{uuid}}">{{name}}</a><small>Quantity: 1</small></div><button type="button" class="ml-icon-button" data-action="removeReward" data-uuid="{{uuid}}" aria-label="Remove {{name}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
-        {{else}}<div class="ml-empty-state"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>No rewards selected.</span></div>{{/each}}
+        {{#each cartItems}}{{> "modules/morelord-core/templates/components/cart-item-line.hbs" hidePrice=true quantityAction="adjustReward"}}{{else}}<div class="ml-empty-state"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>No rewards selected.</span></div>{{/each}}
       </div>
       <footer class="ml-form-footer"><button type="button" data-action="cancel">Cancel</button><button type="button" class="ml-button" data-tone="accent" data-action="confirmRewards">Confirm Rewards</button></footer>
     </aside>

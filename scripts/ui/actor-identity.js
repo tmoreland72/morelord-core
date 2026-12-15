@@ -1,6 +1,14 @@
 const FALLBACK_AVATAR = "icons/svg/mystery-man.svg";
 const escape = value => String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 
+/** Storage origin, independent of an imported Actor's original source book. */
+export function actorSourceOrigin(identity = {}) {
+  const uuid = String(identity.actorUuid ?? identity.uuid ?? "");
+  if (uuid.startsWith("Actor.")) return "World";
+  if (uuid.startsWith("Compendium.")) return "Server";
+  return "";
+}
+
 function loadedActor(identity = {}) {
   const uuid = identity.actorUuid ?? identity.uuid;
   try { return uuid ? globalThis.fromUuidSync?.(uuid) ?? null : null; } catch { return null; }

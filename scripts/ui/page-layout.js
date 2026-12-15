@@ -13,7 +13,7 @@ export function applyPageLayout(application, renderedElement) {
 
   content.classList.add("ml-page-layout");
   body.classList.add("ml-page-body");
-  const footers = [...body.querySelectorAll(".ml-form-footer, .ml-page-footer")];
+  const footers = [...body.querySelectorAll(".ml-form-footer, .ml-page-footer")].filter(footer => footer.closest(".ml-window") === root);
   const previous = content.querySelector(":scope > .ml-form-footer, :scope > .ml-page-footer");
   // A new template root means any footer detached from the previous root is stale.
   if (application._morelordPageBody !== body || footers.length) previous?.remove();
@@ -34,6 +34,7 @@ export function applyPageLayout(application, renderedElement) {
 
   // Remove legacy pane scrollports, including constrained ancestors that would clip them.
   for (const element of body.querySelectorAll("div, section, main, aside, form, ul, ol")) {
+    if (element.closest(".ml-window") !== root) continue;
     if (element.closest('.ml-card[data-size="large"] > .ml-card__body[data-scroll]')) continue;
     if (element.matches('.ml-horizontal-scroll')) {
       for (let parent = element.parentElement; parent && parent !== body; parent = parent.parentElement) parent.classList.add("ml-page-flow");

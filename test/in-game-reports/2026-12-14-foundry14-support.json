@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-14",
+  "modules": [
+    {
+      "module": "morelord-core",
+      "minimum": "14"
+    },
+    {
+      "module": "morelord-character-export",
+      "minimum": "14"
+    },
+    {
+      "module": "morelord-craftworks",
+      "minimum": "14"
+    },
+    {
+      "module": "morelord-downtime",
+      "minimum": "14"
+    },
+    {
+      "module": "morelord-encounters",
+      "minimum": "14"
+    },
+    {
+      "module": "morelord-journeys",
+      "minimum": "14"
+    },
+    {
+      "module": "morelord-marketplace",
+      "minimum": "14"
+    },
+    {
+      "module": "morelord-game-master",
+      "minimum": "14"
+    },
+    {
+      "module": "morelord-compendium",
+      "minimum": "14"
+    }
+  ],
+  "guidelineMirrorsMatch": false,
+  "offlineChecks": {
+    "core": 293,
+    "gameMaster": 183,
+    "designSystemFeatureModules": 7
+  },
+  "liveVerification": "passed in verified Dev1 on Foundry 14.371 / D&D5e 6.1.2 with Monks Little Details enabled",
+  "removed": [
+    "deprecated global _maxZ counter access",
+    "global Dialog fallback"
+  ],
+  "retained": [
+    "Foundry 14 namespaced ApplicationV1/legacy Dialog integration",
+    "current compendium row formats",
+    "historical test and release records"
+  ],
+  "moduleReleasePublished": false,
+  "deprecatedGlobalCounterWarnings": 0,
+  "websiteDocumentation": {
+    "workflow": 49306350615,
+    "deployedAndLiveVerified": true
+  },
+  "requiredPoliciesPresentInEachRepo": true
+}

@@ -1,4 +1,5 @@
 import test, { describe } from "node:test";
+import { checkDeleriumRules } from "../scripts/testing/delerium-search.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { deleriumSearch } from "../scripts/services/delerium-search.js";
@@ -59,6 +60,15 @@ function compendium(collection, documents, { packageName, calls } = {}) {
 }
 
 describe("Delerium Search", { concurrency: 1 }, () => {
+  test("Arcana DC boundaries match the search rules", () => {
+    const restore = restoreGlobals(["game", "canvas"]);
+    try {
+      globalThis.game = { user: { id: "gm" }, modules: modules(["drakkenheim-monsters"]) };
+      globalThis.canvas = { scene: { id: "test" } };
+      checkDeleriumRules(deleriumSearch);
+    } finally { restore(); }
+  });
+
   test("available follows only the three Drakkenheim modules", () => {
     assert.equal(deleriumSearch.available({ modules: modules([]) }), false);
     assert.equal(deleriumSearch.available({ modules: modules(["morelord-craftworks"]) }), false);
@@ -74,17 +84,15 @@ describe("Delerium Search", { concurrency: 1 }, () => {
     const zones = deleriumSearch.getZones();
     const skills = deleriumSearch.getSkillOptions();
     assert.deepEqual(zones, [
-      { id: "outer", name: "Outer City", dc: 15 },
-      { id: "inner", name: "Inner City", dc: 20 }
+      { id: "outer", name: "Outer City", dc: 10 },
+      { id: "inner", name: "Inner City", dc: 15 }
     ]);
     assert.deepEqual(skills, [
-      { id: "arc", label: "Arcana" },
-      { id: "inv", label: "Investigation" },
-      { id: "sur", label: "Survival" }
+      { id: "arc", label: "Arcana" }
     ]);
     zones[0].dc = 1;
     skills[0].label = "Changed";
-    assert.equal(deleriumSearch.getZones()[0].dc, 15);
+    assert.equal(deleriumSearch.getZones()[0].dc, 10);
     assert.equal(deleriumSearch.getSkillOptions()[0].label, "Arcana");
     assert.equal(Object.isFrozen(deleriumSearch), true);
   });
@@ -102,7 +110,7 @@ describe("Delerium Search", { concurrency: 1 }, () => {
       const supplied = deleriumSearch.start("inner", { scene: { id: "scene-inner", name: "Inner Gate" }, id: "fixed-id" });
       assert.equal(supplied.id, "fixed-id");
       assert.equal(supplied.sceneId, "scene-inner");
-      assert.equal(supplied.zone.dc, 20);
+      assert.equal(supplied.zone.dc, 15);
       const session = deleriumSearch.start("outer");
       assert.equal(session.id, "generated-id");
       assert.equal(session.type, "delerium-search");
@@ -111,7 +119,7 @@ describe("Delerium Search", { concurrency: 1 }, () => {
       assert.equal(session.gmUserId, "gm-1");
       assert.equal(session.sceneId, "scene-canvas");
       assert.equal(session.sceneName, "Canvas Scene");
-      assert.deepEqual(session.zone, { id: "outer", name: "Outer City", dc: 15 });
+      assert.deepEqual(session.zone, { id: "outer", name: "Outer City", dc: 10 });
       assert.equal(session.durationHours, 1);
       assert.equal(session.distanceMiles, 0.25);
       assert.deepEqual(session.participants, {});
@@ -121,7 +129,7 @@ describe("Delerium Search", { concurrency: 1 }, () => {
       assert.deepEqual(session.selectedCharacterUuids, []);
       assert.equal(session.messageMode, null);
       session.zone.dc = 1;
-      assert.equal(deleriumSearch.getZones()[0].dc, 15);
+      assert.equal(deleriumSearch.getZones()[0].dc, 10);
     } finally {
       restore();
     }
@@ -133,19 +141,19 @@ describe("Delerium Search", { concurrency: 1 }, () => {
       globalThis.game = { user: { id: "gm-1" }, modules: modules(["drakkenheim-monsters"]) };
       globalThis.canvas = { scene: { id: "scene", name: "Ruins" } };
       const inner = deleriumSearch.start("inner", { id: "inner" });
-      const natural = deleriumSearch.attempt(inner, { userId: "a", actorUuid: "Actor.a", skillId: "arc", total: 8, naturalD20: 20 });
+      const natural = deleriumSearch.attempt(inner, { userId: "a", actorUuid: "Actor.a", skillId: "arc", total: 20, naturalD20: 20 });
       assert.deepEqual(natural, {
-        userId: "a", actorUuid: "Actor.a", skillId: "arc", total: 8, naturalD20: 20, successes: 2, status: "succeeded"
+        userId: "a", actorUuid: "Actor.a", skillId: "arc", total: 20, naturalD20: 20, successes: 2, status: "succeeded"
       });
       assert.equal(inner.successes, 2);
       assert.equal(inner.failures, 0);
-      const margin = deleriumSearch.attempt(inner, { userId: "b", actorUuid: "Actor.b", skillId: "inv", total: 25, naturalD20: 11 });
+      const margin = deleriumSearch.attempt(inner, { userId: "b", actorUuid: "Actor.b", skillId: "arc", total: 25, naturalD20: 11 });
       assert.equal(margin.successes, 2);
       assert.equal(margin.naturalD20, null);
-      const normal = deleriumSearch.attempt(inner, { userId: "c", actorUuid: "Actor.c", skillId: "sur", total: 20, naturalD20: 15 });
+      const normal = deleriumSearch.attempt(inner, { userId: "c", actorUuid: "Actor.c", skillId: "arc", total: 15, naturalD20: 15 });
       assert.equal(normal.successes, 1);
       assert.equal(inner.successes, 5);
-      const missed = deleriumSearch.attempt(inner, { userId: "d", actorUuid: "Actor.d", skillId: "arc", total: 19, naturalD20: 19 });
+      const missed = deleriumSearch.attempt(inner, { userId: "d", actorUuid: "Actor.d", skillId: "arc", total: 14, naturalD20: 14 });
       assert.equal(missed.successes, 0);
       assert.equal(missed.status, "failed");
       assert.equal(inner.failures, 1);
@@ -155,14 +163,14 @@ describe("Delerium Search", { concurrency: 1 }, () => {
       assert.equal(inner.successes, 5);
       assert.throws(() => deleriumSearch.attempt(inner, { userId: "a", actorUuid: "Actor.a", skillId: "arc", total: 30, naturalD20: 20 }), { message: "That player's search check is already resolved." });
       assert.throws(() => deleriumSearch.decline(inner, { userId: "e", actorUuid: "Actor.e" }), { message: "That player's search check is already resolved." });
-      assert.throws(() => deleriumSearch.attempt(inner, { userId: "f", skillId: "prc", total: 30, naturalD20: 18 }), { message: "Choose Arcana, Investigation, or Survival." });
-      const boolFace = deleriumSearch.attempt(inner, { userId: "g", actorUuid: "Actor.g", skillId: "inv", total: 10, naturalD20: true });
+      assert.throws(() => deleriumSearch.attempt(inner, { userId: "f", skillId: "prc", total: 30, naturalD20: 18 }), { message: "Choose Arcana." });
+      const boolFace = deleriumSearch.attempt(inner, { userId: "g", actorUuid: "Actor.g", skillId: "arc", total: 10, naturalD20: true });
       assert.equal(boolFace.successes, 0);
       assert.equal(boolFace.naturalD20, null);
       assert.equal(inner.failures, 2);
       const outer = deleriumSearch.start("outer", { id: "outer" });
-      assert.equal(deleriumSearch.attempt(outer, { userId: "edge", skillId: "sur", total: 19, naturalD20: 12 }).successes, 1);
-      assert.equal(deleriumSearch.attempt(outer, { userId: "beat", skillId: "sur", total: 20, naturalD20: 12 }).successes, 2);
+      assert.equal(deleriumSearch.attempt(outer, { userId: "edge", skillId: "arc", total: 14, naturalD20: 12 }).successes, 1);
+      assert.equal(deleriumSearch.attempt(outer, { userId: "beat", skillId: "arc", total: 15, naturalD20: 12 }).successes, 2);
       assert.throws(() => deleriumSearch.attempt(null, { userId: "a", skillId: "arc", total: 20 }), { message: "Delerium search session not found." });
       outer.status = "complete";
       assert.throws(() => deleriumSearch.decline(outer, { userId: "z" }), { message: "This delerium search is no longer open." });
@@ -454,7 +462,7 @@ describe("Delerium Search", { concurrency: 1 }, () => {
     try {
       const session = {
         id: "results", type: "delerium-search", status: "complete", successes: 4, failures: 2, randomEncounter: true,
-        zone: { id: "outer", name: "Outer City", dc: 15 },
+        zone: { id: "outer", name: "Outer City", dc: 10 },
         participants: { first: { actorUuid: null }, second: { actorUuid: "Actor.cal" } },
         rewards: [{ sourceUuid: "Compendium.drakkenheim-monsters.items.Item.Chip", name: "Delerium Chip", img: "chip.webp", formula: "3d6" }],
         results: []

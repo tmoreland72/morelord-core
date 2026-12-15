@@ -6,25 +6,29 @@
   "authors": [
     {
       "name": "Morelord Gaming",
-      "url": "https://morelordgaming.com"
+      "url": "https://morelordgaming.com",
+      "flags": {}
     }
   ],
   "esmodules": [
     "scripts/main.js"
   ],
   "styles": [
-    "styles/morelord-core.css"
+    {
+      "src": "styles/morelord-core.css"
+    }
   ],
   "socket": true,
   "compatibility": {
-    "minimum": "13",
+    "minimum": "14",
     "verified": "14.371"
   },
   "languages": [
     {
       "lang": "en",
       "name": "English",
-      "path": "lang/en.json"
+      "path": "lang/en.json",
+      "flags": {}
     }
   ],
   "relationships": {
@@ -42,5 +46,6 @@
   "url": "https://github.com/tmoreland72/morelord-core",
   "changelog": "https://github.com/tmoreland72/morelord-core/releases",
   "manifest": "https://raw.githubusercontent.com/tmoreland72/morelord-core/main/module.json",
-  "download": "https://github.com/tmoreland72/morelord-core/releases/download/v0.10.3/morelord-core.zip"
+  "download": "https://github.com/tmoreland72/morelord-core/releases/download/v0.10.3/morelord-core.zip",
+  "flags": {}
 }
