@@ -1,0 +1,40 @@
+{
+  "foundryVerified": "14.371",
+  "modules": [
+    {
+      "id": "morelord-core",
+      "version": "0.11.0",
+      "verified": "14.371",
+      "listing": "Version 0.11.0 8\u00a0minutes ago  Foundry Version 14+ (Verified 14.371)  Manifest URL  Read Notes Version 0.10.3 3\u00a0days, 6\u00a0hours ago  Foundry Version 13+ (Verified 14.371)  Manifest URL  Read Notes Version 0.10.2 4\u00a0days, 21\u00a0hours ago  Foundry V",
+      "ok": true
+    },
+    {
+      "id": "morelord-craftworks",
+      "version": "0.7.0",
+      "verified": "14.371",
+      "listing": "Version 0.7.0 3\u00a0minutes ago  Foundry Version 14+ (Verified 14.371)  Manifest URL  Read Notes Version 0.6.1 4\u00a0days, 21\u00a0hours ago  Foundry Version 14+ (Verified 14.371)  Manifest URL  Read Notes Version 0.6.0 1\u00a0week ago  Foundry Version 14+ (",
+      "ok": true
+    },
+    {
+      "id": "morelord-encounters",
+      "version": "0.6.0",
+      "verified": "14.371",
+      "listing": "Version 0.6.0 6\u00a0minutes ago  Foundry Version 14 - 14 (Verified 14.371)  Manifest URL  Read Notes Version 0.5.0 1\u00a0week ago  Foundry Version 14 - 14 (Verified 14.371)  Manifest URL  Read Notes Version 0.4.6 1\u00a0week, 5\u00a0days ago  Foundry Version",
+      "ok": true
+    },
+    {
+      "id": "morelord-game-master",
+      "version": "0.7.0",
+      "verified": "14.371",
+      "listing": "Version 0.7.0 3\u00a0minutes ago  Foundry Version 14+ (Verified 14.371)  Manifest URL  Read Notes Version 0.6.3 3\u00a0days, 6\u00a0hours ago  Foundry Version 14+ (Verified 14.371)  Manifest URL  Read Notes Version 0.6.2 5\u00a0days, 8\u00a0hours ago  Foundry Versi",
+      "ok": true
+    }
+  ],
+  "archives": "All four archives contain CHANGELOG.md, exclude working/release-note folders, and match Dev scripts, styles, and templates.",
+  "workflowRuns": {
+    "morelord-core": 49671545055,
+    "morelord-craftworks": 49672397871,
+    "morelord-encounters": 49671331142,
+    "morelord-game-master": 49672379061
+  }
+}

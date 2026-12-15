@@ -1,0 +1,49 @@
+{
+  "workflow": 49674388761,
+  "commit": "34e57b73db279fd47dd47e6cb0cb8ee254d86779",
+  "status": "success",
+  "pages": [
+    {
+      "path": "/docs/morelord-core",
+      "status": 200,
+      "version": "0.11.0",
+      "versionVisible": true,
+      "missing": [],
+      "ok": true
+    },
+    {
+      "path": "/docs/morelord-craftworks/gm",
+      "status": 200,
+      "version": "0.7.0",
+      "versionVisible": true,
+      "missing": [],
+      "ok": true
+    },
+    {
+      "path": "/docs/morelord-encounters/gm-manual",
+      "status": 200,
+      "version": "0.6.0",
+      "versionVisible": true,
+      "missing": [],
+      "ok": true
+    },
+    {
+      "path": "/docs/morelord-game-master",
+      "status": 200,
+      "version": "0.7.0",
+      "versionVisible": true,
+      "missing": [],
+      "ok": true
+    },
+    {
+      "path": "/releases",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "announcementRegression": {
+    "tests": 14,
+    "status": "pass",
+    "existingMessagesChanged": false
+  }
+}

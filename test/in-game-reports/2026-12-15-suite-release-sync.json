@@ -1,0 +1,30 @@
+[
+  {
+    "module": "morelord-core",
+    "version": "0.11.0",
+    "ahead": 0,
+    "behind": 0,
+    "packageLock": true
+  },
+  {
+    "module": "morelord-craftworks",
+    "version": "0.7.0",
+    "ahead": 0,
+    "behind": 0,
+    "packageLock": true
+  },
+  {
+    "module": "morelord-encounters",
+    "version": "0.6.0",
+    "ahead": 0,
+    "behind": 0,
+    "packageLock": true
+  },
+  {
+    "module": "morelord-game-master",
+    "version": "0.7.0",
+    "ahead": 0,
+    "behind": 0,
+    "packageLock": true
+  }
+]
