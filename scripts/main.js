@@ -63,6 +63,7 @@ import { createToolsRegistry, mergeCoreApi } from "./ui/tools-registry.js";
 import { registerDisabledTooltipHelper, setDisabled } from "./ui/disabled-reason.js";
 import { itemCard } from "./ui/item-card.js";
 import { deleriumSearch } from "./services/delerium-search.js";
+import { registerObsUtilsSpectatorIntegration } from "./integrations/obs-utils-spectator.js";
 
 const MODULE_ID = "morelord-core";
 const sourceFilter = new Dnd5eSourceFilterService();
@@ -641,6 +642,7 @@ Hooks.once("init", () => {
     globalThis.MorelordCore = api;
   }
   installConfigureSourcesWatcher();
+  registerObsUtilsSpectatorIntegration();
   registerTokenDistance();
   registerReactionTracker();
   game.settings.register(MODULE_ID, "compendiumOrganization", {scope:"world", config:false, type:Object, default:{}, restricted:true});

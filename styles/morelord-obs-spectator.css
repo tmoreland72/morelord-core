@@ -1,0 +1,35 @@
+/* obs-utils / OBS Studio: transparent /stream capture and non-occluding overlays on /game. */
+
+html.ml-core-obs-stream-transparent,
+html.ml-core-obs-stream-transparent body.stream {
+  background: transparent !important;
+}
+
+body.stream.ml-core-obs-stream-transparent,
+body.stream.ml-core-obs-stream-transparent #interface {
+  background: transparent !important;
+}
+
+body.game.ml-core-obs-spectator #board-container,
+body.game.ml-core-obs-spectator #board {
+  visibility: visible !important;
+}
+
+body.game.ml-core-obs-spectator > .overlay-renderer.ml-core-obs-overlay-root,
+body.stream.ml-core-obs-spectator > .overlay-renderer.ml-core-obs-overlay-root {
+  background: transparent !important;
+  pointer-events: none;
+}
+
+body.game.ml-core-obs-spectator > .overlay-renderer.ml-core-obs-overlay-root .obs-utils.overlay,
+body.stream.ml-core-obs-spectator > .overlay-renderer.ml-core-obs-overlay-root .obs-utils.overlay {
+  background: transparent !important;
+  pointer-events: none;
+}
+
+body.game.ml-core-obs-spectator > .overlay-renderer.ml-core-obs-overlay-root .overlay-tile,
+body.game.ml-core-obs-spectator > .overlay-renderer.ml-core-obs-overlay-root .overlay-row,
+body.stream.ml-core-obs-spectator > .overlay-renderer.ml-core-obs-overlay-root .overlay-tile,
+body.stream.ml-core-obs-spectator > .overlay-renderer.ml-core-obs-overlay-root .overlay-row {
+  pointer-events: auto;
+}
