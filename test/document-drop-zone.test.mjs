@@ -11,3 +11,10 @@ test('document drops resolve only the expected type and allowed source', async (
  assert.equal(reads,1);
  await assert.rejects(()=>resolveDocumentDrop({type:'Scene',uuid:scene.uuid},{...options,resolve:async()=>null}),/unavailable/);
 });
+test('journal drops allow pages but reject a mismatched resolved type', async () => {
+  const data = {type:'JournalEntryPage', uuid:'JournalEntry.a.JournalEntryPage.b'};
+  const page = {documentName:data.type};
+  const options = {documentName:['JournalEntry','JournalEntryPage'],allowed:()=>true,resolve:async()=>page};
+  assert.equal(await resolveDocumentDrop(data,options),page);
+  await assert.rejects(resolveDocumentDrop({...data,type:'JournalEntry'},options),/unavailable/);
+});

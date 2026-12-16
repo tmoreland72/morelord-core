@@ -1,10 +1,11 @@
 import {isUuidAllowed} from '../services/allowed-packs.js';
 
 export async function resolveDocumentDrop(data, {documentName, resolve = globalThis.fromUuid, allowed = isUuidAllowed} = {}) {
-  if (data?.type !== documentName || typeof data.uuid !== 'string') throw Error(`Drop a ${documentName === 'JournalEntry' ? 'Journal Entry' : documentName}.`);
+  const types = Array.isArray(documentName) ? documentName : [documentName];
+  if (!types.includes(data?.type) || typeof data.uuid !== 'string') throw Error(`Drop a ${types.map(type => type === 'JournalEntry' ? 'Journal Entry' : type === 'JournalEntryPage' ? 'Journal Page' : type).join(' or ')}.`);
   if (!allowed(data.uuid)) throw Error('This document is excluded by Configure Sources.');
   const document = await resolve(data.uuid);
-  if (document?.documentName !== documentName) throw Error('The dropped document is unavailable.');
+  if (document?.documentName !== data.type) throw Error('The dropped document is unavailable.');
   return document;
 }
 
@@ -23,7 +24,7 @@ export function createDocumentDropZone({label, documentName, onDrop, content}) {
     zone.setAttribute('aria-busy', 'true');
     try {
       const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
-      await onDrop(await resolveDocumentDrop(data, {documentName}));
+      await onDrop(await resolveDocumentDrop(data, {documentName}), data);
     } catch (error) {ui.notifications.error(error.message);}
     finally {zone.removeAttribute('aria-busy');}
   });

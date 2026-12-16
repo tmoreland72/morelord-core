@@ -631,7 +631,7 @@ The shared `ui.numberControl` also accepts `layout: 'stacked'` for a labeled num
 
 `ui.openOptionPicker` accepts `optionLabel` (default `'training option'`) and `emptySelection` (default `'Any'`). These set search/count labels and the empty-selection message without changing selection behavior. Game Master document selectors use `'option'` and `'None selected.'`; document type labels are supplied as categories. Existing training consumers keep their labels and defaults.
 
-`ui.createDocumentDropZone({label, documentName, onDrop})` returns Core’s shared document-reference drop target. It accepts Foundry document drag data, validates the expected document type and Configure Sources before resolving, then awaits `onDrop(document)`. Invalid or unavailable drops show an error without invoking the callback. The caller owns reference storage, single versus multiple assignment, and duplicate handling. Game Master uses it for Scenes, Journal Entries and Macros; drops prepare references and never execute them.
+`ui.createDocumentDropZone({label, documentName, onDrop})` returns Core’s shared document-reference drop target. It accepts Foundry document drag data, validates the expected document type and Configure Sources before resolving, then awaits `onDrop(document, data)` with the original drag data. Pass a single type or an array of accepted types as `documentName`. Invalid or unavailable drops show an error without invoking the callback. The caller owns reference storage, single versus multiple assignment, and duplicate handling. Game Master uses it for Scenes, Journal Entries and Macros; drops prepare references and never execute them.
 
 ### Shared document references, reward browsing, and detached browsers
 
