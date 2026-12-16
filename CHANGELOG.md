@@ -1,5 +1,11 @@
 # Morelord Core Changelog
 
+## 0.11.1
+
+### Features
+
+- Shared document drop zones now accept multiple document types and pass through heading information for Game Master Scene links.
+
 ## 0.11.0
 
 ### Fixes
