@@ -669,3 +669,7 @@ The shared `createMonsterCard` component accepts `showOrigin: true` (default: fa
 `SearchRollManagerApp` in `scripts/ui/search-roll-manager-app.js` accepts `{moduleId, messageId, read, reopen, cancel, finalize}`. The caller supplies its authoritative session reader and transport callbacks, retaining visibility and duplicate-resolution rules. Craftworks and Game Master consume it. `watchSearchCancellation` closes their player windows on an authoritative cancelled request. The `ml-roll-progress` / `ml-roll-progress__row` component is shared by Harvest, Gather and the search manager; actions retain natural width.
 
 `waitForSceneReady(scene, {timeoutMs = 30000})` in `scripts/services/scene-ready.js` resolves only when Foundry's canvas is ready for that Scene ID. Game Master and Encounters use it after activation/viewing rather than assuming the queued canvas draw has completed.
+
+### Native reminder effect data
+
+Shared source helper `temporaryEffectData` in `scripts/services/reminder-effects.js` prepares native Active Effect data for persistent reminders and timed effects. It sets `showIcon` to Foundry’s **Always** choice and sets `flags.dnd5e.isTemporary` for effects without finite duration or expiry, so reminders appear in the temporary-effect list without expiring. Finite durations and native expiry remain authoritative. Game Master’s mutation reminders and critical-result effects consume this helper; names, descriptions, changes, and stored identifiers remain caller-owned.
