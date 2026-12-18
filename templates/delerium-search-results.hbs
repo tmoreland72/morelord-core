@@ -6,6 +6,7 @@
       <p>{{session.zone.name}} · {{session.successes}} successes · {{session.failures}} failures</p>
     </div>
   </header>
+  {{#if session.nearCraterEdge}}<p class="ml-text" data-tone="info">Crater’s Edge: +1 automatic party success.</p>{{/if}}
 
   <section class="ml-surface ml-stack">
     <div class="ml-section-heading">

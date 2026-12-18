@@ -673,3 +673,9 @@ The shared `createMonsterCard` component accepts `showOrigin: true` (default: fa
 ### Native reminder effect data
 
 Shared source helper `temporaryEffectData` in `scripts/services/reminder-effects.js` prepares native Active Effect data for persistent reminders and timed effects. It sets `showIcon` to Foundry’s **Always** choice and sets `flags.dnd5e.isTemporary` for effects without finite duration or expiry, so reminders appear in the temporary-effect list without expiring. Finite durations and native expiry remain authoritative. Game Master’s mutation reminders and critical-result effects consume this helper; names, descriptions, changes, and stored identifiers remain caller-owned.
+
+Delerium Search DCs and skill choices are defined in `scripts/services/delerium-search-rules.js`, shared by Core/Game Master and Craftworks. Outer City is DC 15; Inner City is DC 20; Arcana, Investigation, and Survival are allowed.
+
+`deleriumSearch.start(zoneId, {nearCraterEdge: true})` stores the location flag and starts with one automatic party success. Both integrations reuse `deleriumSearchSetup` and `scoreDeleriumSearch` from the shared rules module; the location bonus is separate from each character’s check.
+
+`actionCardHTML({dragHandle: true, ...options})` adds an opt-in grip surface separate from the primary action and control buttons. Bind the containing list with Core’s sortable service; existing cards omit the grip by default. Game Master Favorites consumes this shared option.

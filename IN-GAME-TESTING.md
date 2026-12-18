@@ -1,3 +1,17 @@
+# Search progress Close button — December 18, 2026
+
+Fixed Core's `SearchRollManagerApp`, consumed by Craftworks and Game Master: busy-state disabling now targets content buttons instead of the persistent title-bar controls. Foundry replaces the content on render but retains window chrome, so the former all-button selector left Close disabled after completion. Closing dismisses the window without cancelling its search or deleting saved results.
+
+`node tools/verify-search-close.mjs` passed in verified Dev1 / Foundry 14.371 / D&D5e 6.1.2. The shared-runner check first reproduces the old selector on an isolated instance and confirms the reported wait-for-action tooltip persists after completion. It then clicks the actual native title-bar Close button on corrected windows using both consumer IDs, verifies success and failure paths, and cleans up all temporary windows. No Actors, rolls, ChatMessages, or campaign search records are created or changed. Evidence: `test/in-game-reports/2026-12-18-search-close.json`; browser errors: none. Core's 300 Node tests and seven-module design-system check passed. Website guide sources are updated locally and remain unpublished.
+
+# Delerium Search corrections — December 18, 2026
+
+Core now owns the shared zone, skill, scoring, and location-bonus definitions in `scripts/services/delerium-search-rules.js`. Game Master and Craftworks consume them: Outer City DC 15, Inner City DC 20, Arcana/Investigation/Survival, one success at the DC and two at DC +5, and one automatic party success when Within ¼ mile of the Crater’s Edge is selected. Natural 20 alone grants no bonus. Each character spends one hour; two failed checks still trigger an encounter even with the location bonus. No previously resolved campaign rolls are rewritten.
+
+`node tools/verify-delerium-search.mjs` uses the shared runner in verified Dev1. Core rules and Craftworks native-window/location-option checks passed. The Game Master retry (`--game-master-only`) passed its native Arcana/Investigation/Survival rolls, DC 15/20, offline-player GM routing, blind visibility, cancellation, saved Crater’s Edge bonus, and search selector checks after correcting the test's tray-opening call. Reports preserve that initial test failure as well as the passing retry. D&D5e's CalendarHUD emitted a startup error in those browser sessions; search assertions passed. Current JSON evidence is in `test/in-game-reports/2026-12-18-delerium-*.json`. `--visual-only` renders a read-only search window for screenshot checks without creating characters or rolls. Core's 298 tests, Game Master's 234 tests, Craftworks' 208 passed tests (one existing skip), and the seven-module design-system check cover the shared consumers. Website guides are updated locally and remain unpublished.
+
+The separate Game Master `tools/verify-eyeless-cleanup.mjs` tests the reported five-contamination/one-Eyeless-Sight case with a disposable character, native sheet, and token. Clearing contamination completed in 492ms with three Actor updates, one loss announcement, full managed-feature/effect removal, and no browser errors. The reported prolonged hang and null `toAnchor` error were not reproduced; no speculative mutation runtime change was made. Evidence is in Game Master's `tests/in-game-reports/2026-12-18-eyeless-cleanup.json`. Live testing was paused while Troy used Dev1 and resumed only after he confirmed it was free.
+
 # Creature source copies — December 14, 2026
 
 ## Shared acquisition UI and scene loading — December 14, 2026

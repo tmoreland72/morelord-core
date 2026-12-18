@@ -326,6 +326,7 @@
 .ml-card__body { min-width: 0; overflow-wrap: anywhere; }
 .ml-action-card { display:flex; flex-direction:column; gap:var(--ml-space-2); min-height:8rem; }
 .ml-action-card__header { display:flex; justify-content:flex-end; align-items:center; gap:var(--ml-space-2); min-height:var(--ml-control-height); }
+.ml-action-card__drag-handle { position:relative; z-index:1; display:inline-flex; flex:0 0 auto; align-items:center; padding:var(--ml-space-1); color:var(--ml-color-muted); cursor:grab; }
 .ml-action-card__header .ml-icon-button { color:var(--ml-color-text); }
 .ml-action-card__header .ml-icon-button[aria-pressed="true"] { color:var(--ml-color-accent); }
 .ml-window .window-content .ml-action-card__primary { display:flex; flex:1 1 auto; align-items:center; gap:var(--ml-space-3); width:100%; height:auto; min-height:var(--ml-avatar-md); max-height:none; margin:0; padding:var(--ml-space-1); border:0; background:transparent; color:var(--ml-color-text); text-align:left; box-shadow:none; cursor:pointer; }

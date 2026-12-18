@@ -4,7 +4,7 @@ description: Connect a Foundry VTT world to Morelord Gaming and manage shared pr
 slug: morelord-core
 product: morelord-core
 audience: game-master
-version: 0.12.0
+version: 0.13.0
 foundry: 14
 ---
 
@@ -447,7 +447,7 @@ While the party is viewing the town scene and no Downtime session is active, cra
 
 Other Morelord modules open this window by calling Core. It is not a Core Game Settings page, and Core does not add a setting for it. The search is available while **Drakkenheim Core**, **Drakkenheim Monsters**, or **Drakkenheim SCGD** is active. The window title is **Delerium Search Results**.
 
-The heading **Delerium Search Results** shows the zone name, the success total, and the failure total. Outer City is DC 10. Inner City is DC 15. Only Intelligence (Arcana) can find delerium. Meeting the DC earns one success; exceeding it by 5 or more earns two.
+The heading **Delerium Search Results** shows the zone name, the success total, and the failure total. Outer City is DC 15. Inner City is DC 20. Choose Intelligence (Arcana), Intelligence (Investigation), or Wisdom (Survival) to find delerium. Meeting the DC earns one success; exceeding it by 5 or more earns two. Each character spends one hour. A natural 20 alone does not grant a success or bonus. The calling module’s **Within ¼ mile of the Crater’s Edge** checkbox is initially unchecked; enabling it adds exactly one automatic success to the party total for that search. Failed checks still count toward the random encounter at two failures. Results identify the automatic location bonus.
 
 **Random Encounter Required** means two or more characters failed. The text is "Two or more characters failed their checks. Resolve a random encounter for this search." **Open Morelord Encounters** is shown when Morelord Encounters is active. It opens that module's encounter builder. When Morelord Encounters is installed but inactive, the window says "Morelord Encounters is installed but not active. Enable it in Manage Modules to build this encounter." When it is not installed, the window says "Install Morelord Encounters from Foundry's Add-on Modules screen to build this encounter automatically." **Get Morelord Encounters** opens `https://morelord.com/products/morelord-encounters` in a new browser tab.
 
@@ -696,7 +696,7 @@ const creatures = sources.getWorldActorIndex().map(actor => ({
 
 ## Delerium character search window
 
-Craftworks and Game Master use the same Core-owned **Delerium Search** window for each assigned character. The heading shows the area, DC, and current scene. **Arcana** shows that character’s modifier and opens the native D&D skill roll dialog; cancelling keeps the request pending. **Decline** skips that character. **Close** closes the window without answering. **Documentation** opens the calling module’s website guide. Resolved Craftworks checks show the total and successes; Game Master acknowledges **Search check submitted.**, keeping its Blind roll results in the GM-only cards and summary. Connected players receive their own character’s window; the GM can use the request record to roll for a character whose player disconnects.
+The **Delerium Search** window opens for each assigned character. The heading shows the area, DC, and current scene. **Arcana**, **Investigation**, and **Survival** each show the character’s modifier and open the native D&D skill roll dialog; cancelling keeps the request pending. **Decline** skips that character. **Close** closes the window without answering. **Documentation** opens the calling module’s website guide. Resolved Craftworks checks show the total and successes; Game Master acknowledges **Search check submitted.**, keeping its Blind roll results in the GM-only cards and summary. Connected players receive their own character’s window; the GM can use the request record to roll for a character whose player disconnects.
 
 
 Delerium Search results in chat use one shared Core renderer for Craftworks and Game Master: **Character**, **Roll**, and **Result**, followed by successes and failures, the encounter outcome, rewards, and **Open Search Results**. Requests use the shared character window; GM progress records only reopen those windows or open results and do not offer a second set of roll controls.
@@ -713,3 +713,5 @@ Compact action cards show an asset type beside its icon, with a centered label a
 Detached Game Master windows support mouse-wheel scrolling through their page content and keep action footers attached to their own windows.
 
 Percentage sliders display their current value beside the control. Reward item cards provide a larger image and name that open item details, with quantity shown as subtext.
+
+The **Delerium Search** GM progress window’s title-bar **Close** button dismisses the window without cancelling the search or changing stored rolls and rewards. Reopen the progress record or **Open Search Results** from chat to continue. Updating search actions temporarily disables controls in the content area; title-bar Close remains available.

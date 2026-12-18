@@ -1,6 +1,7 @@
 <section class="ml-app ml-app-shell">
   <header class="ml-hero"><i class="fa-solid fa-gem ml-hero__icon"></i><div class="ml-hero__body"><h1>Search for Delerium</h1><p>{{session.zone.name}} • DC {{session.zone.dc}} • {{session.sceneName}}</p></div><div class="ml-actions"><button type="button" data-action="open-module-documentation"><i class="fa-solid fa-book-open"></i> Documentation</button></div></header>
 
+  {{#if session.nearCraterEdge}}<p class="ml-text" data-tone="info">Crater’s Edge: +1 automatic party success.</p>{{/if}}
   {{#if actor}}
     {{{actorIdentity}}}
   {{else}}
@@ -25,7 +26,7 @@
   {{else}}
       <div class="ml-surface ml-section  ml-stack" data-gap="3">
       <div class="ml-section-heading"><div><h2>Search Check</h2><p>Review or resolve your character’s search for delerium.</p></div></div>
-        <p class="notes">Roll Arcana. Exceeding the DC by 5 or more earns 2 successes.</p>
+        <p class="notes">Choose Arcana, Investigation, or Survival. Exceeding the DC by 5 or more earns 2 successes.</p>
         <div class="ml-actions">
           {{#each skills}}
             <button type="button" data-action="roll" data-skill="{{id}}"><i class="fa-solid fa-dice-d20"></i><span>{{label}}</span><strong>{{modifierLabel}}</strong></button>

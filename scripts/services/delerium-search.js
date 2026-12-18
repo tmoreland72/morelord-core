@@ -1,3 +1,4 @@
+import {DELERIUM_SEARCH_ZONES as ZONES, DELERIUM_SEARCH_SKILLS as SKILLS, scoreDeleriumSearch, deleriumSearchSetup} from "./delerium-search-rules.js";
 import { getAllowedPacks, isUuidAllowed } from "./allowed-packs.js";
 import { itemRarity } from "./item-rarity.js";
 import { openDeleriumSearchResults } from "../ui/delerium-search-results-app.js";
@@ -13,15 +14,6 @@ const DRAKKENHEIM_MODULES = Object.freeze([
   "drakkenheim-scgd"
 ]);
 const MONSTERS_PACKAGE = "drakkenheim-monsters";
-
-const ZONES = Object.freeze([
-  Object.freeze({ id: "outer", name: "Outer City", dc: 10 }),
-  Object.freeze({ id: "inner", name: "Inner City", dc: 15 })
-]);
-
-const SKILLS = Object.freeze([
-  Object.freeze({ id: "arc", label: "Arcana" })
-]);
 
 const REWARDS = Object.freeze([
   Object.freeze({ min: 5, name: "Delerium Shard", formula: "1" }),
@@ -70,11 +62,8 @@ export function start(zoneId, options = {}) {
     sceneId: scene.id,
     sceneName: scene.name ?? "",
     zone: { id: zone.id, name: zone.name, dc: zone.dc },
-    durationHours: 1,
-    distanceMiles: 0.25,
+    ...deleriumSearchSetup(options),
     participants: {},
-    successes: 0,
-    failures: 0,
     results: [],
     selectedCharacterUuids: [],
     messageMode: null
@@ -99,11 +88,10 @@ function requireUnresolved(session, userId) {
 export function attempt(session, { userId, actorUuid, skillId, total, naturalD20 } = {}) {
   const open = requireOpen(session);
   requireUnresolved(open, userId);
-  if (!SKILLS.some(skill => skill.id === skillId)) throw new Error("Choose Arcana.");
+  if (!SKILLS.some(skill => skill.id === skillId)) throw new Error("Choose Arcana, Investigation, or Survival.");
   const numericTotal = Number(total);
   const rolledNatural20 = Number(naturalD20) === 20;
-  const passed = Number.isFinite(numericTotal) && numericTotal >= open.zone.dc;
-  const successes = passed ? (numericTotal >= open.zone.dc + 5 ? 2 : 1) : 0;
+  const {passed, successes} = scoreDeleriumSearch(numericTotal, open.zone.dc);
   const state = {
     userId,
     actorUuid,

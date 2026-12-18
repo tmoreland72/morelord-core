@@ -36,7 +36,7 @@ export class SearchRollManagerApp extends HandlebarsApplicationMixin(Application
   }
   async _onRender(context, options) {
     await super._onRender(context, options); applyPageLayout(this);
-    if (this.busy) for (const button of this.element.querySelectorAll('button')) setDisabled(button, 'Updating search.\nWait for this action to finish.');
+    if (this.busy) for (const button of this.element.querySelectorAll('.window-content button')) setDisabled(button, 'Updating search.\nWait for this action to finish.');
   }
   static async reopen(event, target) { await this.perform(() => this.reopenSearch(target.dataset.actorUuid)); }
   static async cancel() { await this.perform(async () => {await this.cancelSearch(); await this.close();}); }
@@ -45,7 +45,7 @@ export class SearchRollManagerApp extends HandlebarsApplicationMixin(Application
   async perform(action) {
     if (this.busy) return;
     this.busy = true;
-    for (const button of this.element.querySelectorAll('button')) setDisabled(button, 'Updating search.\nWait for this action to finish.');
+    for (const button of this.element.querySelectorAll('.window-content button')) setDisabled(button, 'Updating search.\nWait for this action to finish.');
     try { await action(); }
     catch (error) { ui.notifications.error(error.message); }
     finally { this.busy = false; if (this.rendered) await this.render(); }

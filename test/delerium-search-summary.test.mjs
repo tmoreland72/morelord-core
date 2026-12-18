@@ -6,7 +6,7 @@ test("shared Delerium summary shows the Game Master table, outcomes, rewards, an
   const original = globalThis.game;
   globalThis.game = {actors:new Map([["a",{name:"A < B"}]])};
   try {
-    const session = {zone:{name:"Outer City",dc:10},status:"complete",successes:2,failures:1,randomEncounter:false,
+    const session = {zone:{name:"Outer City",dc:15},status:"complete",successes:2,failures:1,randomEncounter:false,
       participants:{a:{actorUuid:"Actor.a",total:15,status:"succeeded"},b:{actorUuid:"Actor.missing",status:"declined"}},rewards:[]};
     const html = deleriumSearchSummary(session);
     assert.match(html, /<th>Character<\/th><th>Roll<\/th><th>Result<\/th>/);
@@ -16,6 +16,9 @@ test("shared Delerium summary shows the Game Master table, outcomes, rewards, an
     assert.match(html, /No delerium found/);
     assert.equal(html.match(/data-ml-core-delerium-results/g).length, 1);
     assert.doesNotMatch(html, /data-ml-core-roll|data-mlgm-actor/);
+    assert.match(html, /1 hour per character/);
+    session.nearCraterEdge = true;
+    assert.match(deleriumSearchSummary(session), /Crater’s Edge: \+1 automatic party success/);
     session.randomEncounter = true;
     session.rewards = [{formula:"3d6",name:"Delerium Chip"}];
     assert.match(deleriumSearchSummary(session), /Random encounter required[\s\S]*3d6 Delerium Chip/);
