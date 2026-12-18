@@ -14,8 +14,6 @@
 
 ## 0.12.0
 
-Shared reminder effects for Morelord modules, verified on Foundry VTT 14.371.
-
 ### Features
 
 - Added shared native reminder-effect preparation used by Game Master's mutation and critical-result effects. Reminders remain visible in Temporary Effects until removed, while timed effects retain their normal expiry.
@@ -52,15 +50,11 @@ Shared reminder effects for Morelord modules, verified on Foundry VTT 14.371.
 - Cap Marketplace Buy, Sell, and Transfer carts at 240px beside listings and stack them below listings in narrow windows.
 - Use Core's opaque theme-aware cart footer so totals remain readable in light and dark themes.
 
-### Compatibility
-
 ## 0.10.1
 
 ### Fixed
 
 - Keep shared catalog item labels wider by limiting variant selectors to a compact width and aligning them to the right of each item row.
-
-### Compatibility
 
 ## 0.10.0
 
@@ -72,17 +66,16 @@ Shared reminder effects for Morelord modules, verified on Foundry VTT 14.371.
 - Add reviewed, confirmed fixes for supported missing references, friendly record names, deduplicated findings, and native record links.
 - Keep shared confirmation buttons fully visible when available height is limited; scroll only the text body.
 - Make shared item previews genuinely read-only for owners and GMs, including unlocked compendiums, while preserving normal sheet edit access.
+
 - Add Core helpers for safe native enchantment preparation and expansion of frozen compendium index rows.
 - Add a compact shared item-row size for thumbnail-and-name catalog links.
+
 - Add shared document reference cards, native detached-element hosting and child-window routing.
 - Share Marketplace catalog presentation with a reward Item picker, indexing allowed physical world/compendium Items without requiring a sale price.
+
 - Add compact collapsible summaries and aligned field/action rows for dense Situation cards while preserving existing section defaults.
 
 - Add Party Overview under Morelord Party Activity, combining permitted activities, procurement needs, discoveries, and bounded recent history from participating modules. Character and Module filters narrow the view without creating a duplicate campaign log.
-
-### Compatibility
-
-- Includes the shared APIs required by this feature release.
 
 ## 0.9.7
 
@@ -116,13 +109,13 @@ Shared reminder effects for Morelord modules, verified on Foundry VTT 14.371.
 ### Improvements
 
 - Added opt-in enabled/muted badge tones and left-aligned footer status text to the shared components. Encounters, Craftworks, and Downtime now consume these Core styles instead of local overrides; ordinary elements keep their existing styling.
+
 - Added personal Performance Setup for players and GMs: Low, Balanced, and High match Potato Or Not's seven Foundry settings, including Photosensitivity Mode. An optional once-per-browser offer and permanent Open Performance Setup menu preserve later manual tuning. When Dice So Nice is active, the presets hide all 3D dice, show only the user's dice, or show all players' dice respectively.
 - Performance Setup includes the standard Documentation header button, linked directly to the Personal Performance guide section and its exact preset settings.
+
 - Added shared editable number steppers and radio selection for cards; kept Core stack, setting-row, and action-bar layout consistent inside Foundry dialogs. Shared Mass Combat now cycles attacks across living targets, including attached saves and limited-target saving activities.
 
 - Added a shared paused-card state with a dashed border, sunken surface, and muted quantities, while preserving selection needed to resume paused workflows. Encounters uses it for wave pause controls.
-
-### Compatibility
 
 ## 0.9.3
 
@@ -130,8 +123,6 @@ Shared reminder effects for Morelord modules, verified on Foundry VTT 14.371.
 
 - Prevented duplicate reaction statuses when Midi-QOL is active. The duplicate could stop the token HUD from opening and interrupt scene loading.
 - Midi-QOL controls the reaction status while it is active. Its **Enforce Reactions** setting controls whether its marker is available. Core retains the saved **Reaction Used** setting for worlds running without Midi-QOL.
-
-### Compatibility
 
 ## 0.9.2
 
@@ -322,12 +313,14 @@ Shared reminder effects for Morelord modules, verified on Foundry VTT 14.371.
 ### Improvements
 
 - Removed obsolete demo/video working notes and kept demo-production artwork out of the runtime ZIP. The reusable recording guide remains in the repository.
+
 - Documentation buttons open the module documentation on the Morelord Gaming website in a new browser tab.
 - Shared inventory access supports eligible party members without granting Group ownership.
 - Shared read-only item previews preserve source document permissions.
 - Shared quantity controls support cart removal and presentation slots.
 - Character selections exclude actors assigned to or owned only by Ignored Users while retaining eligible offline-player and GM-managed characters.
 - Added a manifest changelog link and moved release history into `release-notes/`. Local working files belong in ignored `/tmp/`.
+
 - Release staging and generated ZIP files use module-local `/tmp/`; ZIP validation rejects working files and release-note sources.
 
 ## 0.4.1
@@ -335,8 +328,6 @@ Shared reminder effects for Morelord modules, verified on Foundry VTT 14.371.
 ### Added
 
 - Shared window opacity control allows Morelord Game Master to use a fully opaque panel and tray handle. Other windows retain their existing appearance.
-
-### Compatibility and verification
 
 ## 0.4.0
 
@@ -348,10 +339,6 @@ Shared reminder effects for Morelord modules, verified on Foundry VTT 14.371.
 
 - Wide inventory tables keep horizontal scrolling within the shared page layout, and long item links wrap inside cards.
 
-### Compatibility and verification
-
-Existing support bounds are unchanged.
-
 ## 0.3.15
 
 ### Improvements
@@ -360,13 +347,7 @@ Existing support bounds are unchanged.
 - Shared section headings support inline actions and reusable item links for shop and generator interfaces.
 - Single-action chat requests support descriptive labels such as Long Rest and fill the available row width while normal DIS/Roll/ADV controls retain their layout.
 
-### Compatibility and verification
-
-Existing support bounds are unchanged.
-
 ## 0.3.14
-
-Reporting preferences and shared UI readability.
 
 ### Improvements
 
@@ -374,37 +355,21 @@ Reporting preferences and shared UI readability.
 - Keep reporting preferences out of settings transfers and document the settings path, pseudonymous data, and retention.
 - Use normal-weight body prose and Foundry theme surfaces for readable light/dark windows, footers, and select options. Preserve the shared roll-request, compendium, and tray services shipped in 0.3.11–0.3.13.
 
-### Compatibility and verification
-
-Foundry 14.368 remains the latest stable release and the verified build; supported minimum/maximum bounds are unchanged. Existing Dev1 regression records cover the previously implemented workflows on Foundry 14.368 / D&D5e 6.0.3. No new in-Foundry testing was run for this release at the user’s request. The shared theme-surface adjustment is checked with installed Foundry/Core styles in an isolated browser; live confirmation remains outstanding.
-
 ## 0.3.13
-
-Shared tray surface for Game Master.
 
 ### Improvements
 
 - Add a shared tray-handle button that uses the same background and transparency as Core control panels.
 - Keep panel scrolling and layout unchanged while allowing feature modules to supply accessible open/close chevrons.
 
-### Compatibility and verification
-
 ## 0.3.12
-
-Fix saved-roll results failing to display after the Core 0.3.11 update.
 
 ### Fixes
 
 - Expose runSerialized through Core’s public socket API so Game Master, Craftworks, and Journeys can finish saved-roll outcomes after dice animations.
 - Add a regression that exercises the public socket facade from the actual entry point, rather than only the internal socket service.
 
-### Compatibility and verification
-
-The regression reproduced the missing export in 0.3.11 and passes with the fix. Foundry compatibility remains 14.368.
-
 ## 0.3.11
-
-Shared services required by Game Master and the current roll workflows.
 
 ### Improvements
 
@@ -413,13 +378,7 @@ Shared services required by Game Master and the current roll workflows.
 - Add shared compendium organization and display labels, preserving pack identities and manual organization after migration.
 - Add hotbar-sized macro buttons and preserve tray/window scroll positions during redraws.
 
-### Compatibility and verification
-
-Existing supported Foundry bounds remain unchanged. Node and shared design-system validation run before publishing. Separate player-client visibility, light theme and 200% zoom checks for Game Master remain outstanding.
-
 ## 0.3.10
-
-Updates to shared reporting and core workflows.
 
 ### Improvements
 
@@ -433,13 +392,7 @@ Updates to shared reporting and core workflows.
 - Core settings use a short anonymous-version-sharing checkbox label with its full explanation below, preventing text clipping in narrow windows.
 - Shared skill rolls accept optional advantage/disadvantage while preserving native automatic rules.
 
-### Compatibility and verification
-
-Supported minimum/maximum bounds are unchanged.
-
 ## 0.3.9
-
-Shared item selection, source filtering, and interface improvements for Morelord modules.
 
 ### Added
 
@@ -462,6 +415,7 @@ Shared item selection, source filtering, and interface improvements for Morelord
 ### Improvements
 
 - Added shared, non-mutating Item rarity readers supporting legacy D&D 5e strings/choice objects and v6 arrays/Sets. Single-rarity workflows use the lowest listed rarity.
+- Verified Foundry compatibility is explicitly recorded as 14.367; existing Foundry and system support minimums remain unchanged.
 - Release guidelines require checking the latest stable Foundry build and confirming the published Foundry listing.
 
 ## 0.3.7
@@ -469,18 +423,23 @@ Shared item selection, source filtering, and interface improvements for Morelord
 ### Improvements
 
 - Added GM-only settings export/import in Core for all enabled Morelord modules. Missing modules and unknown settings are skipped; campaign records and account credentials are excluded.
+
 - Fixed shared multi-select controls collapsing to one row and hiding saved selections when unfocused, including Associated Scenes in Manage Locations.
 
 - Shared settings rows now own responsive label/control layout. Settings template checks require a complete Core hero and footer.
+
 - The Core settings Troubleshooting button downloads diagnostics directly. The Troubleshooting section is removed from Connect or Manage Account.
 
 - Locations uses standard Delete and Remove Capability buttons, including Core’s shared icon button component.
+
 - Checkbox descriptions stay beside their controls at narrow widths, including existing settings labels; wrapped text remains in its own column.
 
 - Core account settings, Ignored Users, and the Location editor use the shared page footer. Save actions remain outside the scrolling content, with native form submission preserved.
+
 - Character eligibility is centralized in `MorelordCore.ui.participation.listCharacterActors()` and `listCharacterChoices()`: player-owned characters plus character members of the primary party Group, deduplicated. Party members may be Actor documents or stored Actor references. `ownedOnly` further limits the result to characters the current user owns. Modules should use these helpers for character selection and retain their operation-specific permissions.
 
 - Added shared collapsible sections with native keyboard controls and remembered state per browser, world, and user. Journey Steps is the first consumer.
+
 - Added a DOM builder for shared collapsible sections and a compact two-column quantity list. Journeys uses these for all creation sections and supply cards.
 
 - Added shared source-pack labels that distinguish adventure folders and compendium types.
@@ -502,8 +461,6 @@ Shared item selection, source filtering, and interface improvements for Morelord
 
 ## 0.3.5
 
-Readable source-book names and shared page layouts for Morelord Marketplace.
-
 ### Fixes
 
 - Resolve MDT2 and untranslated Valda source labels to their full book names.
@@ -517,8 +474,6 @@ Readable source-book names and shared page layouts for Morelord Marketplace.
 
 ## 0.3.4
 
-Shared character portraits and consistent section spacing for the Journeys interface update.
-
 ### Improvements
 
 - Add a shared character identity component with circular portraits, readable names, and selected-character previews.
@@ -526,16 +481,12 @@ Shared character portraits and consistent section spacing for the Journeys inter
 
 ## 0.3.3
 
-Shared module headers keep their Documentation action right-aligned and sized to its contents. The brand guide now specifies Downtime's section-card and title/subtitle structure for module landing pages.
-
 ### Improvements
 
 - Keep hero Documentation buttons right-aligned without stretching.
 - Document the shared landing-page header and section-card pattern, including heading size, subtitles, and divider placement.
 
 ## 0.3.2
-
-This documentation release expands the Morelord branding guide and adds reference materials for the module suite. Core runtime behavior is unchanged.
 
 ### Improvements
 
