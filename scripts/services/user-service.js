@@ -13,8 +13,10 @@ export function listUsers(users = globalThis.game?.users) {
 
 export function activePlayerForActor(actor, { users = globalThis.game?.users } = {}) {
   if (!actor) return null;
-  const players = listUsers(users).filter(user => user.active && !user.isGM);
-  return players.find(user => user.character?.uuid === actor.uuid)
-    ?? players.find(user => actor.testUserPermission?.(user, "OWNER"))
-    ?? null;
+  const players = listUsers(users).filter(user => !user.isGM);
+  const assigned = players.filter(user => user.character?.uuid === actor.uuid);
+  // A disconnected assigned player must fall back to the GM, even when
+  // another connected player has shared ownership of the character.
+  if (assigned.length) return assigned.find(user => user.active) ?? null;
+  return players.find(user => user.active && actor.testUserPermission?.(user, "OWNER")) ?? null;
 }

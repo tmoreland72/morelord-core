@@ -1,3 +1,7 @@
+# Offline-player routing hotfix — December 18, 2026
+
+Core's routing regression reproduced a disconnected assigned character being sent to another connected player through shared ownership. The fix retains explicit character assignment when choosing the recipient: if all assigned players are offline, the existing GM fallback handles the character. Unassigned characters retain active-owner routing. Core's 302 tests, Game Master's 238 tests, and Craftworks' 208 passed tests (one existing skip) pass. The owning Dev1 regression uses an unsaved native Actor and a disposable GM socket message; live verification remains pending because a campaign world is active. No campaign user assignments, Actors, or search records were inspected or changed. Foundry compatibility bounds and the previously verified 14.371 build are preserved.
+
 # Search progress Close button — December 18, 2026
 
 Fixed Core's `SearchRollManagerApp`, consumed by Craftworks and Game Master: busy-state disabling now targets content buttons instead of the persistent title-bar controls. Foundry replaces the content on render but retains window chrome, so the former all-button selector left Close disabled after completion. Closing dismisses the window without cancelling its search or deleting saved results.

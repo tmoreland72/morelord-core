@@ -60,3 +60,19 @@ test("ignored observers never replace players or receive forms, including broadc
   assert.equal(isIgnored(obs), false);
   assert.equal(listUsers().length, 4);
 });
+
+
+test("offline assigned characters stay with the GM despite another connected player's ownership", () => {
+  const actor = {uuid:"Actor.absent", testUserPermission:()=>true};
+  const assigned = {id:"assigned", active:false, isGM:false, character:{uuid:actor.uuid}};
+  const other = {id:"other", active:true, isGM:false, character:{uuid:"Actor.other"}};
+  assert.equal(activePlayerForActor(actor,{users:[assigned,other]}),null);
+  assigned.active=true;
+  assert.equal(activePlayerForActor(actor,{users:[other,assigned]}),assigned);
+  assigned.active=false;
+  const coPlayer={id:"co-player",active:true,isGM:false,character:{uuid:actor.uuid}};
+  assert.equal(activePlayerForActor(actor,{users:[assigned,other,coPlayer]}),coPlayer);
+  coPlayer.active=false;
+  assert.equal(activePlayerForActor(actor,{users:[assigned,other,coPlayer]}),null);
+  assert.equal(activePlayerForActor(actor,{users:[other]}),other);
+});

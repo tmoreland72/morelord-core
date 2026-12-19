@@ -4,7 +4,7 @@ description: Connect a Foundry VTT world to Morelord Gaming and manage shared pr
 slug: morelord-core
 product: morelord-core
 audience: game-master
-version: 0.13.0
+version: 0.13.1
 foundry: 14
 ---
 
@@ -715,3 +715,5 @@ Detached Game Master windows support mouse-wheel scrolling through their page co
 Percentage sliders display their current value beside the control. Reward item cards provide a larger image and name that open item details, with quantity shown as subtext.
 
 The **Delerium Search** GM progress window’s title-bar **Close** button dismisses the window without cancelling the search or changing stored rolls and rewards. Reopen the progress record or **Open Search Results** from chat to continue. Updating search actions temporarily disables controls in the content area; title-bar Close remains available.
+
+For automated character roll requests, the connected player assigned to that character receives the request. If its assigned player is offline or disconnects, the GM can roll; another player’s shared ownership does not take over that request. Characters without any player assignment can still route to a connected owner. In Delerium Search, use **Open Search Progress** and **Roll as GM** for an unanswered offline character.

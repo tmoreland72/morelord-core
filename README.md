@@ -679,3 +679,5 @@ Delerium Search DCs and skill choices are defined in `scripts/services/delerium-
 `deleriumSearch.start(zoneId, {nearCraterEdge: true})` stores the location flag and starts with one automatic party success. Both integrations reuse `deleriumSearchSetup` and `scoreDeleriumSearch` from the shared rules module; the location bonus is separate from each character’s check.
 
 `actionCardHTML({dragHandle: true, ...options})` adds an opt-in grip surface separate from the primary action and control buttons. Bind the containing list with Core’s sortable service; existing cards omit the grip by default. Game Master Favorites consumes this shared option.
+
+`users.activePlayerForActor` returns no active player when the character has assigned players and all are offline. Workflow callers then use their existing GM fallback. Active-owner fallback is retained for characters without a player assignment.
